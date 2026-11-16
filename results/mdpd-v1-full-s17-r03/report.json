@@ -1,0 +1,436 @@
+{
+  "run_name": "mdpd-v1-full-s17-r03",
+  "selected_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+  "jobs": [
+    {
+      "name": "gpu-smoke",
+      "status": "complete",
+      "started_utc": "2026-10-16T22:32:00.813922+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_training.py",
+        "--config",
+        "/home/vipen/Documents/viplol/target-drift/configs/mdpd-overnight-r03.json",
+        "--smoke",
+        "--deadline-unix",
+        "1792190520.813917"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/gpu-smoke.log",
+      "pid": 109750,
+      "returncode": 0,
+      "finished_utc": "2026-10-16T22:32:12.703893+00:00"
+    },
+    {
+      "name": "training",
+      "status": "complete",
+      "started_utc": "2026-10-16T22:32:12.704499+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_training.py",
+        "--config",
+        "/home/vipen/Documents/viplol/target-drift/configs/mdpd-overnight-r03.json",
+        "--deadline-unix",
+        "1792211987.6573782"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/training.log",
+      "pid": 109778,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:22:54.417940+00:00"
+    },
+    {
+      "name": "distribution-drift",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:22:54.419141+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_drift.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "64",
+        "--generation-limit",
+        "12",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/distribution-drift.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/distribution-drift.log",
+      "pid": 115080,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:24:07.735000+00:00"
+    },
+    {
+      "name": "base-speed-r0",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:24:08.455050+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/benchmark_speculation.py",
+        "--limit",
+        "8",
+        "--repeats",
+        "1",
+        "--max-new-tokens",
+        "512",
+        "--prompts-file",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/speed-prompts.jsonl",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-speed-r0.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-speed-r0.log",
+      "pid": 115145,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:28:04.283820+00:00"
+    },
+    {
+      "name": "adapted-speed-r0",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:28:04.284540+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/benchmark_speculation.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "8",
+        "--repeats",
+        "1",
+        "--max-new-tokens",
+        "512",
+        "--prompts-file",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/speed-prompts.jsonl",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-speed-r0.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-speed-r0.log",
+      "pid": 115316,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:31:56.819376+00:00"
+    },
+    {
+      "name": "adapted-speed-r1",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:31:56.820138+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/benchmark_speculation.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "8",
+        "--repeats",
+        "1",
+        "--max-new-tokens",
+        "512",
+        "--prompts-file",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/speed-prompts.jsonl",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-speed-r1.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-speed-r1.log",
+      "pid": 115715,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:35:49.498538+00:00"
+    },
+    {
+      "name": "base-speed-r1",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:35:49.499283+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/benchmark_speculation.py",
+        "--limit",
+        "8",
+        "--repeats",
+        "1",
+        "--max-new-tokens",
+        "512",
+        "--prompts-file",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/speed-prompts.jsonl",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-speed-r1.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-speed-r1.log",
+      "pid": 115884,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:39:45.576628+00:00"
+    },
+    {
+      "name": "base-speed-r2",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:39:45.577405+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/benchmark_speculation.py",
+        "--limit",
+        "8",
+        "--repeats",
+        "1",
+        "--max-new-tokens",
+        "512",
+        "--prompts-file",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/speed-prompts.jsonl",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-speed-r2.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-speed-r2.log",
+      "pid": 116043,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:43:41.210328+00:00"
+    },
+    {
+      "name": "adapted-speed-r2",
+      "status": "complete",
+      "started_utc": "2026-10-17T00:43:41.211135+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/benchmark_speculation.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "8",
+        "--repeats",
+        "1",
+        "--max-new-tokens",
+        "512",
+        "--prompts-file",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/speed-prompts.jsonl",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-speed-r2.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-speed-r2.log",
+      "pid": 116200,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T00:47:36.219271+00:00"
+    },
+    {
+      "name": "base-functional",
+      "status": "timed-out",
+      "started_utc": "2026-10-17T00:47:36.220144+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_functional_eval.py",
+        "--limit",
+        "64",
+        "--max-new-tokens",
+        "2048",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-functional.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-functional.log",
+      "pid": 116386,
+      "returncode": -15,
+      "finished_utc": "2026-10-17T01:07:36.486356+00:00"
+    },
+    {
+      "name": "adapted-functional",
+      "status": "timed-out",
+      "started_utc": "2026-10-17T01:07:36.487213+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_functional_eval.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "64",
+        "--max-new-tokens",
+        "2048",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-functional.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-functional.log",
+      "pid": 117365,
+      "returncode": -15,
+      "finished_utc": "2026-10-17T01:27:36.759004+00:00"
+    },
+    {
+      "name": "base-quality",
+      "status": "complete",
+      "started_utc": "2026-10-17T01:27:36.759923+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_quality.py",
+        "--limit",
+        "64",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-quality.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/base-quality.log",
+      "pid": 118502,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T01:35:20.092005+00:00"
+    },
+    {
+      "name": "adapted-quality",
+      "status": "complete",
+      "started_utc": "2026-10-17T01:35:20.092959+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_quality.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "64",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-quality.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/adapted-quality.log",
+      "pid": 118838,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T01:43:03.822004+00:00"
+    }
+  ],
+  "training": {
+    "stage": "stopped-no-candidates",
+    "run_name": "mdpd-v1-full-s17-r03",
+    "pid": 109778,
+    "step": 64,
+    "cycle": 2,
+    "updated_utc": "2026-10-17T00:22:53.213789+00:00",
+    "elapsed_seconds": 6635.282486200333,
+    "counters": {
+      "censored_blocks_excluded": 1912,
+      "rollout_output_tokens": 145726,
+      "rollout_draft_proposals": 512940,
+      "rollout_prompts": 596,
+      "development_output_tokens": 11605,
+      "candidate_blocks_scored": 7416,
+      "continuation_output_tokens": 100207,
+      "continuation_pairs_checked": 311,
+      "continuation_pairs_passed": 260,
+      "teacher_conflicts_excluded": 0
+    },
+    "bootstrap_from_run": "mdpd-v1-full-s17-r02",
+    "output": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03",
+    "data": "/home/vipen/Documents/viplol/data/target-drift/mdpd-v1-full-s17-r03",
+    "best_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+    "stop_reason": "insufficient-fresh-and-rechecked-replay-blocks"
+  },
+  "quality_budget_certified": false,
+  "comparisons": {
+    "fitting_passed": true,
+    "fitting": [
+      {
+        "variant": "hinge",
+        "learning_rate": 1e-05,
+        "gain": 0.045454545454545414,
+        "merged_accepted": 2.090909090909091,
+        "monitor_feasible": true
+      },
+      {
+        "variant": "ce",
+        "learning_rate": 1e-05,
+        "gain": 0.18181818181818166,
+        "merged_accepted": 1.9545454545454546,
+        "monitor_feasible": true
+      },
+      {
+        "variant": "project",
+        "learning_rate": 1e-05,
+        "gain": 0.11363636363636376,
+        "merged_accepted": 2.0681818181818183,
+        "monitor_feasible": true
+      },
+      {
+        "variant": "hinge",
+        "learning_rate": 3e-05,
+        "gain": 0.6590909090909092,
+        "merged_accepted": 2.4318181818181817,
+        "monitor_feasible": true
+      },
+      {
+        "variant": "ce",
+        "learning_rate": 3e-05,
+        "gain": 0.6590909090909092,
+        "merged_accepted": 2.3636363636363638,
+        "monitor_feasible": true
+      },
+      {
+        "variant": "project",
+        "learning_rate": 3e-05,
+        "gain": 0.6136363636363638,
+        "merged_accepted": 2.340909090909091,
+        "monitor_feasible": true
+      }
+    ],
+    "functional_quality_diagnostic": {
+      "math": {
+        "paired_examples": 64,
+        "base_accuracy": 0.9375,
+        "adapted_accuracy": 0.953125,
+        "delta_pp": 1.5625,
+        "paired_bootstrap_95_interval_pp": [
+          0.0,
+          4.6875
+        ],
+        "regressions": 0,
+        "base_complete": false,
+        "adapted_complete": false
+      },
+      "code": {
+        "paired_examples": 55,
+        "base_accuracy": 0.5454545454545454,
+        "adapted_accuracy": 0.5454545454545454,
+        "delta_pp": 0.0,
+        "paired_bootstrap_95_interval_pp": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "base_complete": false,
+        "adapted_complete": false
+      }
+    },
+    "speed": {
+      "base": {
+        "spec_tokens_per_second": 73.30452420581766,
+        "timed_runs": 24,
+        "repeats_completed": 3,
+        "exact_ar_spec_matches": 9,
+        "spec_output_tokens": 6483,
+        "workload_ids": [
+          "gsm8k:0",
+          "gsm8k:1",
+          "gsm8k:2",
+          "mbpp:0",
+          "mbpp:1",
+          "mbpp:2",
+          "mt-bench:0:turn1",
+          "mt-bench:1:turn1"
+        ]
+      },
+      "adapted": {
+        "spec_tokens_per_second": 73.74758595336493,
+        "timed_runs": 24,
+        "repeats_completed": 3,
+        "exact_ar_spec_matches": 6,
+        "spec_output_tokens": 6480,
+        "workload_ids": [
+          "gsm8k:0",
+          "gsm8k:1",
+          "gsm8k:2",
+          "mbpp:0",
+          "mbpp:1",
+          "mbpp:2",
+          "mt-bench:0:turn1",
+          "mt-bench:1:turn1"
+        ]
+      },
+      "adapted_over_base_throughput_ratio": 1.006044125548149,
+      "same_workload_ids": true
+    }
+  },
+  "note": "An overnight pilot. Measured drift and small quality checks do not establish a one-percentage-point quality bound."
+}

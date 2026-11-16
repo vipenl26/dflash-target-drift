@@ -1,0 +1,90 @@
+{
+  "gsm8k:train:6328": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "1400",
+    "expected": "1400"
+  },
+  "gsm8k:train:1299": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "120",
+    "expected": "120"
+  },
+  "gsm8k:train:3018": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "160",
+    "expected": "160"
+  },
+  "gsm8k:train:6997": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "4800",
+    "expected": "4800"
+  },
+  "gsm8k:train:3378": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "12",
+    "expected": "12"
+  },
+  "gsm8k:train:324": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "3600",
+    "expected": "3600"
+  },
+  "gsm8k:train:7135": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "288",
+    "expected": "288"
+  },
+  "gsm8k:train:1452": {
+    "passed": false,
+    "status": "numeric-final-answer",
+    "predicted": "300",
+    "expected": "360"
+  },
+  "mbpp:train:58": {
+    "passed": true,
+    "status": "isolated-training-tests",
+    "returncode": 0
+  },
+  "mbpp:train:78": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  },
+  "mbpp:train:43": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  },
+  "mbpp:train:23": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  },
+  "mbpp:train:52": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  },
+  "mbpp:train:64": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  },
+  "mbpp:train:39": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  },
+  "mbpp:train:94": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1
+  }
+}

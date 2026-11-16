@@ -1,0 +1,19 @@
+{
+  "status": "experimental_integrated_in_prefix_training",
+  "margin": 0.1,
+  "temperature": 0.5,
+  "max_reference_gap": 0.5,
+  "max_reference_cost": 0.02,
+  "top_k": 5,
+  "first_rejection_weight": 0.2,
+  "first_rejection_weight_warmup": 0.5,
+  "tail_fraction": 0.1,
+  "mean_kl_budget": 0.0005,
+  "tail_kl_budget": 0.005,
+  "initial_mean_multiplier": 10.0,
+  "initial_tail_multiplier": 1.0,
+  "dual_lr": 0.05,
+  "dual_ema_decay": 0.9,
+  "maximum_multiplier": 1000.0,
+  "note": "Starting hypotheses, not validated settings. Instantiate drift controllers per domain. Budgets are nats/token and do not imply the one-percentage-point benchmark budget. Requires full aligned blocks and fresh rollouts; existing isolated rejection rows are insufficient."
+}

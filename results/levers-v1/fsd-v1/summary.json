@@ -1,0 +1,269 @@
+{
+  "best": {
+    "step": 200,
+    "score": 5.782796978914636,
+    "path": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/fsd-v1/checkpoint-000200",
+    "kl": 0.001150680215232569
+  },
+  "baseline": {
+    "replay_tokens_per_round": 5.206209517352498,
+    "decode_tokens_per_round": 5.297939213335713,
+    "identical_outputs": 14,
+    "decoded": 18,
+    "correct": 3,
+    "checked": 12
+  },
+  "evals": [
+    {
+      "step": 0,
+      "label": "step-0",
+      "code": {
+        "replay_tokens_per_round": 6.453597982477293,
+        "decode_tokens_per_round": 6.408269185044112,
+        "identical_outputs": 5,
+        "mean_common_prefix": 0.9658385093167702,
+        "correct": 1,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 3.2396134808818635,
+        "decode_tokens_per_round": 3.5758981296481296,
+        "identical_outputs": 6,
+        "mean_common_prefix": 1.0,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 5.925417088698339,
+        "decode_tokens_per_round": 5.9096503253148995,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.9451257105653853,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.206209517352498,
+        "decode_tokens_per_round": 5.297939213335713,
+        "identical_outputs": 14,
+        "decoded": 18,
+        "correct": 3,
+        "checked": 12
+      }
+    },
+    {
+      "step": 100,
+      "label": "step-100",
+      "code": {
+        "replay_tokens_per_round": 6.962249950485244,
+        "decode_tokens_per_round": 7.614467811881606,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.20868853534888634,
+        "correct": 1,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 3.3101443004916096,
+        "decode_tokens_per_round": 3.6910014569434857,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.4608291511521235,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 6.0792728539207275,
+        "decode_tokens_per_round": 6.168269619458074,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.19703981382352379,
+        "correct": 3,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.450555701632528,
+        "decode_tokens_per_round": 5.8245796294277214,
+        "identical_outputs": 3,
+        "decoded": 18,
+        "correct": 4,
+        "checked": 12
+      },
+      "train_kl_recent": 0.01696133305085823
+    },
+    {
+      "step": 200,
+      "label": "step-200",
+      "code": {
+        "replay_tokens_per_round": 6.802778991841492,
+        "decode_tokens_per_round": 7.724453470506102,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.222842859285819,
+        "correct": 1,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 3.3053946618541032,
+        "decode_tokens_per_round": 3.6793823326432022,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.6067446344735078,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 5.9999957292649135,
+        "decode_tokens_per_round": 5.944555133594605,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.46133860218818484,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.36938979432017,
+        "decode_tokens_per_round": 5.782796978914636,
+        "identical_outputs": 5,
+        "decoded": 18,
+        "correct": 3,
+        "checked": 12
+      },
+      "train_kl_recent": 0.001150680215232569
+    },
+    {
+      "step": 300,
+      "label": "step-300",
+      "code": {
+        "replay_tokens_per_round": 6.814924790399473,
+        "decode_tokens_per_round": 6.593817011081161,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.39820106631833796,
+        "correct": 2,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 3.2805549182643596,
+        "decode_tokens_per_round": 3.630627775543123,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.568227270749177,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 5.91709155183851,
+        "decode_tokens_per_round": 5.975711934404463,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.4165539021627403,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.337523753500782,
+        "decode_tokens_per_round": 5.400052240342916,
+        "identical_outputs": 4,
+        "decoded": 18,
+        "correct": 4,
+        "checked": 12
+      },
+      "train_kl_recent": 0.0009620084238122217
+    },
+    {
+      "step": 400,
+      "label": "step-400",
+      "code": {
+        "replay_tokens_per_round": 6.80537178407036,
+        "decode_tokens_per_round": 6.586814697330161,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.3807506868436266,
+        "correct": 1,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 3.320311508400414,
+        "decode_tokens_per_round": 3.6522321428571427,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.6926404162890831,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 5.882474531482379,
+        "decode_tokens_per_round": 5.886885945214874,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.2902690851048559,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.336052607984385,
+        "decode_tokens_per_round": 5.375310928467393,
+        "identical_outputs": 4,
+        "decoded": 18,
+        "correct": 3,
+        "checked": 12
+      },
+      "train_kl_recent": 0.006397373246727511
+    }
+  ],
+  "config": {
+    "run_name": "fsd-v1",
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "o_proj",
+        "down_proj"
+      ],
+      "layers_to_transform": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "layers_pattern": "layers"
+    },
+    "max_context_tokens": 768,
+    "blocks_per_sequence": 8,
+    "decay": 0.9,
+    "kl_positions": 24,
+    "kl_budget": 0.002,
+    "kl_initial_multiplier": 10.0,
+    "kl_dual_lr": 0.2,
+    "kl_multiplier_max": 30.0,
+    "learning_rate": 0.0001,
+    "warmup_steps": 20,
+    "optimizer_steps": 400,
+    "gradient_accumulation": 4,
+    "max_grad_norm": 1.0,
+    "eval_interval": 100,
+    "eval_replay_prompts_per_domain": 8,
+    "eval_decode_prompts_per_domain": 6,
+    "eval_max_new_tokens": 384
+  },
+  "elapsed_seconds": 958.9739561080933
+}

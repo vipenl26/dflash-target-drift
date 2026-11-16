@@ -1,0 +1,98 @@
+[
+ {
+  "name": "replay-cache-dev-x",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--reference",
+   "--source",
+   "levers",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dev-x.json"
+  ],
+  "done_marker": "results/levers-v1/block-replay/cache-dev-x.json",
+  "timeout_hours": 1.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-cache-dflash",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--reference",
+   "--source",
+   "dflash",
+   "--dflash-dir",
+   "results/dflash-baseline-vipen-3090",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dflash-32.json"
+  ],
+  "done_marker": "results/levers-v1/block-replay/cache-dflash-32.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-adapters-dev-x",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dev-x.json",
+   "--skip-missing",
+   "--skip-existing",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1-narrow-long/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r2/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p25/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p50/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100-r64/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/adapter"
+  ],
+  "timeout_hours": 3.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-adapters-dflash",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dflash-32.json",
+   "--skip-missing",
+   "--skip-existing",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1-narrow-long/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r2/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p25/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p50/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100-r64/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/adapter"
+  ],
+  "timeout_hours": 3.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-summary",
+  "args": [
+   "scripts/block_replay.py",
+   "--summarize",
+   "results/levers-v1/block-replay",
+   "--summary-output",
+   "results/levers-v1/block-replay/summary.md"
+  ],
+  "timeout_hours": 0.1,
+  "needed_mib": 1
+ }
+]

@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "upstream_repo": "https://github.com/z-lab/dflash",
+    "upstream_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B"
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+      "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16"
+    },
+    "settings": {
+      "datasets": [
+        "mt-bench"
+      ],
+      "samples": 32,
+      "max_new_tokens": 512,
+      "output_dir": "results/drafter-rollouts-v1-mtbench/D3-drafterled-delta4",
+      "adapter": null,
+      "reference_dir": "results/dflash-baseline-praj",
+      "draft": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/D3-drafterled/checkpoint-006280",
+      "admission": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "judge": null
+    },
+    "temperature": 0,
+    "enable_thinking": false,
+    "block_size": 16,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "versions": {
+      "torch": "2.13.0+cu130",
+      "transformers": "4.57.6",
+      "datasets": "5.0.1"
+    },
+    "timing_note": "Official decode timing excludes target prefill and first draft prefill; full wall time is also captured. Acceptance length includes one target-provided token. Final blocks may extend beyond the output cap.",
+    "dataset_revisions": {
+      "mt-bench": "e3a795c5e9a82ee40611c416b8a7786c73198991"
+    },
+    "adapter": null,
+    "trained_drafter": {
+      "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/D3-drafterled/checkpoint-006280",
+      "sha256": "ac556da01a4c240a2f502ea1c02bf842df8eb55da05e803d339a4e21a08bdd41",
+      "record": {
+        "step": 6280,
+        "labels": "target-argmax",
+        "metrics": {
+          "step": 6280,
+          "lr": 1.000000566674393e-05,
+          "grad_norm": 2.378654718399048,
+          "peak_gib": 10.671833038330078,
+          "seconds": 1741.537055015564,
+          "label_mismatch_count": 13.0,
+          "label_valid_count": 410.0,
+          "block_loss": 0.6235235072672367,
+          "accepted_proxy": 5.825000002980232,
+          "first_position_match": 0.9187500029802322,
+          "label_mismatch": 0.03170731707317073
+        },
+        "eval": {
+          "label": "step-6280",
+          "code": {
+            "replay_tokens_per_round": 6.593140664160401,
+            "decode_tokens_per_round": 7.035960038986354,
+            "identical_outputs": 4,
+            "mean_common_prefix": 0.9054064257937856,
+            "correct": 0,
+            "decoded": 6
+          },
+          "general": {
+            "replay_tokens_per_round": 2.951186320603851,
+            "decode_tokens_per_round": 3.1135664357905664,
+            "identical_outputs": 3,
+            "mean_common_prefix": 0.875,
+            "correct": null,
+            "decoded": 6
+          },
+          "math": {
+            "replay_tokens_per_round": 7.163319467144886,
+            "decode_tokens_per_round": 7.699374867307623,
+            "identical_outputs": 2,
+            "mean_common_prefix": 0.89966042433229,
+            "correct": 2,
+            "decoded": 6
+          },
+          "all": {
+            "replay_tokens_per_round": 5.569215483969713,
+            "decode_tokens_per_round": 5.949633780694848,
+            "identical_outputs": 9,
+            "decoded": 18,
+            "correct": 2,
+            "checked": 6
+          }
+        }
+      }
+    },
+    "attention_implementation": "sdpa",
+    "admission": {
+      "config": {
+        "enabled": true,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.0,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "delta-4-k1-m2-ledger"
+      },
+      "config_file": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "judge_file": null,
+      "note": "vd-v1 verifier drift: the official decoder admits draft tokens by this rule; outputs are not the strict outputs"
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "mt-bench",
+      "prompts": 32,
+      "evaluated_turns": 64,
+      "baseline_decode_tokens_per_second": 25.140562106349957,
+      "dflash_decode_tokens_per_second": 60.04494737843457,
+      "decode_speedup": 2.388369326208046,
+      "baseline_decode_ms_per_token": 39.776358053164685,
+      "dflash_decode_ms_per_token": 16.654190629853975,
+      "baseline_full_tokens_per_second": 24.772969912646474,
+      "dflash_full_tokens_per_second": 59.39827932832137,
+      "full_wall_time_speedup": 2.4505240926819067,
+      "official_mean_acceptance_length": 4.827238533798923,
+      "acceptance_histogram": {
+        "0": 0.0,
+        "1": 0.2595419847328244,
+        "2": 0.21374045801526717,
+        "3": 0.15404188686631434,
+        "4": 0.10158543746330007,
+        "5": 0.06909375611665688,
+        "6": 0.05069485222156978,
+        "7": 0.03268741436680368,
+        "8": 0.022313564298297124,
+        "9": 0.016833039733803092,
+        "10": 0.01448424349187708,
+        "11": 0.009786651008025053,
+        "12": 0.008612252887062048,
+        "13": 0.007046388725778039,
+        "14": 0.005871990604815032,
+        "15": 0.00548052456449403,
+        "16": 0.028185554903112156
+      },
+      "interior_mean_accepted_draft_tokens": 2.794251734390486,
+      "interior_draft_prefix_acceptance_rate": 0.18628344895936572,
+      "interior_full_block_acceptance_rate": 0.02755203171456888,
+      "equivalent_turns": 9,
+      "equivalence_checked_turns": 64,
+      "baseline_output_tokens": 19857,
+      "dflash_output_tokens": 19429,
+      "dflash_verifier_rounds": 5109,
+      "output_length_ratio_vs_ar": 0.9784458880999144,
+      "admissions_per_100": 2.7006291238299833,
+      "kl_eq_per_token": 0.005729237924903394,
+      "max_peak_allocated_gib": 8.812058448791504
+    }
+  ]
+}

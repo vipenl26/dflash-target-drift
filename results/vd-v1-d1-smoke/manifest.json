@@ -1,0 +1,137 @@
+{
+  "kind": "vd-v1-d1-labels",
+  "settings": {
+    "max_new_tokens": 2048,
+    "block_size": 16,
+    "label_max_gap": 8.0,
+    "k_min": 1,
+    "branches": {
+      "gsm8k": 2,
+      "math": 2,
+      "mbpp": 2
+    },
+    "tiers": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "seed": 17
+  },
+  "models": {
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd"
+    }
+  },
+  "vendor_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+  "prompts_sha256": "0d310e7fc064bd75e339ca081ba626e7b7a7012edac67ada0383d98e1962eb8c",
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "decoder": {
+    "function": "admission.generate_with_admission",
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "stop_token_ids": [
+      151645
+    ],
+    "attention_implementation": "sdpa",
+    "dtype": "bfloat16",
+    "branch_config": {
+      "enabled": true,
+      "max_gap": 8.0,
+      "per_block": 1,
+      "k_min": 1,
+      "theta": 0.0,
+      "budget_rate": 1.0,
+      "budget_base": 1000000000,
+      "name": "d1-branch"
+    },
+    "gap_tolerance": 0.001
+  },
+  "prompts_file": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/data/target-drift/vd-v1-d1/prompts.jsonl",
+  "model_dirs": {
+    "target": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B",
+    "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16"
+  },
+  "started_utc": "2026-10-27T17:23:30+00:00",
+  "host": "prajna.iiit.ac.in",
+  "record_keys": [
+    "prompt_id",
+    "domain",
+    "split",
+    "input_hash",
+    "input_tokens",
+    "output_ids",
+    "output_tokens",
+    "completed",
+    "acceptance_lengths",
+    "rounds",
+    "candidates",
+    "seconds"
+  ],
+  "round_keys": [
+    "start",
+    "strict_accepted",
+    "first_mismatch",
+    "gap_first",
+    "omega_first",
+    "exact",
+    "gaps"
+  ],
+  "candidate_keys": [
+    "cid",
+    "round",
+    "start",
+    "t",
+    "offset",
+    "token_c",
+    "token_r",
+    "gap",
+    "best_logp",
+    "logp_c",
+    "entropy",
+    "rank_log",
+    "position",
+    "omega",
+    "class_c",
+    "class_r",
+    "p_argmax",
+    "kl_eq"
+  ],
+  "branch_keys": [
+    "prompt_id",
+    "domain",
+    "cid",
+    "round",
+    "start",
+    "t",
+    "offset",
+    "gap",
+    "omega",
+    "tier",
+    "incl_prob",
+    "output_ids",
+    "output_tokens",
+    "completed",
+    "acceptance_lengths",
+    "admitted",
+    "prefix_identical",
+    "seconds"
+  ],
+  "feature_keys": [
+    "h_t",
+    "h_after",
+    "cid"
+  ],
+  "note": "Candidates: first mismatch of a round with gap <= label_max_gap, omega >= k_min and the admitted token inside the strict output (offset < output_tokens). Acceptance lengths include the bonus token. The \"seconds\" fields are wall time with other processes on the same GPU, not speed results."
+}

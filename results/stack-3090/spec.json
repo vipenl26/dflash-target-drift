@@ -1,0 +1,28 @@
+[
+  {
+    "name": "auf-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 baseline of the stack (2026-11-11): AUF drafter, strict rule (lossless)",
+    "compare_with": ["strict"]
+  },
+  {
+    "name": "auf-delta4",
+    "rule": "delta-4-k1-m2-ledger",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 baseline of the stack (2026-11-11): AUF drafter + delta-4 rule",
+    "compare_with": ["strict", "delta-4"]
+  }
+]

@@ -1,0 +1,366 @@
+{
+  "gate": "G-PA",
+  "plan": "docs/overnight-2026-10-29-plan.md section 7 (addendum 2026-10-28 22:25 UTC)",
+  "arm": "PA-delta4",
+  "verdict": "FAIL",
+  "criteria": {
+    "C1_code_rounds": {
+      "rounds_ratio": 1.6155239687848384,
+      "ci": [
+        1.5256146978015073,
+        1.706154957695133
+      ],
+      "met": false
+    },
+    "C2_graded_prefix_identity": {
+      "identical": 420,
+      "outputs": 421,
+      "share": 0.997624703087886,
+      "program_identical": 420,
+      "token_prefix_identical": 421,
+      "definition": "token prefix before free_from equal AND graded program equal",
+      "not_identical": [
+        [
+          "mbpp",
+          239
+        ]
+      ],
+      "met": true
+    },
+    "C3_code_accuracy": {
+      "n": 421,
+      "pa_pass": 300,
+      "delta4_pass": 301,
+      "pa_acc": 0.7125890736342043,
+      "delta4_acc": 0.7149643705463183,
+      "diff_points": -0.23752969121140144,
+      "ci_points": [
+        -0.7125890736342043,
+        0.0
+      ],
+      "pa_only": 0,
+      "delta4_only": 1,
+      "mcnemar_p": 1.0,
+      "met": true
+    },
+    "C4_math_identity": {
+      "identical": 1819,
+      "outputs": 1819,
+      "share": 1.0,
+      "not_identical": [],
+      "met": true
+    }
+  },
+  "rounds": {
+    "code_pooled": {
+      "rounds_ratio": 1.6155239687848384,
+      "rounds_ci": [
+        1.5256146978015073,
+        1.706154957695133
+      ],
+      "tokens_per_round_pa": 12.858075275309814,
+      "tokens_per_round_delta4": 6.864223337049424,
+      "tokens_per_round_ratio": 1.873201765727634,
+      "tokens_per_round_ci": [
+        1.8313780323144668,
+        1.9145371794195647
+      ],
+      "length_ratio": 3.0242165242165244,
+      "length_ci": [
+        2.8108870049932584,
+        3.2391339937948223
+      ],
+      "n": 421,
+      "rounds_pa": 34779.0,
+      "rounds_delta4": 21528.0
+    },
+    "all_pooled": {
+      "rounds_ratio": 1.1093948650210517,
+      "rounds_ci": [
+        1.09256180106331,
+        1.1267666590093108
+      ],
+      "tokens_per_round_pa": 9.162716455451292,
+      "tokens_per_round_delta4": 7.69319739123256,
+      "tokens_per_round_ratio": 1.1910153853446486,
+      "tokens_per_round_ci": [
+        1.1753139993742887,
+        1.2069250111263583
+      ],
+      "length_ratio": 1.3210390817557152,
+      "length_ci": [
+        1.2845326681018565,
+        1.358383832848743
+      ],
+      "n": 2240,
+      "rounds_pa": 134381.0,
+      "rounds_delta4": 121130.0
+    },
+    "per_set": {
+      "gsm8k": {
+        "rounds_ratio": 1.0,
+        "rounds_ci": [
+          1.0,
+          1.0
+        ],
+        "tokens_per_round_pa": 7.0587530619177885,
+        "tokens_per_round_delta4": 7.0587530619177885,
+        "tokens_per_round_ratio": 1.0,
+        "tokens_per_round_ci": [
+          1.0,
+          1.0
+        ],
+        "length_ratio": 1.0,
+        "length_ci": [
+          1.0,
+          1.0
+        ],
+        "n": 1319,
+        "rounds_pa": 55929.0,
+        "rounds_delta4": 55929.0
+      },
+      "math500": {
+        "rounds_ratio": 1.0,
+        "rounds_ci": [
+          1.0,
+          1.0
+        ],
+        "tokens_per_round_pa": 8.914317770705011,
+        "tokens_per_round_delta4": 8.914317770705011,
+        "tokens_per_round_ratio": 1.0,
+        "tokens_per_round_ci": [
+          1.0,
+          1.0
+        ],
+        "length_ratio": 1.0,
+        "length_ci": [
+          1.0,
+          1.0
+        ],
+        "n": 500,
+        "rounds_pa": 43673.0,
+        "rounds_delta4": 43673.0
+      },
+      "humaneval": {
+        "rounds_ratio": 1.565268690335729,
+        "rounds_ci": [
+          1.42902909151478,
+          1.7034126963671274
+        ],
+        "tokens_per_round_pa": 12.656616185842527,
+        "tokens_per_round_delta4": 7.4291537058886625,
+        "tokens_per_round_ratio": 1.7036417184113926,
+        "tokens_per_round_ci": [
+          1.6434151721022052,
+          1.7601058527229991
+        ],
+        "length_ratio": 2.6638791631702308,
+        "length_ci": [
+          2.369033304470287,
+          2.9629837067623392
+        ],
+        "n": 164,
+        "rounds_pa": 14593.0,
+        "rounds_delta4": 9323.0
+      },
+      "mbpp": {
+        "rounds_ratio": 1.6539123310118804,
+        "rounds_ci": [
+          1.5275694679700311,
+          1.7765887909118512
+        ],
+        "tokens_per_round_pa": 13.003715446348954,
+        "tokens_per_round_delta4": 6.432691519868906,
+        "tokens_per_round_ratio": 2.021504592002254,
+        "tokens_per_round_ci": [
+          1.96211726950283,
+          2.0788485302199864
+        ],
+        "length_ratio": 3.3422901075323748,
+        "length_ci": [
+          3.0225727203608517,
+          3.6582176848900527
+        ],
+        "n": 257,
+        "rounds_pa": 20186.0,
+        "rounds_delta4": 12205.0
+      }
+    }
+  },
+  "accuracy": {
+    "pooled": {
+      "code": {
+        "n": 421,
+        "pa_pass": 300,
+        "delta4_pass": 301,
+        "pa_acc": 0.7125890736342043,
+        "delta4_acc": 0.7149643705463183,
+        "diff_points": -0.23752969121140144,
+        "ci_points": [
+          -0.7125890736342043,
+          0.0
+        ],
+        "pa_only": 0,
+        "delta4_only": 1,
+        "mcnemar_p": 1.0
+      },
+      "math": {
+        "n": 1819,
+        "pa_pass": 1609,
+        "delta4_pass": 1609,
+        "pa_acc": 0.8845519516217702,
+        "delta4_acc": 0.8845519516217702,
+        "diff_points": 0.0,
+        "ci_points": [
+          0.0,
+          0.0
+        ],
+        "pa_only": 0,
+        "delta4_only": 0,
+        "mcnemar_p": 1.0
+      },
+      "all": {
+        "n": 2240,
+        "pa_pass": 1909,
+        "delta4_pass": 1910,
+        "pa_acc": 0.8522321428571429,
+        "delta4_acc": 0.8526785714285714,
+        "diff_points": -0.044642857142857144,
+        "ci_points": [
+          -0.13392857142857142,
+          0.0
+        ],
+        "pa_only": 0,
+        "delta4_only": 1,
+        "mcnemar_p": 1.0
+      }
+    },
+    "per_set": {
+      "gsm8k": {
+        "n": 1319,
+        "diff_points": 0.0,
+        "pa_acc": 0.9143290371493555,
+        "delta4_acc": 0.9143290371493555
+      },
+      "math500": {
+        "n": 500,
+        "diff_points": 0.0,
+        "pa_acc": 0.806,
+        "delta4_acc": 0.806
+      },
+      "humaneval": {
+        "n": 164,
+        "diff_points": 0.0,
+        "pa_acc": 0.8536585365853658,
+        "delta4_acc": 0.8536585365853658
+      },
+      "mbpp": {
+        "n": 257,
+        "diff_points": -0.38910505836575876,
+        "pa_acc": 0.622568093385214,
+        "delta4_acc": 0.6264591439688716
+      }
+    },
+    "grader_noise_same_program_other_grade": []
+  },
+  "tails": {
+    "definition": "text after the graded block (ov_cpu_post_answer code_ends variant); tokens after the token that holds its last character, stop token cut",
+    "length_ratio": {
+      "ratio": 5.721719206763056,
+      "ci": [
+        5.208414285189724,
+        6.238652513468601
+      ],
+      "n": 421,
+      "sum_a": 362099.0,
+      "sum_b": 63285.0
+    },
+    "per_set_length_ratio": {
+      "humaneval": {
+        "ratio": 5.382550079975626,
+        "ci": [
+          4.6082778853829245,
+          6.161032312390739
+        ],
+        "n": 164,
+        "sum_a": 141335.0,
+        "sum_b": 26258.0
+      },
+      "mbpp": {
+        "ratio": 5.962243768061144,
+        "ci": [
+          5.259550203801922,
+          6.648295953833912
+        ],
+        "n": 257,
+        "sum_a": 220764.0,
+        "sum_b": 37027.0
+      }
+    },
+    "target_nll_per_token": {
+      "a": 0.8264736560028481,
+      "b": 0.12162991263340474,
+      "diff": 0.7048437433694433,
+      "ci": [
+        0.6104232828832549,
+        0.8151786012994467
+      ],
+      "n": 421,
+      "a_tokens": 362099.0,
+      "b_tokens": 63285.0,
+      "flag_worse_by_more_than_0.5_nats": true,
+      "file": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/b2/pa-tail-nll.json"
+    },
+    "parse": {
+      "both": 421,
+      "d4_ok": 400,
+      "d4_ok_pa_fail": 217,
+      "pa_ok_d4_fail": 3,
+      "share_pa_fails_where_d4_parses": 0.5425
+    },
+    "flags": {
+      "nll_worse_by_more_than_0_5_nats": true,
+      "length_and_parse": "reported without a threshold"
+    }
+  },
+  "free_mode": {
+    "code_outputs": 421,
+    "with_free_mode": 421,
+    "free_admissions": 35500,
+    "free_rounds": 22811,
+    "eos_blocked_rounds": 389,
+    "cap_hits_pa": 183,
+    "cap_hits_delta4": 0,
+    "math_outputs_with_free_mode": 0
+  },
+  "inputs": {
+    "arm_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/fullset/PA-delta4",
+    "ref_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/vd-v1-fullset/delta-4-k1-m2-ledger",
+    "ref_grades": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/agent-C/ref/grades-delta-4-k1-m2-ledger.json",
+    "graded": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/graded/PA-delta4.jsonl",
+    "code_graded": 421,
+    "code_expected": 421,
+    "code_wait_seconds": 0,
+    "partial": false,
+    "prompts": {
+      "gsm8k": 1319,
+      "math500": 500,
+      "humaneval": 164,
+      "mbpp": 257
+    },
+    "manifest_post_answer": {
+      "mode": "free acceptance of every mismatch after the end of the graded code block (plan section 7, arm PA-delta4)",
+      "sets": [
+        "humaneval",
+        "mbpp"
+      ],
+      "trigger": "admission.graded_answer_end: the graded block of vd_v1_admission_position.graded_block found online (HumanEval: first closed Python block that defines the entry point; MBPP: first closed Python block that defines a tested name, else the first closed Python block with a top-level def), closing fence line with its line break, checked at the start of each round on the committed output (grader text)",
+      "eos": "a mismatch where the draft token or the target token is a stop id (vd_v1_correctness.STOP_IDS and the decoder stop ids) is never free: EOS is never admitted for free and the target EOS is never replaced",
+      "ledger": "free admissions are not counted in the ledger, in per_block or in admission_summary",
+      "hook": "admission.PostAnswerHook"
+    }
+  },
+  "honest_framing": "This arm leaves the text after the graded answer unverified. It is a speed result on ungraded text, not an acceptance gain on the answer itself (plan section 7).",
+  "time_utc": "2026-10-29 03:50:50 UTC",
+  "time_ist": "2026-10-29 09:20:50 IST"
+}

@@ -1,0 +1,182 @@
+{
+  "label": "step-200",
+  "code": {
+    "replay_tokens_per_round": 6.802778991841492,
+    "decode_tokens_per_round": 7.724453470506102,
+    "identical_outputs": 1,
+    "mean_common_prefix": 0.222842859285819,
+    "correct": 1,
+    "decoded": 6
+  },
+  "general": {
+    "replay_tokens_per_round": 3.3053946618541032,
+    "decode_tokens_per_round": 3.6793823326432022,
+    "identical_outputs": 3,
+    "mean_common_prefix": 0.6067446344735078,
+    "correct": null,
+    "decoded": 6
+  },
+  "math": {
+    "replay_tokens_per_round": 5.9999957292649135,
+    "decode_tokens_per_round": 5.944555133594605,
+    "identical_outputs": 1,
+    "mean_common_prefix": 0.46133860218818484,
+    "correct": 2,
+    "decoded": 6
+  },
+  "all": {
+    "replay_tokens_per_round": 5.36938979432017,
+    "decode_tokens_per_round": 5.782796978914636,
+    "identical_outputs": 5,
+    "decoded": 18,
+    "correct": 3,
+    "checked": 12
+  },
+  "details": [
+    {
+      "prompt_id": "mbpp:train:1",
+      "domain": "code",
+      "tokens_per_round": 4.107142857142857,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 345
+    },
+    {
+      "prompt_id": "mbpp:train:3",
+      "domain": "code",
+      "tokens_per_round": 14.166666666666666,
+      "identical": false,
+      "correct": true,
+      "output_tokens": 85
+    },
+    {
+      "prompt_id": "mbpp:train:62",
+      "domain": "code",
+      "tokens_per_round": 6.9818181818181815,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "mbpp:train:89",
+      "domain": "code",
+      "tokens_per_round": 7.538461538461538,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 98
+    },
+    {
+      "prompt_id": "mbpp:train:19",
+      "domain": "code",
+      "tokens_per_round": 8.5,
+      "identical": true,
+      "correct": false,
+      "output_tokens": 17
+    },
+    {
+      "prompt_id": "mbpp:train:22",
+      "domain": "code",
+      "tokens_per_round": 5.052631578947368,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "alpaca:train:4620",
+      "domain": "general",
+      "tokens_per_round": 2.6739130434782608,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 123
+    },
+    {
+      "prompt_id": "alpaca:train:9214",
+      "domain": "general",
+      "tokens_per_round": 3.6666666666666665,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 55
+    },
+    {
+      "prompt_id": "alpaca:train:29120",
+      "domain": "general",
+      "tokens_per_round": 2.2,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 143
+    },
+    {
+      "prompt_id": "alpaca:train:19600",
+      "domain": "general",
+      "tokens_per_round": 2.5357142857142856,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 71
+    },
+    {
+      "prompt_id": "alpaca:train:3224",
+      "domain": "general",
+      "tokens_per_round": 8.0,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 16
+    },
+    {
+      "prompt_id": "alpaca:train:25421",
+      "domain": "general",
+      "tokens_per_round": 3.0,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 87
+    },
+    {
+      "prompt_id": "gsm8k:train:2623",
+      "domain": "math",
+      "tokens_per_round": 5.890625,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 377
+    },
+    {
+      "prompt_id": "gsm8k:train:7319",
+      "domain": "math",
+      "tokens_per_round": 8.3125,
+      "identical": false,
+      "correct": true,
+      "output_tokens": 266
+    },
+    {
+      "prompt_id": "gsm8k:train:3118",
+      "domain": "math",
+      "tokens_per_round": 4.173913043478261,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "gsm8k:train:4152",
+      "domain": "math",
+      "tokens_per_round": 5.818181818181818,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "gsm8k:train:1931",
+      "domain": "math",
+      "tokens_per_round": 6.508474576271187,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "gsm8k:train:1735",
+      "domain": "math",
+      "tokens_per_round": 4.963636363636364,
+      "identical": true,
+      "correct": true,
+      "output_tokens": 273
+    }
+  ],
+  "train_kl_recent": 0.001150680215232569
+}

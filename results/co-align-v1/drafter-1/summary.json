@@ -1,0 +1,523 @@
+{
+  "best": {
+    "step": 2000,
+    "score": 5.918216068783488,
+    "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-1/checkpoint-002000"
+  },
+  "baseline": {
+    "replay_tokens_per_round": 5.491105651919522,
+    "decode_tokens_per_round": 5.888918438991916,
+    "identical_outputs": 9,
+    "decoded": 18,
+    "correct": 2,
+    "checked": 6
+  },
+  "steps": 6280,
+  "elapsed_seconds": 1685.6609177589417,
+  "evals": [
+    {
+      "step": 0,
+      "label": "step-0",
+      "code": {
+        "replay_tokens_per_round": 6.580932351330313,
+        "decode_tokens_per_round": 7.034200779727095,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.6697772483019184,
+        "decode_tokens_per_round": 2.7750699513381996,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.222607356126333,
+        "decode_tokens_per_round": 7.857484585910452,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.491105651919522,
+        "decode_tokens_per_round": 5.888918438991916,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 500,
+      "label": "step-500",
+      "code": {
+        "replay_tokens_per_round": 6.492239328663936,
+        "decode_tokens_per_round": 6.815691856452726,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.896754500265794,
+        "decode_tokens_per_round": 3.0625753683975785,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 6.97381470418202,
+        "decode_tokens_per_round": 7.3680134877427745,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.45426951103725,
+        "decode_tokens_per_round": 5.748760237531027,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 1000,
+      "label": "step-1000",
+      "code": {
+        "replay_tokens_per_round": 6.487100008443093,
+        "decode_tokens_per_round": 6.778333333333333,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.8150698455180363,
+        "decode_tokens_per_round": 3.063044277022493,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 6.9935348808764335,
+        "decode_tokens_per_round": 7.51630728043033,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.431901578279188,
+        "decode_tokens_per_round": 5.785894963595386,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 1500,
+      "label": "step-1500",
+      "code": {
+        "replay_tokens_per_round": 6.319313221500721,
+        "decode_tokens_per_round": 6.717061191626409,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.82626931638966,
+        "decode_tokens_per_round": 3.064467361094728,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 6.879947121380659,
+        "decode_tokens_per_round": 7.416101197482996,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.341843219757013,
+        "decode_tokens_per_round": 5.732543250068044,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 2000,
+      "label": "step-2000",
+      "code": {
+        "replay_tokens_per_round": 6.585458662714097,
+        "decode_tokens_per_round": 7.034848484848485,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.8407675600503715,
+        "decode_tokens_per_round": 3.079898373900374,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.064488851567792,
+        "decode_tokens_per_round": 7.639901347601607,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.49690502477742,
+        "decode_tokens_per_round": 5.918216068783488,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 2500,
+      "label": "step-2500",
+      "code": {
+        "replay_tokens_per_round": 6.168765782828283,
+        "decode_tokens_per_round": 6.372448979591836,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.820832452606819,
+        "decode_tokens_per_round": 3.077439594312296,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.022757868302949,
+        "decode_tokens_per_round": 7.594823323387819,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.33745203457935,
+        "decode_tokens_per_round": 5.681570632430651,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 3000,
+      "label": "step-3000",
+      "code": {
+        "replay_tokens_per_round": 6.428194395745676,
+        "decode_tokens_per_round": 7.014814814814815,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.8171154002480048,
+        "decode_tokens_per_round": 3.060551619150606,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.097907866879888,
+        "decode_tokens_per_round": 7.560701555413601,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.447739220957856,
+        "decode_tokens_per_round": 5.878689329793008,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 3500,
+      "label": "step-3500",
+      "code": {
+        "replay_tokens_per_round": 6.473935757235364,
+        "decode_tokens_per_round": 6.868981481481481,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.9049512359259464,
+        "decode_tokens_per_round": 3.064275924685402,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 6.998840164467152,
+        "decode_tokens_per_round": 7.510127259820082,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.459242385876155,
+        "decode_tokens_per_round": 5.814461555328988,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 4000,
+      "label": "step-4000",
+      "code": {
+        "replay_tokens_per_round": 6.210109851413563,
+        "decode_tokens_per_round": 6.718187830687831,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.8106970170676635,
+        "decode_tokens_per_round": 3.0454259745677192,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.019841940475855,
+        "decode_tokens_per_round": 7.529856649712794,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.346882936319027,
+        "decode_tokens_per_round": 5.764490151656115,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 4500,
+      "label": "step-4500",
+      "code": {
+        "replay_tokens_per_round": 6.4476118656097485,
+        "decode_tokens_per_round": 6.948416536182493,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.816133342655872,
+        "decode_tokens_per_round": 3.048862036978465,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.029853037334238,
+        "decode_tokens_per_round": 7.495469049813035,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.431199415199952,
+        "decode_tokens_per_round": 5.830915874324664,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 5000,
+      "label": "step-5000",
+      "code": {
+        "replay_tokens_per_round": 6.420998817966903,
+        "decode_tokens_per_round": 6.866958320485147,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.901030619544608,
+        "decode_tokens_per_round": 3.04818082788671,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.072676805762795,
+        "decode_tokens_per_round": 7.5926656783880615,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.464902081091435,
+        "decode_tokens_per_round": 5.8359349422533064,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 5500,
+      "label": "step-5500",
+      "code": {
+        "replay_tokens_per_round": 6.473707151300236,
+        "decode_tokens_per_round": 6.81864640190727,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.821750478157471,
+        "decode_tokens_per_round": 3.0568883108799074,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.007376684912253,
+        "decode_tokens_per_round": 7.5688274256151225,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.434278104789986,
+        "decode_tokens_per_round": 5.814787379467433,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 6000,
+      "label": "step-6000",
+      "code": {
+        "replay_tokens_per_round": 6.5536889914939405,
+        "decode_tokens_per_round": 6.81864640190727,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.8177413828568767,
+        "decode_tokens_per_round": 3.0597209535676746,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.026467799398827,
+        "decode_tokens_per_round": 7.548188514652078,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.465966057916549,
+        "decode_tokens_per_round": 5.808851956709008,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 6280,
+      "label": "step-6280",
+      "code": {
+        "replay_tokens_per_round": 6.4386745507041105,
+        "decode_tokens_per_round": 6.81584318360914,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.830329095595425,
+        "decode_tokens_per_round": 3.0457540338704625,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.022215842205694,
+        "decode_tokens_per_round": 7.535720384512061,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.43040649616841,
+        "decode_tokens_per_round": 5.799105867330555,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    }
+  ]
+}

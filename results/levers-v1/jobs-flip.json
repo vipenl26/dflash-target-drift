@@ -1,0 +1,188 @@
+[
+ {
+  "name": "train-sd-v2-flip-g2-l1",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sd-v2-flip-g2-l1",
+   "--selected",
+   "results/levers-v1/simple-drift/data/p100.jsonl",
+   "--objective",
+   "flip",
+   "--flip-max-gap",
+   "2.0",
+   "--traj-anchor-weight",
+   "1.0",
+   "--lora-preset",
+   "narrow",
+   "--no-anchor",
+   "--general-ce",
+   "196",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l1/best-checkpoint.json",
+  "timeout_hours": 4.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "evalx-sd-v2-flip-g2-l1",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l1/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sd-v2-flip-g2-l1/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sd-v2-flip-g2-l1/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "train-sd-v2-flip-g2-l4",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sd-v2-flip-g2-l4",
+   "--selected",
+   "results/levers-v1/simple-drift/data/p100.jsonl",
+   "--objective",
+   "flip",
+   "--flip-max-gap",
+   "2.0",
+   "--traj-anchor-weight",
+   "4.0",
+   "--lora-preset",
+   "narrow",
+   "--no-anchor",
+   "--general-ce",
+   "196",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l4/best-checkpoint.json",
+  "timeout_hours": 4.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "evalx-sd-v2-flip-g2-l4",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l4/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sd-v2-flip-g2-l4/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sd-v2-flip-g2-l4/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "train-sd-v2-flip-all-l1",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sd-v2-flip-all-l1",
+   "--selected",
+   "results/levers-v1/simple-drift/data/p100.jsonl",
+   "--objective",
+   "flip",
+   "--flip-max-gap",
+   "100.0",
+   "--traj-anchor-weight",
+   "1.0",
+   "--lora-preset",
+   "narrow",
+   "--no-anchor",
+   "--general-ce",
+   "196",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-all-l1/best-checkpoint.json",
+  "timeout_hours": 4.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "evalx-sd-v2-flip-all-l1",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-all-l1/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sd-v2-flip-all-l1/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sd-v2-flip-all-l1/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-adapters-dev-x-flip",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dev-x.json",
+   "--skip-missing",
+   "--skip-existing",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l1/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l4/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-all-l1/adapter"
+  ],
+  "timeout_hours": 3.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-adapters-dflash-flip",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dflash-32.json",
+   "--skip-missing",
+   "--skip-existing",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l1/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-g2-l4/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v2-flip-all-l1/adapter"
+  ],
+  "timeout_hours": 3.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-summary-flip",
+  "args": [
+   "scripts/block_replay.py",
+   "--summarize",
+   "results/levers-v1/block-replay",
+   "--summary-output",
+   "results/levers-v1/block-replay/summary.md"
+  ],
+  "timeout_hours": 0.1,
+  "needed_mib": 1
+ }
+]

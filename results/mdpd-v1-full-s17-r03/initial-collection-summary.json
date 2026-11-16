@@ -1,0 +1,15 @@
+{
+  "counters": {
+    "censored_blocks_excluded": 504,
+    "rollout_output_tokens": 37551,
+    "rollout_draft_proposals": 120285,
+    "rollout_prompts": 163,
+    "development_output_tokens": 3879,
+    "candidate_blocks_scored": 1706,
+    "continuation_output_tokens": 17290,
+    "continuation_pairs_checked": 50,
+    "continuation_pairs_passed": 32
+  },
+  "selected_blocks": 32,
+  "required": 32
+}

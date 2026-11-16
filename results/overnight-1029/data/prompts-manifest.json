@@ -1,0 +1,55 @@
+{
+  "gsm8k": {
+    "pool": 7473,
+    "kept": 7473,
+    "d1_train": 600,
+    "dropped": {
+      "eval_overlap": 0,
+      "dev": 0,
+      "duplicate": 0
+    }
+  },
+  "math": {
+    "pool": 4825,
+    "kept": 4808,
+    "d1_train": 400,
+    "dropped": {
+      "eval_overlap": 0,
+      "dev": 16,
+      "duplicate": 1
+    }
+  },
+  "mbpp": {
+    "pool": 474,
+    "kept": 472,
+    "d1_train": 253,
+    "dropped": {
+      "eval_overlap": 2,
+      "dev": 0,
+      "duplicate": 0
+    }
+  },
+  "pilot_counts": {
+    "gsm8k": 75,
+    "math": 75,
+    "mbpp": 50
+  },
+  "pilot_sha256": "625e74f738ae23d300950b904c04befd9f42a650d2316a3e8e47f3390736bcb4",
+  "main_counts": {
+    "gsm8k": 1014,
+    "math": 1014,
+    "mbpp": 472
+  },
+  "main_sha256": "a4d2d09cf582c18e40a8e07f25bdf8bb82cc8c5a1f6faf653cfbe605bbae973e",
+  "seed": 17,
+  "eval_sets": [
+    "gsm8k",
+    "math500",
+    "humaneval",
+    "mbpp"
+  ],
+  "eval_texts": 4058,
+  "mbpp_eval_task_ids": 257,
+  "format": "official gsm8k / math500 / mbpp format, official _apply_chat_template (enable_thinking False)",
+  "note": "main contains the pilot prompts; gsm8k and math fill what mbpp cannot (474 MBPP tasks at most)"
+}

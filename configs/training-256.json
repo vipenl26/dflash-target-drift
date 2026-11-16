@@ -1,0 +1,13 @@
+{
+  "seed": 43,
+  "margin": 0.1,
+  "kl_weight": 10.0,
+  "learning_rate": 0.00001,
+  "optimizer_steps": 256,
+  "gradient_accumulation": 4,
+  "anchor_positions_per_context": 16,
+  "max_grad_norm": 1.0,
+  "checkpoint_interval": 64,
+  "validation_limit": null,
+  "note": "Continue adapter weights from the 32-step pilot with a fresh optimizer. Uses the existing training-only rejection set and original frozen base for KL. All 97 held-out rejection examples are evaluated. Quality and speed checks are required before checkpoint selection."
+}

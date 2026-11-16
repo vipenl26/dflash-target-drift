@@ -1,0 +1,135 @@
+{
+  "run_name": "mdpd-v1-full-s17-r02",
+  "selected_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r02/base-zero-adapter",
+  "jobs": [
+    {
+      "name": "gpu-smoke",
+      "status": "complete",
+      "started_utc": "2026-10-16T22:09:47.664877+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_training.py",
+        "--config",
+        "/home/vipen/Documents/viplol/target-drift/configs/mdpd-overnight.json",
+        "--smoke",
+        "--deadline-unix",
+        "1792189187.6648722"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r02/gpu-smoke.log",
+      "pid": 107592,
+      "returncode": 0,
+      "finished_utc": "2026-10-16T22:09:58.955335+00:00"
+    },
+    {
+      "name": "training",
+      "status": "complete",
+      "started_utc": "2026-10-16T22:09:58.957407+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_training.py",
+        "--config",
+        "/home/vipen/Documents/viplol/target-drift/configs/mdpd-overnight.json",
+        "--deadline-unix",
+        "1792211987.6573782"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r02/training.log",
+      "pid": 107614,
+      "returncode": 0,
+      "finished_utc": "2026-10-16T22:30:29.808544+00:00"
+    },
+    {
+      "name": "distribution-drift",
+      "status": "failed",
+      "started_utc": "2026-10-16T22:30:29.809627+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_drift.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r02/base-zero-adapter",
+        "--limit",
+        "64",
+        "--generation-limit",
+        "12",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r02/distribution-drift.json"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r02/distribution-drift.log",
+      "pid": 109523,
+      "returncode": -15,
+      "finished_utc": "2026-10-16T22:30:41.896696+00:00"
+    },
+    {
+      "name": "base-speed-r0",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-speed-r0",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-speed-r1",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-speed-r1",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-speed-r2",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-speed-r2",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-functional",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-functional",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-quality",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-quality",
+      "status": "skipped-deadline-or-stop"
+    }
+  ],
+  "training": {
+    "stage": "stopped-diagnostic",
+    "run_name": "mdpd-v1-full-s17-r02",
+    "pid": 107614,
+    "step": 0,
+    "cycle": 0,
+    "updated_utc": "2026-10-16T22:30:28.672996+00:00",
+    "elapsed_seconds": 1224.4669077396393,
+    "counters": {
+      "censored_blocks_excluded": 465,
+      "rollout_output_tokens": 33090,
+      "rollout_draft_proposals": 108900,
+      "rollout_prompts": 144,
+      "development_output_tokens": 3879,
+      "candidate_blocks_scored": 1306,
+      "continuation_output_tokens": 12144,
+      "continuation_pairs_checked": 34,
+      "continuation_pairs_passed": 21
+    },
+    "output": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r02",
+    "data": "/home/vipen/Documents/viplol/data/target-drift/mdpd-v1-full-s17-r02",
+    "best_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r02/base-zero-adapter",
+    "stop_reason": "insufficient-checked-blocks",
+    "note": "Larger collection and training skipped because the diagnostic did not pass."
+  },
+  "quality_budget_certified": false,
+  "comparisons": {
+    "speed": {}
+  },
+  "note": "An overnight pilot. Measured drift and small quality checks do not establish a one-percentage-point quality bound."
+}

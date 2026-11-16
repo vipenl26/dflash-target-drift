@@ -1,0 +1,9 @@
+[
+  {"name": "sld-collect-fresh",
+   "args": ["scripts/sld_collect.py", "--config", "configs/levers-v1.json", "--section", "sld", "--no-source-prompts",
+            "--domains", "math", "code", "--generators", "greedy", "relaxed",
+            "--extra-gsm8k", "600", "--extra-pool", "math-train=400", "--extra-pool", "mbpp-full-train=254",
+            "--output-dir", "results/levers-v1/sld-v1-collect-fresh"],
+   "done_marker": "results/levers-v1/sld-v1-collect-fresh/manifest.json",
+   "timeout_hours": 6.5, "memory_cap_gib": 10}
+]

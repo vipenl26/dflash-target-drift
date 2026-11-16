@@ -1,0 +1,15 @@
+[
+  {"name": "timing-exclusive-reference",
+   "args": ["scripts/eval_levers.py", "--config", "configs/levers-v1.json", "--reference", "--timing-repeats", "3",
+            "--reference-file", "results/levers-v1/timing-exclusive/reference-dev.json",
+            "--output", "results/levers-v1/timing-exclusive/reference-dev.json"],
+   "done_marker": "results/levers-v1/timing-exclusive/reference-dev.json",
+   "timeout_hours": 1.0},
+  {"name": "timing-exclusive-sld-r1",
+   "args": ["scripts/eval_levers.py", "--config", "configs/levers-v1.json", "--timing-repeats", "3", "--skip-drift",
+            "--adapter", "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+            "--reference-file", "results/levers-v1/timing-exclusive/reference-dev.json",
+            "--output", "results/levers-v1/timing-exclusive/sld-v1-r1.json"],
+   "done_marker": "results/levers-v1/timing-exclusive/sld-v1-r1.json",
+   "timeout_hours": 1.0}
+]

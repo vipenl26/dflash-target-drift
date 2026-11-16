@@ -1,0 +1,98 @@
+{
+  "gsm8k:train:7319": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "2",
+    "expected": "2"
+  },
+  "gsm8k:train:7433": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "10",
+    "expected": "10"
+  },
+  "gsm8k:train:4152": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "120",
+    "expected": "120"
+  },
+  "gsm8k:train:1931": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "4914",
+    "expected": "4914"
+  },
+  "gsm8k:train:5627": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "129",
+    "expected": "129"
+  },
+  "gsm8k:train:2623": {
+    "passed": false,
+    "status": "numeric-final-answer",
+    "predicted": "207",
+    "expected": "163"
+  },
+  "gsm8k:train:4156": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "18",
+    "expected": "18"
+  },
+  "gsm8k:train:6087": {
+    "passed": true,
+    "status": "numeric-final-answer",
+    "predicted": "121",
+    "expected": "121"
+  },
+  "mbpp:train:47": {
+    "passed": true,
+    "status": "isolated-training-tests",
+    "returncode": 0,
+    "stderr": ""
+  },
+  "mbpp:train:19": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n    assert is_upper(\"person\") ==\"PERSON\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "mbpp:train:85": {
+    "passed": true,
+    "status": "isolated-training-tests",
+    "returncode": 0,
+    "stderr": ""
+  },
+  "mbpp:train:87": {
+    "passed": true,
+    "status": "isolated-training-tests",
+    "returncode": 0,
+    "stderr": ""
+  },
+  "mbpp:train:1": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n    assert get_ludic(10) == [1, 2, 3, 5, 7]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "mbpp:train:62": {
+    "passed": false,
+    "status": "isolated-training-tests",
+    "returncode": 1,
+    "stderr": "  File \"<string>\", line 41\n    Length of LCS: 4\n           ^^\nSyntaxError: invalid syntax\n"
+  },
+  "mbpp:train:3": {
+    "passed": true,
+    "status": "isolated-training-tests",
+    "returncode": 0,
+    "stderr": ""
+  },
+  "mbpp:train:60": {
+    "passed": true,
+    "status": "isolated-training-tests",
+    "returncode": 0,
+    "stderr": ""
+  }
+}

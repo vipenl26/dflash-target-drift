@@ -1,0 +1,57 @@
+{
+  "metrics": [
+    {
+      "task": "arc_challenge",
+      "metric": "acc,none",
+      "baseline": 0.390625,
+      "adapted": 0.390625,
+      "drop_pp": 0.0
+    },
+    {
+      "task": "arc_challenge",
+      "metric": "acc_norm,none",
+      "baseline": 0.359375,
+      "adapted": 0.359375,
+      "drop_pp": 0.0
+    },
+    {
+      "task": "hellaswag",
+      "metric": "acc,none",
+      "baseline": 0.40625,
+      "adapted": 0.40625,
+      "drop_pp": 0.0
+    },
+    {
+      "task": "hellaswag",
+      "metric": "acc_norm,none",
+      "baseline": 0.484375,
+      "adapted": 0.484375,
+      "drop_pp": 0.0
+    },
+    {
+      "task": "winogrande",
+      "metric": "acc,none",
+      "baseline": 0.5625,
+      "adapted": 0.5625,
+      "drop_pp": 0.0
+    },
+    {
+      "task": "gsm8k",
+      "metric": "exact_match,strict-match",
+      "baseline": 0.609375,
+      "adapted": 0.609375,
+      "drop_pp": 0.0
+    },
+    {
+      "task": "gsm8k",
+      "metric": "exact_match,flexible-extract",
+      "baseline": 0.796875,
+      "adapted": 0.796875,
+      "drop_pp": 0.0
+    }
+  ],
+  "samples_per_task": 64,
+  "quality_budget_pp": 1,
+  "certifies_quality_budget": false,
+  "note": "Limited paired diagnostic. A 64-example accuracy score changes by 1.5625 percentage points per example. No checkpoint is approved against the one-point budget by this run. Coding pass@1 and MT-Bench judging are not included."
+}

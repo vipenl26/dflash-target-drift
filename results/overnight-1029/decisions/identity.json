@@ -1,0 +1,92 @@
+{
+  "gate": "identity",
+  "verdict": "PASS",
+  "harness_exit": 0,
+  "compared": 8,
+  "equal": 8,
+  "reference": "results/vd-v1-fullset/strict",
+  "rows": [
+    {
+      "dataset": "gsm8k",
+      "index": 0,
+      "rounds": 43,
+      "ref_rounds": 43,
+      "tokens_per_round": 5.767441860465116,
+      "length": 247,
+      "ref_length": 247,
+      "equal": true
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 1,
+      "rounds": 35,
+      "ref_rounds": 35,
+      "tokens_per_round": 4.714285714285714,
+      "length": 166,
+      "ref_length": 166,
+      "equal": true
+    },
+    {
+      "dataset": "humaneval",
+      "index": 0,
+      "rounds": 73,
+      "ref_rounds": 73,
+      "tokens_per_round": 6.123287671232877,
+      "length": 446,
+      "ref_length": 446,
+      "equal": true
+    },
+    {
+      "dataset": "humaneval",
+      "index": 1,
+      "rounds": 78,
+      "ref_rounds": 78,
+      "tokens_per_round": 5.653846153846154,
+      "length": 440,
+      "ref_length": 440,
+      "equal": true
+    },
+    {
+      "dataset": "math500",
+      "index": 0,
+      "rounds": 52,
+      "ref_rounds": 52,
+      "tokens_per_round": 6.884615384615385,
+      "length": 357,
+      "ref_length": 357,
+      "equal": true
+    },
+    {
+      "dataset": "math500",
+      "index": 1,
+      "rounds": 80,
+      "ref_rounds": 80,
+      "tokens_per_round": 9.675,
+      "length": 773,
+      "ref_length": 773,
+      "equal": true
+    },
+    {
+      "dataset": "mbpp",
+      "index": 0,
+      "rounds": 81,
+      "ref_rounds": 81,
+      "tokens_per_round": 5.049382716049383,
+      "length": 408,
+      "ref_length": 408,
+      "equal": true
+    },
+    {
+      "dataset": "mbpp",
+      "index": 1,
+      "rounds": 52,
+      "ref_rounds": 52,
+      "tokens_per_round": 6.1923076923076925,
+      "length": 321,
+      "ref_length": 321,
+      "equal": true
+    }
+  ],
+  "time_utc": "2026-10-28 22:10:47 UTC",
+  "time_ist": "2026-10-29 03:40:47 IST"
+}

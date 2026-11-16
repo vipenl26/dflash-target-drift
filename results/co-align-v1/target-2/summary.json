@@ -1,0 +1,270 @@
+{
+  "best": {
+    "step": 200,
+    "score": 5.986759667194376,
+    "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/target-2/checkpoint-000200",
+    "kl": 0.0012653027661144733
+  },
+  "baseline": {
+    "replay_tokens_per_round": 5.595111028251314,
+    "decode_tokens_per_round": 5.938818782095606,
+    "identical_outputs": 9,
+    "decoded": 18,
+    "correct": 2,
+    "checked": 6
+  },
+  "evals": [
+    {
+      "step": 0,
+      "label": "step-0",
+      "code": {
+        "replay_tokens_per_round": 6.638096110878369,
+        "decode_tokens_per_round": 6.996549344375431,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.9054064257937856,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.9292699534618056,
+        "decode_tokens_per_round": 3.117907203818475,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.875,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.217967020413769,
+        "decode_tokens_per_round": 7.701999798092914,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.89966042433229,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.595111028251314,
+        "decode_tokens_per_round": 5.938818782095606,
+        "identical_outputs": 9,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      }
+    },
+    {
+      "step": 100,
+      "label": "step-100",
+      "code": {
+        "replay_tokens_per_round": 6.63298958555106,
+        "decode_tokens_per_round": 6.945586820586821,
+        "identical_outputs": 5,
+        "mean_common_prefix": 0.8631498470948012,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.9512181413733964,
+        "decode_tokens_per_round": 3.0883597288315143,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.37616726989011634,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.2455139869955785,
+        "decode_tokens_per_round": 7.75609669237718,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.7218766018219166,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.609907237973346,
+        "decode_tokens_per_round": 5.930014413931839,
+        "identical_outputs": 6,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      },
+      "train_kl_recent": 0.0008018947555683553
+    },
+    {
+      "step": 200,
+      "label": "step-200",
+      "code": {
+        "replay_tokens_per_round": 6.6669028358647004,
+        "decode_tokens_per_round": 6.979925303454714,
+        "identical_outputs": 4,
+        "mean_common_prefix": 0.7170593121153773,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.9319314507393854,
+        "decode_tokens_per_round": 3.0721655722755252,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.40481310322344966,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.278529418619557,
+        "decode_tokens_per_round": 7.908188125852889,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.5053731748591858,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.625787901741213,
+        "decode_tokens_per_round": 5.986759667194376,
+        "identical_outputs": 5,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      },
+      "train_kl_recent": 0.0012653027661144733
+    },
+    {
+      "step": 300,
+      "label": "step-300",
+      "code": {
+        "replay_tokens_per_round": 6.557186926773791,
+        "decode_tokens_per_round": 6.409446354299296,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.5517101685053641,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.943538596359182,
+        "decode_tokens_per_round": 3.0887073336444515,
+        "identical_outputs": 1,
+        "mean_common_prefix": 0.36607612405678297,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.174831317186317,
+        "decode_tokens_per_round": 8.07542169664121,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.6378117552448771,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.5585189467730975,
+        "decode_tokens_per_round": 5.857858461528319,
+        "identical_outputs": 4,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      },
+      "train_kl_recent": 0.00044797707778343465
+    },
+    {
+      "step": 400,
+      "label": "step-400",
+      "code": {
+        "replay_tokens_per_round": 6.557186926773791,
+        "decode_tokens_per_round": 6.45193156073799,
+        "identical_outputs": 3,
+        "mean_common_prefix": 0.609323337229644,
+        "correct": 0,
+        "decoded": 6
+      },
+      "general": {
+        "replay_tokens_per_round": 2.8550191684457324,
+        "decode_tokens_per_round": 3.0463529201997446,
+        "identical_outputs": 2,
+        "mean_common_prefix": 0.4718106662968442,
+        "correct": null,
+        "decoded": 6
+      },
+      "math": {
+        "replay_tokens_per_round": 7.327302111982817,
+        "decode_tokens_per_round": 8.166684163687647,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.5486190469115438,
+        "correct": 2,
+        "decoded": 6
+      },
+      "all": {
+        "replay_tokens_per_round": 5.579836069067447,
+        "decode_tokens_per_round": 5.888322881541794,
+        "identical_outputs": 5,
+        "decoded": 18,
+        "correct": 2,
+        "checked": 6
+      },
+      "train_kl_recent": 0.002663396910065785
+    }
+  ],
+  "config": {
+    "run_name": "target-2",
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "o_proj",
+        "down_proj"
+      ],
+      "layers_to_transform": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "layers_pattern": "layers"
+    },
+    "max_context_tokens": 768,
+    "blocks_per_sequence": 8,
+    "decay": 0.9,
+    "kl_positions": 24,
+    "kl_budget": 0.002,
+    "kl_initial_multiplier": 30.0,
+    "kl_dual_lr": 0.0,
+    "kl_multiplier_max": 30.0,
+    "learning_rate": 2e-05,
+    "warmup_steps": 20,
+    "optimizer_steps": 400,
+    "gradient_accumulation": 4,
+    "max_grad_norm": 1.0,
+    "eval_interval": 100,
+    "eval_replay_prompts_per_domain": 8,
+    "eval_decode_prompts_per_domain": 6,
+    "eval_max_new_tokens": 384,
+    "note": "Stage 2 of co-align-v1: fixed KL weight, drafter from --draft"
+  },
+  "elapsed_seconds": 364.3199269771576
+}

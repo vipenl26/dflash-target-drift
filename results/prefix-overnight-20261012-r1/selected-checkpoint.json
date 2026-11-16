@@ -1,0 +1,60 @@
+{
+  "path": "/home/harsha/viplol/models/target-drift/prefix-overnight-20261012-r1/checkpoint-000000",
+  "step": 0,
+  "validation": {
+    "domains": {
+      "math": {
+        "blocks": 48,
+        "mean_accepted_draft_tokens": 4.604166666666667,
+        "soft_prefix_length": 4.693499981115262,
+        "collection_mean_accepted": 4.604166666666667,
+        "block_drift": {
+          "mean_kl": 1.0380712862608033e-08,
+          "tail_kl": 5.677909886050175e-08,
+          "positions": 676
+        },
+        "ordinary_drift": {
+          "mean_kl": 1.1954687018089771e-08,
+          "tail_kl": 6.078171456745342e-08,
+          "positions": 256
+        }
+      },
+      "code": {
+        "blocks": 48,
+        "mean_accepted_draft_tokens": 4.0,
+        "soft_prefix_length": 3.99146331846714,
+        "collection_mean_accepted": 3.9583333333333335,
+        "block_drift": {
+          "mean_kl": 1.1441657442319774e-08,
+          "tail_kl": 6.048530785462812e-08,
+          "positions": 702
+        },
+        "ordinary_drift": {
+          "mean_kl": 1.1378149977758767e-08,
+          "tail_kl": 6.076069999275765e-08,
+          "positions": 256
+        }
+      },
+      "general": {
+        "blocks": 48,
+        "mean_accepted_draft_tokens": 1.9583333333333333,
+        "soft_prefix_length": 1.9857357529302437,
+        "collection_mean_accepted": 1.9583333333333333,
+        "block_drift": {
+          "mean_kl": 1.2317922760808466e-08,
+          "tail_kl": 5.8536184294805736e-08,
+          "positions": 720
+        },
+        "ordinary_drift": {
+          "mean_kl": 1.1224010165733489e-08,
+          "tail_kl": 5.5563619893151696e-08,
+          "positions": 256
+        }
+      }
+    },
+    "mean_accepted_draft_tokens": 3.5208333333333335,
+    "meets_measured_drift_budgets": true,
+    "note": "Fixed-block heldout diagnostics, not generated-task quality certification."
+  },
+  "selection": "Highest fixed-block heldout acceptance within measured drift budgets; task quality pending."
+}

@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+workspace.local.json
+dist/
+checkpoints/
+
+artifacts/*
+!artifacts/*-source.json
+
+# results/: keep reports, run scripts, tables and small summaries; drop raw outputs.
+# Summary JSON files under 100 KB are added with `git add -f` (size cannot be set here).
+results/**/*.json
+results/**/*.jsonl
+results/**/*.npz
+results/**/*.log
+results/**/*.out
+results/**/*.lock
+results/**/DONE

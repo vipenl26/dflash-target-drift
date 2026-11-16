@@ -1,0 +1,286 @@
+[
+ {
+  "name": "sld-collect-official",
+  "args": [
+   "scripts/sld_collect.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--section",
+   "sld",
+   "--no-source-prompts",
+   "--domains",
+   "code",
+   "--generators",
+   "greedy",
+   "relaxed",
+   "--extra-pool",
+   "mbpp-full-train-official=254",
+   "--output-dir",
+   "results/levers-v1/sld-v1-collect-official"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-collect-official/manifest.json",
+  "timeout_hours": 2.0,
+  "memory_cap_gib": 10
+ },
+ {
+  "name": "reference-dev-x",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--reference",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--output",
+   "results/levers-v1/reference-dev-x.json"
+  ],
+  "done_marker": "results/levers-v1/reference-dev-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "train-sld-v1-fresh-sft-narrow",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sld-v1-fresh-sft-narrow",
+   "--selected",
+   "results/levers-v1/sld-v1-collect-r1/selected.jsonl",
+   "results/levers-v1/sld-v1-collect-fresh/selected.jsonl",
+   "results/levers-v1/sld-v1-collect-official/selected.jsonl",
+   "--objective",
+   "sft",
+   "--lora-preset",
+   "narrow",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/best-checkpoint.json",
+  "timeout_hours": 4.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "evalx-sld-v1-fresh-sft-narrow",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sld-v1-fresh-sft-narrow/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-fresh-sft-narrow/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "train-sld-v1-fresh-pref-mid",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sld-v1-fresh-pref-mid",
+   "--selected",
+   "results/levers-v1/sld-v1-collect-r1/selected.jsonl",
+   "results/levers-v1/sld-v1-collect-fresh/selected.jsonl",
+   "results/levers-v1/sld-v1-collect-official/selected.jsonl",
+   "--objective",
+   "pref",
+   "--lora-preset",
+   "mid",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-pref-mid/best-checkpoint.json",
+  "timeout_hours": 4.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "evalx-sld-v1-fresh-pref-mid",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-pref-mid/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sld-v1-fresh-pref-mid/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-fresh-pref-mid/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "evalx-sld-v1-r1",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sld-v1-r1/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-r1/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "evalx-sld-v1-pref-mid",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-mid/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev-x.json",
+   "--extra-dev",
+   "/home/vipen/Documents/viplol/data/target-drift/fresh-pools/dev-official.jsonl",
+   "--output",
+   "results/levers-v1/sld-v1-pref-mid/paired-eval-x.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-pref-mid/paired-eval-x.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-adapters-dev-x",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dev-x.json",
+   "--skip-missing",
+   "--skip-existing",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1-narrow-long/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r2/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p25/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p50/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100-r64/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/adapter"
+  ],
+  "timeout_hours": 3.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-adapters-dflash",
+  "args": [
+   "scripts/block_replay.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--cache",
+   "results/levers-v1/block-replay/cache-dflash-32.json",
+   "--skip-missing",
+   "--skip-existing",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1-narrow-long/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r2/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p25/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p50/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sd-v1-p100-r64/adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/adapter"
+  ],
+  "timeout_hours": 3.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "replay-summary",
+  "args": [
+   "scripts/block_replay.py",
+   "--summarize",
+   "results/levers-v1/block-replay",
+   "--summary-output",
+   "results/levers-v1/block-replay/summary.md"
+  ],
+  "timeout_hours": 0.1,
+  "needed_mib": 1
+ },
+ {
+  "name": "report-final",
+  "args": [
+   "scripts/report_levers.py",
+   "--config",
+   "configs/levers-v1.json"
+  ],
+  "timeout_hours": 0.2,
+  "needed_mib": 1
+ },
+ {
+  "name": "select-final",
+  "args": [
+   "scripts/select_final.py",
+   "--candidates",
+   "results/levers-v1/sld-v1-fresh-sft-narrow/paired-eval-x.json",
+   "results/levers-v1/sld-v1-fresh-pref-mid/paired-eval-x.json",
+   "results/levers-v1/sld-v1-r1/paired-eval-x.json",
+   "results/levers-v1/sld-v1-pref-mid/paired-eval-x.json",
+   "--output",
+   "results/levers-v1/final-selection.json"
+  ],
+  "timeout_hours": 0.1,
+  "needed_mib": 1
+ },
+ {
+  "name": "quality-base-full",
+  "args": [
+   "scripts/evaluate_quality.py",
+   "--output",
+   "results/levers-v1/quality/base-full.json"
+  ],
+  "done_marker": "results/levers-v1/quality/base-full.json",
+  "timeout_hours": 6.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "quality-selected-full",
+  "args": [
+   "scripts/with_selected.py",
+   "--selection",
+   "results/levers-v1/final-selection.json",
+   "--",
+   "scripts/evaluate_quality.py",
+   "--adapter",
+   "{adapter}",
+   "--merge-adapter",
+   "--output",
+   "results/levers-v1/quality/{name}-merged-full.json"
+  ],
+  "timeout_hours": 6.0,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "report-last",
+  "args": [
+   "scripts/report_levers.py",
+   "--config",
+   "configs/levers-v1.json"
+  ],
+  "timeout_hours": 0.2,
+  "needed_mib": 1
+ }
+]

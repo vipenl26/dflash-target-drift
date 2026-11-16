@@ -1,0 +1,153 @@
+{
+  "experiment_id": "co-align-v1",
+  "seed": 17,
+  "source_run": "co-align-v1",
+  "gpu": {
+    "poll_seconds": 30,
+    "idle_checks": 3,
+    "wait_hours": 14,
+    "max_used_mib": 1500,
+    "max_utilization": 5,
+    "share_gpu": true,
+    "memory_cap_gib": 10.0,
+    "min_free_mib_to_start": 11500,
+    "kill_when_free_below_mib": 768,
+    "watchdog_seconds": 3,
+    "stage_retries": 1,
+    "note": "share_gpu: start when enough memory is free instead of waiting for an idle GPU; cap this process's allocator; kill own stage before the other tenant can be starved."
+  },
+  "eval": {
+    "dev_partitions": [
+      "validation",
+      "monitor"
+    ],
+    "max_new_tokens": 512,
+    "timing_repeats": 1,
+    "drift_limit": 64,
+    "drift_max_tokens": 256
+  },
+  "collect": {
+    "max_prompt_tokens": 400,
+    "max_new_tokens": 512,
+    "take": {
+      "gsm8k": 3000,
+      "math-train": 1500,
+      "code-alpaca": 1000,
+      "alpaca": 1000
+    },
+    "validation_per_domain": 16,
+    "imports": [
+      "mdpd-v1-full-s17-r03",
+      "sld-v1-collect-fresh",
+      "sld-v1-collect-official"
+    ],
+    "alpaca": {
+      "repo": "tatsu-lab/alpaca",
+      "split": "train"
+    },
+    "code_alpaca": {
+      "repo": "sahil2801/CodeAlpaca-20k",
+      "split": "train"
+    }
+  },
+  "drafter": {
+    "run_name": "drafter-1",
+    "lora": {
+      "r": 64,
+      "lora_alpha": 128,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "train_fc": true,
+    "support": "decay",
+    "decay": 0.9,
+    "max_context_tokens": 768,
+    "blocks_per_sequence": 8,
+    "learning_rate": 0.0001,
+    "warmup_steps": 20,
+    "epochs": 3,
+    "gradient_accumulation": 4,
+    "max_grad_norm": 1.0,
+    "eval_interval": 500,
+    "eval_replay_prompts_per_domain": 8,
+    "eval_decode_prompts_per_domain": 6,
+    "eval_max_new_tokens": 384,
+    "memory_cap_gib": 12,
+    "memory_note": "BF16 target 8.05 GB + drafter 1.07 GB + LoRA optimizer 0.5 GB; the 10 GiB shared cap OOMs at the first step (smoke 2026-10-25). Run with LEVERS_MEM_CAP_GIB=12 and PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True when 13.5 GB is free."
+  },
+  "fsd": {
+    "run_name": "target-2",
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "o_proj",
+        "down_proj"
+      ],
+      "layers_to_transform": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "layers_pattern": "layers"
+    },
+    "max_context_tokens": 768,
+    "blocks_per_sequence": 8,
+    "decay": 0.9,
+    "kl_positions": 24,
+    "kl_budget": 0.002,
+    "kl_initial_multiplier": 30.0,
+    "kl_dual_lr": 0.0,
+    "kl_multiplier_max": 30.0,
+    "learning_rate": 2e-05,
+    "warmup_steps": 20,
+    "optimizer_steps": 400,
+    "gradient_accumulation": 4,
+    "max_grad_norm": 1.0,
+    "eval_interval": 100,
+    "eval_replay_prompts_per_domain": 8,
+    "eval_decode_prompts_per_domain": 6,
+    "eval_max_new_tokens": 384,
+    "note": "Stage 2 of co-align-v1: fixed KL weight, drafter from --draft"
+  }
+}

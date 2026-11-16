@@ -1,0 +1,66 @@
+{
+  "upstream_repo": "https://github.com/z-lab/dflash",
+  "upstream_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+  "target": {
+    "repo_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B"
+  },
+  "drafter": {
+    "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+    "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+    "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16"
+  },
+  "settings": {
+    "datasets": [
+      "gsm8k",
+      "math500",
+      "humaneval",
+      "mbpp",
+      "mt-bench"
+    ],
+    "samples": 32,
+    "max_new_tokens": 512,
+    "output_dir": "results/dflash-vd-v1-delta-1-k0",
+    "adapter": null,
+    "reference_dir": "results/dflash-baseline-praj",
+    "draft": null,
+    "admission": "configs/vd-v1/delta-1-k0.json",
+    "judge": null
+  },
+  "temperature": 0,
+  "enable_thinking": false,
+  "block_size": 16,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "4.57.6",
+    "datasets": "5.0.1"
+  },
+  "timing_note": "Official decode timing excludes target prefill and first draft prefill; full wall time is also captured. Acceptance length includes one target-provided token. Final blocks may extend beyond the output cap.",
+  "dataset_revisions": {
+    "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "math500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "humaneval": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+    "mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "mt-bench": "e3a795c5e9a82ee40611c416b8a7786c73198991"
+  },
+  "adapter": null,
+  "trained_drafter": null,
+  "attention_implementation": "sdpa",
+  "admission": {
+    "config": {
+      "enabled": true,
+      "max_gap": 1.0,
+      "per_block": 64,
+      "k_min": 0,
+      "theta": 0.0,
+      "budget_rate": 1.0,
+      "budget_base": 1000000000,
+      "name": "delta-1-k0"
+    },
+    "config_file": "configs/vd-v1/delta-1-k0.json",
+    "judge_file": null,
+    "note": "vd-v1 verifier drift: the official decoder admits draft tokens by this rule; outputs are not the strict outputs"
+  }
+}

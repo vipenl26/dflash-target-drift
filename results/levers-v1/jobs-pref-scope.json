@@ -1,0 +1,141 @@
+[
+ {
+  "name": "smoke-pref-mid",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--smoke",
+   "--run-name",
+   "sld-v1-pref-smoke",
+   "--objective",
+   "pref",
+   "--lora-preset",
+   "mid",
+   "--selected",
+   "results/levers-v1/sld-v1-collect-r1/selected.jsonl"
+  ],
+  "timeout_hours": 0.5,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "train-sld-v1-pref-narrow",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sld-v1-pref-narrow",
+   "--selected",
+   "results/levers-v1/sld-v1-collect-r1/selected.jsonl",
+   "--objective",
+   "pref",
+   "--lora-preset",
+   "narrow",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/best-checkpoint.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "eval-sld-v1-pref-narrow",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev.json",
+   "--output",
+   "results/levers-v1/sld-v1-pref-narrow/paired-eval.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-pref-narrow/paired-eval.json",
+  "timeout_hours": 1.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "train-sld-v1-pref-mid",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sld-v1-pref-mid",
+   "--selected",
+   "results/levers-v1/sld-v1-collect-r1/selected.jsonl",
+   "--objective",
+   "pref",
+   "--lora-preset",
+   "mid",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-mid/best-checkpoint.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "eval-sld-v1-pref-mid",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-mid/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev.json",
+   "--output",
+   "results/levers-v1/sld-v1-pref-mid/paired-eval.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-pref-mid/paired-eval.json",
+  "timeout_hours": 1.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "train-sld-v1-sft-mid",
+  "args": [
+   "scripts/train_sld.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--run-name",
+   "sld-v1-sft-mid",
+   "--selected",
+   "results/levers-v1/sld-v1-collect-r1/selected.jsonl",
+   "--objective",
+   "sft",
+   "--lora-preset",
+   "mid",
+   "--skip-baseline-eval"
+  ],
+  "done_marker": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-sft-mid/best-checkpoint.json",
+  "timeout_hours": 1.5,
+  "memory_cap_gib": 14
+ },
+ {
+  "name": "eval-sld-v1-sft-mid",
+  "args": [
+   "scripts/eval_levers.py",
+   "--config",
+   "configs/levers-v1.json",
+   "--adapter",
+   "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-sft-mid/adapter",
+   "--reference-file",
+   "results/levers-v1/reference-dev.json",
+   "--output",
+   "results/levers-v1/sld-v1-sft-mid/paired-eval.json"
+  ],
+  "done_marker": "results/levers-v1/sld-v1-sft-mid/paired-eval.json",
+  "timeout_hours": 1.0,
+  "memory_cap_gib": 12
+ },
+ {
+  "name": "report",
+  "args": [
+   "scripts/report_levers.py",
+   "--config",
+   "configs/levers-v1.json"
+  ],
+  "timeout_hours": 0.2
+ }
+]

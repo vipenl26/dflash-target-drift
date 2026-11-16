@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "max_gap": 8.0,
+  "per_block": 2,
+  "k_min": 1,
+  "theta": 0.9837499988079071,
+  "budget_rate": 0.028,
+  "budget_base": 2,
+  "name": "omega-rank-k1-m2-ledger",
+  "note": "POST-HOC control of vd-v1 D3 (not pre-registered): the judge-arm config with the omega-rank judge of omega-rank-k1-m2-ledger.spec.json; theta matches the D1 dev count of the gate at 4 nats (as D2 did for the judges)."
+}

@@ -1,0 +1,16 @@
+{
+  "type": "mlp",
+  "scalars": [
+    "gap",
+    "best_logp",
+    "logp_c",
+    "entropy",
+    "rank_log",
+    "position",
+    "omega"
+  ],
+  "class_onehot": true,
+  "use_hidden": true,
+  "output": "value",
+  "weights": "configs/vd-v1/judge-B_v.npz"
+}

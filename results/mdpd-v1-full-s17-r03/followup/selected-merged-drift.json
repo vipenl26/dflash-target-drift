@@ -1,0 +1,790 @@
+{
+  "adapter": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+  "settings": {
+    "adapter": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+    "merge_adapter": true,
+    "limit": 64,
+    "max_tokens": 256,
+    "generation_limit": 12,
+    "max_new_tokens": 64,
+    "output": "results/mdpd-v1-full-s17-r03/followup/selected-merged-drift.json"
+  },
+  "summary": {
+    "all": {
+      "forward_kl_nats": 0.00021848814016434736,
+      "reverse_kl_nats": 0.00021829713776657666,
+      "argmax_flip_rate": 0.004111664191086319,
+      "base_nll": 2.1562111226092475,
+      "adapted_nll": 2.1567231698408706,
+      "tokens": 9242,
+      "base_perplexity": 8.638345942162148,
+      "adapted_perplexity": 8.642770315935136,
+      "tail_kl_nats": 0.001556519105451534
+    },
+    "code": {
+      "forward_kl_nats": 0.00020041376961237083,
+      "reverse_kl_nats": 0.00020036861555223042,
+      "argmax_flip_rate": 0.004201680699101731,
+      "base_nll": 1.6460228822096772,
+      "adapted_nll": 1.6459717289740299,
+      "tokens": 1666,
+      "base_perplexity": 5.186312181149151,
+      "adapted_perplexity": 5.186046891285284,
+      "tail_kl_nats": 0.0015773010286112166
+    },
+    "language": {
+      "forward_kl_nats": 0.0003111014589553787,
+      "reverse_kl_nats": 0.00031072766636532995,
+      "argmax_flip_rate": 0.0056665672662607105,
+      "base_nll": 3.3661136448721085,
+      "adapted_nll": 3.36724531483444,
+      "tokens": 3353,
+      "base_perplexity": 28.965736888344086,
+      "adapted_perplexity": 28.998535097591205,
+      "tail_kl_nats": 0.00174092968760912
+    },
+    "math": {
+      "forward_kl_nats": 0.00015208497734958652,
+      "reverse_kl_nats": 0.0001519815695964325,
+      "argmax_flip_rate": 0.0028415819004366824,
+      "base_nll": 1.3968387454741096,
+      "adapted_nll": 1.397081007473056,
+      "tokens": 4223,
+      "base_perplexity": 4.04240068914254,
+      "adapted_perplexity": 4.043380127849633,
+      "tail_kl_nats": 0.001295256454634632
+    }
+  },
+  "inference": "merged_bf16",
+  "evaluator_sha256": "1d77747afc854b3ebccaa7f50587608c2c1cb93ba47eca7dd22f00e5ca20bd33",
+  "context_sampling": "round_robin_by_domain",
+  "tail_fraction": 0.1,
+  "contexts": [
+    {
+      "id": "mbpp:0",
+      "domain": "code",
+      "tokens": 115,
+      "forward_kl_nats": 0.00018552901747170836,
+      "reverse_kl_nats": 0.00018481520237401128,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.2069488763809204,
+      "adapted_nll": 1.204294204711914
+    },
+    {
+      "id": "wikitext:3",
+      "domain": "language",
+      "tokens": 200,
+      "forward_kl_nats": 0.0003702238609548658,
+      "reverse_kl_nats": 0.00036772419116459787,
+      "argmax_flip_rate": 0.014999999664723873,
+      "base_nll": 3.3270232677459717,
+      "adapted_nll": 3.331047296524048
+    },
+    {
+      "id": "gsm8k:0",
+      "domain": "math",
+      "tokens": 124,
+      "forward_kl_nats": 0.00022679151152260602,
+      "reverse_kl_nats": 0.00022489958791993558,
+      "argmax_flip_rate": 0.024193547666072845,
+      "base_nll": 2.7647223472595215,
+      "adapted_nll": 2.768911600112915
+    },
+    {
+      "id": "mbpp:1",
+      "domain": "code",
+      "tokens": 35,
+      "forward_kl_nats": 0.0002819603541865945,
+      "reverse_kl_nats": 0.00027972570387646556,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.0447349548339844,
+      "adapted_nll": 2.0476067066192627
+    },
+    {
+      "id": "wikitext:4",
+      "domain": "language",
+      "tokens": 220,
+      "forward_kl_nats": 0.00025940078194253147,
+      "reverse_kl_nats": 0.0002599723811727017,
+      "argmax_flip_rate": 0.004545454401522875,
+      "base_nll": 3.0927364826202393,
+      "adapted_nll": 3.0948922634124756
+    },
+    {
+      "id": "gsm8k:1",
+      "domain": "math",
+      "tokens": 72,
+      "forward_kl_nats": 0.00014888001896906644,
+      "reverse_kl_nats": 0.00014846705016680062,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.793382406234741,
+      "adapted_nll": 2.7874786853790283
+    },
+    {
+      "id": "mbpp:2",
+      "domain": "code",
+      "tokens": 36,
+      "forward_kl_nats": 0.000343207735568285,
+      "reverse_kl_nats": 0.0003410986973904073,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.566277265548706,
+      "adapted_nll": 2.5633747577667236
+    },
+    {
+      "id": "wikitext:11",
+      "domain": "language",
+      "tokens": 161,
+      "forward_kl_nats": 0.00024187729286495596,
+      "reverse_kl_nats": 0.00024203104840125889,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.379521131515503,
+      "adapted_nll": 3.3793225288391113
+    },
+    {
+      "id": "gsm8k:2",
+      "domain": "math",
+      "tokens": 255,
+      "forward_kl_nats": 0.0001137873186962679,
+      "reverse_kl_nats": 0.00011446228018030524,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 0.7504779100418091,
+      "adapted_nll": 0.7507438063621521
+    },
+    {
+      "id": "mbpp:3",
+      "domain": "code",
+      "tokens": 66,
+      "forward_kl_nats": 0.00017303771164733917,
+      "reverse_kl_nats": 0.00017541024135425687,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.161810874938965,
+      "adapted_nll": 2.157554864883423
+    },
+    {
+      "id": "wikitext:12",
+      "domain": "language",
+      "tokens": 229,
+      "forward_kl_nats": 0.00025048540555872023,
+      "reverse_kl_nats": 0.0002501433773431927,
+      "argmax_flip_rate": 0.0043668122962117195,
+      "base_nll": 3.4741270542144775,
+      "adapted_nll": 3.474456548690796
+    },
+    {
+      "id": "gsm8k:3",
+      "domain": "math",
+      "tokens": 81,
+      "forward_kl_nats": 0.00020189247152302414,
+      "reverse_kl_nats": 0.0002037646627286449,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.7177915573120117,
+      "adapted_nll": 1.7184354066848755
+    },
+    {
+      "id": "mbpp:4",
+      "domain": "code",
+      "tokens": 31,
+      "forward_kl_nats": 0.0005054812063463032,
+      "reverse_kl_nats": 0.0005062979180365801,
+      "argmax_flip_rate": 0.032258063554763794,
+      "base_nll": 1.8162667751312256,
+      "adapted_nll": 1.819687843322754
+    },
+    {
+      "id": "wikitext:16",
+      "domain": "language",
+      "tokens": 218,
+      "forward_kl_nats": 0.0002697919844649732,
+      "reverse_kl_nats": 0.000268203963059932,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.394963502883911,
+      "adapted_nll": 3.3987274169921875
+    },
+    {
+      "id": "gsm8k:4",
+      "domain": "math",
+      "tokens": 218,
+      "forward_kl_nats": 0.00019311295181978494,
+      "reverse_kl_nats": 0.00019390152010601014,
+      "argmax_flip_rate": 0.004587155766785145,
+      "base_nll": 1.741500973701477,
+      "adapted_nll": 1.741737723350525
+    },
+    {
+      "id": "mbpp:5",
+      "domain": "code",
+      "tokens": 216,
+      "forward_kl_nats": 0.00015521605382673442,
+      "reverse_kl_nats": 0.00015461545262951404,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.6180860996246338,
+      "adapted_nll": 1.6168224811553955
+    },
+    {
+      "id": "wikitext:17",
+      "domain": "language",
+      "tokens": 255,
+      "forward_kl_nats": 0.0002970175410155207,
+      "reverse_kl_nats": 0.0002988782071042806,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.4335808753967285,
+      "adapted_nll": 3.434426784515381
+    },
+    {
+      "id": "gsm8k:5",
+      "domain": "math",
+      "tokens": 226,
+      "forward_kl_nats": 0.00013136319466866553,
+      "reverse_kl_nats": 0.00013087592378724366,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.2002336978912354,
+      "adapted_nll": 1.2023897171020508
+    },
+    {
+      "id": "mbpp:6",
+      "domain": "code",
+      "tokens": 42,
+      "forward_kl_nats": 0.00030102167511358857,
+      "reverse_kl_nats": 0.0003018398710992187,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.4250071048736572,
+      "adapted_nll": 2.418386697769165
+    },
+    {
+      "id": "wikitext:34",
+      "domain": "language",
+      "tokens": 117,
+      "forward_kl_nats": 0.0002222118928330019,
+      "reverse_kl_nats": 0.00022217621153686196,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.6623177528381348,
+      "adapted_nll": 2.6668097972869873
+    },
+    {
+      "id": "gsm8k:6",
+      "domain": "math",
+      "tokens": 153,
+      "forward_kl_nats": 0.00015830363554414362,
+      "reverse_kl_nats": 0.00015830319898668677,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.4423960447311401,
+      "adapted_nll": 1.4374372959136963
+    },
+    {
+      "id": "mbpp:7",
+      "domain": "code",
+      "tokens": 101,
+      "forward_kl_nats": 0.0002092833019560203,
+      "reverse_kl_nats": 0.00020812377624679357,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.6300123929977417,
+      "adapted_nll": 1.6291868686676025
+    },
+    {
+      "id": "wikitext:35",
+      "domain": "language",
+      "tokens": 120,
+      "forward_kl_nats": 0.000313957774778828,
+      "reverse_kl_nats": 0.00031332342769019306,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.4799368381500244,
+      "adapted_nll": 3.479616403579712
+    },
+    {
+      "id": "gsm8k:7",
+      "domain": "math",
+      "tokens": 255,
+      "forward_kl_nats": 0.00011503893620101735,
+      "reverse_kl_nats": 0.00011554691445780918,
+      "argmax_flip_rate": 0.003921568859368563,
+      "base_nll": 1.705930471420288,
+      "adapted_nll": 1.7086044549942017
+    },
+    {
+      "id": "mbpp:8",
+      "domain": "code",
+      "tokens": 91,
+      "forward_kl_nats": 0.0002551427751313895,
+      "reverse_kl_nats": 0.0002552049409132451,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.332693099975586,
+      "adapted_nll": 1.3328641653060913
+    },
+    {
+      "id": "wikitext:39",
+      "domain": "language",
+      "tokens": 189,
+      "forward_kl_nats": 0.0003554265422280878,
+      "reverse_kl_nats": 0.00035449856659397483,
+      "argmax_flip_rate": 0.010582010261714458,
+      "base_nll": 3.9237234592437744,
+      "adapted_nll": 3.924856662750244
+    },
+    {
+      "id": "gsm8k:8",
+      "domain": "math",
+      "tokens": 255,
+      "forward_kl_nats": 0.00017504872812423855,
+      "reverse_kl_nats": 0.000175531575223431,
+      "argmax_flip_rate": 0.011764707043766975,
+      "base_nll": 1.4084392786026,
+      "adapted_nll": 1.4090415239334106
+    },
+    {
+      "id": "mbpp:9",
+      "domain": "code",
+      "tokens": 77,
+      "forward_kl_nats": 0.0003158001054544002,
+      "reverse_kl_nats": 0.00031706455047242343,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.4490711688995361,
+      "adapted_nll": 1.4418755769729614
+    },
+    {
+      "id": "wikitext:43",
+      "domain": "language",
+      "tokens": 99,
+      "forward_kl_nats": 0.0002019439561991021,
+      "reverse_kl_nats": 0.00020160162239335477,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.5101990699768066,
+      "adapted_nll": 3.5095133781433105
+    },
+    {
+      "id": "gsm8k:9",
+      "domain": "math",
+      "tokens": 219,
+      "forward_kl_nats": 0.0001688728079898283,
+      "reverse_kl_nats": 0.0001679620036156848,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.2617487907409668,
+      "adapted_nll": 1.2603466510772705
+    },
+    {
+      "id": "mbpp:10",
+      "domain": "code",
+      "tokens": 37,
+      "forward_kl_nats": 0.0003006023762281984,
+      "reverse_kl_nats": 0.00030250399140641093,
+      "argmax_flip_rate": 0.027027027681469917,
+      "base_nll": 3.237504482269287,
+      "adapted_nll": 3.232813835144043
+    },
+    {
+      "id": "wikitext:45",
+      "domain": "language",
+      "tokens": 61,
+      "forward_kl_nats": 0.0003327640297356993,
+      "reverse_kl_nats": 0.00033076576073653996,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.5821375846862793,
+      "adapted_nll": 3.584458589553833
+    },
+    {
+      "id": "gsm8k:10",
+      "domain": "math",
+      "tokens": 251,
+      "forward_kl_nats": 0.00013822311302646995,
+      "reverse_kl_nats": 0.00013757699343841523,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 0.9903102517127991,
+      "adapted_nll": 0.9894882440567017
+    },
+    {
+      "id": "mbpp:11",
+      "domain": "code",
+      "tokens": 30,
+      "forward_kl_nats": 0.0002932510105893016,
+      "reverse_kl_nats": 0.0002923358988482505,
+      "argmax_flip_rate": 0.03333333507180214,
+      "base_nll": 2.4081809520721436,
+      "adapted_nll": 2.4171135425567627
+    },
+    {
+      "id": "wikitext:46",
+      "domain": "language",
+      "tokens": 135,
+      "forward_kl_nats": 0.00032650784123688936,
+      "reverse_kl_nats": 0.0003273541806265712,
+      "argmax_flip_rate": 0.007407407276332378,
+      "base_nll": 3.4872705936431885,
+      "adapted_nll": 3.486070394515991
+    },
+    {
+      "id": "gsm8k:11",
+      "domain": "math",
+      "tokens": 210,
+      "forward_kl_nats": 0.00011419546353863552,
+      "reverse_kl_nats": 0.00011486745643196627,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.0020041465759277,
+      "adapted_nll": 1.0005189180374146
+    },
+    {
+      "id": "mbpp:12",
+      "domain": "code",
+      "tokens": 114,
+      "forward_kl_nats": 0.0001644671574467793,
+      "reverse_kl_nats": 0.00016466176020912826,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.1962007284164429,
+      "adapted_nll": 1.194191336631775
+    },
+    {
+      "id": "wikitext:47",
+      "domain": "language",
+      "tokens": 67,
+      "forward_kl_nats": 0.00037763529689982533,
+      "reverse_kl_nats": 0.0003727996372617781,
+      "argmax_flip_rate": 0.02985074557363987,
+      "base_nll": 3.355966567993164,
+      "adapted_nll": 3.3503522872924805
+    },
+    {
+      "id": "gsm8k:12",
+      "domain": "math",
+      "tokens": 214,
+      "forward_kl_nats": 0.00020358241454232484,
+      "reverse_kl_nats": 0.0002031129552051425,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.3457719087600708,
+      "adapted_nll": 1.3475956916809082
+    },
+    {
+      "id": "mbpp:13",
+      "domain": "code",
+      "tokens": 21,
+      "forward_kl_nats": 0.0002537461114116013,
+      "reverse_kl_nats": 0.0002521104470361024,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.965284585952759,
+      "adapted_nll": 2.975572109222412
+    },
+    {
+      "id": "wikitext:48",
+      "domain": "language",
+      "tokens": 144,
+      "forward_kl_nats": 0.0004036021127831191,
+      "reverse_kl_nats": 0.0004032047581858933,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.4960856437683105,
+      "adapted_nll": 3.49765944480896
+    },
+    {
+      "id": "gsm8k:13",
+      "domain": "math",
+      "tokens": 190,
+      "forward_kl_nats": 0.00016292804502882063,
+      "reverse_kl_nats": 0.0001634423533687368,
+      "argmax_flip_rate": 0.005263158120214939,
+      "base_nll": 1.8436511754989624,
+      "adapted_nll": 1.8419135808944702
+    },
+    {
+      "id": "mbpp:14",
+      "domain": "code",
+      "tokens": 51,
+      "forward_kl_nats": 0.00022631364117842168,
+      "reverse_kl_nats": 0.00022833002731204033,
+      "argmax_flip_rate": 0.019607843831181526,
+      "base_nll": 2.4791083335876465,
+      "adapted_nll": 2.4837441444396973
+    },
+    {
+      "id": "wikitext:49",
+      "domain": "language",
+      "tokens": 193,
+      "forward_kl_nats": 0.0002826173440553248,
+      "reverse_kl_nats": 0.00028355445829220116,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.62206768989563,
+      "adapted_nll": 2.621742010116577
+    },
+    {
+      "id": "gsm8k:14",
+      "domain": "math",
+      "tokens": 208,
+      "forward_kl_nats": 0.0001270693464903161,
+      "reverse_kl_nats": 0.00012776008225046098,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 0.9185462594032288,
+      "adapted_nll": 0.9199239611625671
+    },
+    {
+      "id": "mbpp:15",
+      "domain": "code",
+      "tokens": 71,
+      "forward_kl_nats": 8.903479465516284e-05,
+      "reverse_kl_nats": 8.852329483488575e-05,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.062009334564209,
+      "adapted_nll": 2.0542426109313965
+    },
+    {
+      "id": "wikitext:50",
+      "domain": "language",
+      "tokens": 67,
+      "forward_kl_nats": 0.0003908361541107297,
+      "reverse_kl_nats": 0.00039115865365602076,
+      "argmax_flip_rate": 0.014925372786819935,
+      "base_nll": 3.515759229660034,
+      "adapted_nll": 3.5151164531707764
+    },
+    {
+      "id": "gsm8k:15",
+      "domain": "math",
+      "tokens": 252,
+      "forward_kl_nats": 0.00011858483776450157,
+      "reverse_kl_nats": 0.00011860648373840377,
+      "argmax_flip_rate": 0.003968254197388887,
+      "base_nll": 1.4327203035354614,
+      "adapted_nll": 1.4316847324371338
+    },
+    {
+      "id": "mbpp:16",
+      "domain": "code",
+      "tokens": 62,
+      "forward_kl_nats": 0.0001356341817881912,
+      "reverse_kl_nats": 0.00013642467092722654,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.6214284896850586,
+      "adapted_nll": 1.6226462125778198
+    },
+    {
+      "id": "wikitext:54",
+      "domain": "language",
+      "tokens": 206,
+      "forward_kl_nats": 0.00030227884417399764,
+      "reverse_kl_nats": 0.00030216583400033414,
+      "argmax_flip_rate": 0.004854368977248669,
+      "base_nll": 3.5308799743652344,
+      "adapted_nll": 3.5365169048309326
+    },
+    {
+      "id": "gsm8k:16",
+      "domain": "math",
+      "tokens": 203,
+      "forward_kl_nats": 0.00017691325047053397,
+      "reverse_kl_nats": 0.00017654722614679486,
+      "argmax_flip_rate": 0.004926108289510012,
+      "base_nll": 1.5577479600906372,
+      "adapted_nll": 1.55914306640625
+    },
+    {
+      "id": "mbpp:17",
+      "domain": "code",
+      "tokens": 53,
+      "forward_kl_nats": 7.418698805849999e-05,
+      "reverse_kl_nats": 7.350993109866977e-05,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.9262229204177856,
+      "adapted_nll": 1.9278405904769897
+    },
+    {
+      "id": "wikitext:56",
+      "domain": "language",
+      "tokens": 101,
+      "forward_kl_nats": 0.0003735625941772014,
+      "reverse_kl_nats": 0.00037173915188759565,
+      "argmax_flip_rate": 0.009900989942252636,
+      "base_nll": 3.140712022781372,
+      "adapted_nll": 3.1423306465148926
+    },
+    {
+      "id": "gsm8k:17",
+      "domain": "math",
+      "tokens": 255,
+      "forward_kl_nats": 0.00010288406338077039,
+      "reverse_kl_nats": 0.00010166096035391092,
+      "argmax_flip_rate": 0.003921568859368563,
+      "base_nll": 0.9889354705810547,
+      "adapted_nll": 0.9923387169837952
+    },
+    {
+      "id": "mbpp:18",
+      "domain": "code",
+      "tokens": 131,
+      "forward_kl_nats": 0.0001921840594150126,
+      "reverse_kl_nats": 0.00019154760229866952,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.0129666328430176,
+      "adapted_nll": 1.0172704458236694
+    },
+    {
+      "id": "wikitext:57",
+      "domain": "language",
+      "tokens": 185,
+      "forward_kl_nats": 0.0003752458142116666,
+      "reverse_kl_nats": 0.000374028692021966,
+      "argmax_flip_rate": 0.01621621660888195,
+      "base_nll": 3.3389358520507812,
+      "adapted_nll": 3.3418760299682617
+    },
+    {
+      "id": "gsm8k:18",
+      "domain": "math",
+      "tokens": 137,
+      "forward_kl_nats": 0.00020408119598869234,
+      "reverse_kl_nats": 0.000203765433980152,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.4144736528396606,
+      "adapted_nll": 1.4170302152633667
+    },
+    {
+      "id": "mbpp:19",
+      "domain": "code",
+      "tokens": 75,
+      "forward_kl_nats": 0.00014250935055315495,
+      "reverse_kl_nats": 0.00014093999925535172,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.2337754964828491,
+      "adapted_nll": 1.2417919635772705
+    },
+    {
+      "id": "wikitext:63",
+      "domain": "language",
+      "tokens": 195,
+      "forward_kl_nats": 0.0003113167767878622,
+      "reverse_kl_nats": 0.00031065629445947707,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.5015251636505127,
+      "adapted_nll": 3.5015838146209717
+    },
+    {
+      "id": "gsm8k:19",
+      "domain": "math",
+      "tokens": 248,
+      "forward_kl_nats": 0.0001420514890924096,
+      "reverse_kl_nats": 0.00014142376312520355,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.5312888622283936,
+      "adapted_nll": 1.5301916599273682
+    },
+    {
+      "id": "mbpp:20",
+      "domain": "code",
+      "tokens": 128,
+      "forward_kl_nats": 0.00019143978715874255,
+      "reverse_kl_nats": 0.00019191981118638068,
+      "argmax_flip_rate": 0.015625,
+      "base_nll": 1.0192863941192627,
+      "adapted_nll": 1.0221426486968994
+    },
+    {
+      "id": "wikitext:67",
+      "domain": "language",
+      "tokens": 191,
+      "forward_kl_nats": 0.0003751613257918507,
+      "reverse_kl_nats": 0.00037559852353297174,
+      "argmax_flip_rate": 0.015706807374954224,
+      "base_nll": 3.471128225326538,
+      "adapted_nll": 3.4669299125671387
+    },
+    {
+      "id": "gsm8k:20",
+      "domain": "math",
+      "tokens": 197,
+      "forward_kl_nats": 0.0001839243486756459,
+      "reverse_kl_nats": 0.00018315669149160385,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.4771032333374023,
+      "adapted_nll": 1.4755979776382446
+    },
+    {
+      "id": "mbpp:21",
+      "domain": "code",
+      "tokens": 83,
+      "forward_kl_nats": 0.0001665803574724123,
+      "reverse_kl_nats": 0.00016799963486846536,
+      "argmax_flip_rate": 0.012048192322254181,
+      "base_nll": 2.0466365814208984,
+      "adapted_nll": 2.048004150390625
+    }
+  ],
+  "generations": [
+    {
+      "id": "mbpp:0",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Sure! Here's a Python function that removes the **first and last occurrence** of a given character from a string:\n\n```python\ndef remove_first_last_occurrence(s, char):\n    # Find the first occurrence\n    first_index = s.find(char)\n    # Find the last occurrence\n    last_index = s",
+      "adapted_text": "Sure! Here's a Python function that removes the **first and last occurrence** of a given character from a string:\n\n```python\ndef remove_first_last_occurrence(s, char):\n    # Find the first occurrence\n    first_index = s.find(char)\n    # Find the last occurrence\n    last_index = s"
+    },
+    {
+      "id": "gsm8k:0",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Total eggs laid per day**\nJanet’s ducks lay **16 eggs per day**.\n\n---\n\n### **Step 2: Eggs eaten for breakfast**\nShe eats **3 eggs for breakfast every morning**.\n\nSo, **3 eggs",
+      "adapted_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Total eggs laid per day**\nJanet’s ducks lay **16 eggs per day**.\n\n---\n\n### **Step 2: Eggs eaten for breakfast**\nShe eats **3 eggs for breakfast every morning**.\n\nSo, **3 eggs"
+    },
+    {
+      "id": "mbpp:1",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Sure! Here's a Python function that sorts a given matrix in ascending order based on the sum of its rows:\n\n```python\ndef sort_matrix_by_row_sum(matrix):\n    # Sort the matrix based on the sum of each row\n    sorted_matrix = sorted(matrix, key=lambda row: sum(row))\n    return sorted",
+      "adapted_text": "Sure! Here's a Python function that sorts a given matrix in ascending order based on the sum of its rows:\n\n```python\ndef sort_matrix_by_row_sum(matrix):\n    # Sort the matrix based on the sum of each row\n    sorted_matrix = sorted(matrix, key=lambda row: sum(row))\n    return sorted"
+    },
+    {
+      "id": "gsm8k:1",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "We are told:\n\n- A robe takes **2 bolts of blue fiber**.\n- It also takes **half that much white fiber**, which is **1 bolt of white fiber** (since half of 2 is 1).\n\nSo, the total number of bolts is:\n\n$$\n2 \\text{ (blue)}",
+      "adapted_text": "We are told:\n\n- A robe takes **2 bolts of blue fiber**.\n- It also takes **half that much white fiber**, which is **1 bolt of white fiber** (since half of 2 is 1).\n\nSo, the total number of bolts is:\n\n$$\n2 \\text{ (blue)}"
+    },
+    {
+      "id": "mbpp:2",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Sure! Here's a Python function to calculate the volume of a **triangular prism**:\n\n### Formula:\nThe volume $ V $ of a triangular prism is given by:\n\n$$\nV = \\text{Base Area} \\times \\text{Height}\n$$\n\nWhere:\n- **Base Area** is the area",
+      "adapted_text": "Sure! Here's a Python function to calculate the volume of a **triangular prism**:\n\n### Formula:\nThe volume $ V $ of a triangular prism is given by:\n\n$$\nV = \\text{Base Area} \\times \\text{Height}\n$$\n\nWhere:\n- **Base Area** is the area"
+    },
+    {
+      "id": "gsm8k:2",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Initial Cost of the House**\nJosh buys the house for:\n\n$$\n\\$80,000\n$$\n\n---\n\n### **Step 2: Repairs Cost**\nHe spends:\n\n$$\n\\$50,000",
+      "adapted_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Initial Cost of the House**\nJosh buys the house for:\n\n$$\n\\$80,000\n$$\n\n---\n\n### **Step 2: Repairs Cost**\nHe spends:\n\n$$\n\\$50,000"
+    },
+    {
+      "id": "mbpp:3",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Here's a Python function that checks if an input string contains sequences of lowercase letters joined with an underscore:\n\n```python\nimport re\n\ndef has_lowercase_underscore_sequence(s):\n    # Regular expression pattern to match sequences of lowercase letters joined with underscores\n    pattern = r'([a-z]+_[a-z]+)'\n",
+      "adapted_text": "Here's a Python function that checks if an input string contains sequences of lowercase letters joined with an underscore:\n\n```python\nimport re\n\ndef has_lowercase_underscore_sequence(s):\n    # Regular expression pattern to match sequences of lowercase letters joined with underscores\n    pattern = r'([a-z]+_[a-z]+)'\n"
+    },
+    {
+      "id": "gsm8k:3",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "James runs **3 sprints 3 times a week**, and each sprint is **60 meters**.\n\nFirst, calculate the total number of sprints per week:\n\n$$\n3 \\text{ sprints/day} \\times 3 \\text{ days/week} = 9 \\text{ sprints/",
+      "adapted_text": "James runs **3 sprints 3 times a week**, and each sprint is **60 meters**.\n\nFirst, calculate the total number of sprints per week:\n\n$$\n3 \\text{ sprints/day} \\times 3 \\text{ days/week} = 9 \\text{ sprints/"
+    },
+    {
+      "id": "mbpp:4",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Sure! Here's a simple Python function that calculates the perimeter of a square given its side length:\n\n```python\ndef square_perimeter(side_length):\n    return 4 * side_length\n```\n\n### Example usage:\n\n```python\nside = 5\nprint(square_perimeter(side))  # Output: 2",
+      "adapted_text": "Sure! Here's a simple Python function that calculates the perimeter of a square given its side length:\n\n```python\ndef square_perimeter(side_length):\n    return 4 * side_length\n```\n\n### Example usage:\n\n```python\nside = 5\nprint(square_perimeter(side))  # Output: 2"
+    },
+    {
+      "id": "gsm8k:4",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "We are told:\n\n- Wendi feeds her chickens **3 meals a day**.\n- Each meal gives the chickens **a total of 15 cups in the morning** and **25 cups in the afternoon**.\n- The **final meal** is the **third meal**.\n- The **total feed per",
+      "adapted_text": "We are told:\n\n- Wendi feeds her chickens **3 meals a day**.\n- Each meal gives the chickens **a total of 15 cups in the morning** and **25 cups in the afternoon**.\n- The **final meal** is the **third meal**.\n- The **total feed per"
+    },
+    {
+      "id": "mbpp:5",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Sure! Here's a Python function that removes characters from the first string that are present in the second string:\n\n```python\ndef remove_chars_from_first_string(first_string, second_string):\n    # Convert the second string to a set for O(1) lookups\n    chars_to_remove = set(second_string)\n    \n",
+      "adapted_text": "Sure! Here's a Python function that removes characters from the first string that are present in the second string:\n\n```python\ndef remove_chars_from_first_string(first_string, second_string):\n    # Convert the second string to a set for O(1) lookups\n    chars_to_remove = set(second_string)\n    \n"
+    },
+    {
+      "id": "gsm8k:5",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "We are told that:\n\n- One glass costs **$5**.\n- **Every second glass** costs **60% of the price**, which is **$5 × 0.6 = $3**.\n- Kylar wants to buy **16 glasses**.\n\nSo, the pattern of prices is",
+      "adapted_text": "We are told that:\n\n- One glass costs **$5**.\n- **Every second glass** costs **60% of the price**, which is **$5 × 0.6 = $3**.\n- Kylar wants to buy **16 glasses**.\n\nSo, the pattern of prices is"
+    }
+  ]
+}

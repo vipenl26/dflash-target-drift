@@ -1,0 +1,62 @@
+{
+  "config": {
+    "run_name": "sld-v1",
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "o_proj",
+        "down_proj"
+      ],
+      "layers_to_transform": [
+        34,
+        35
+      ],
+      "layers_pattern": "layers"
+    },
+    "max_new_tokens": 512,
+    "deltas": [
+      1.0,
+      2.0,
+      4.0,
+      6.0
+    ],
+    "sample_temperatures": [],
+    "samples_per_temperature": 0,
+    "max_length_ratio": 1.5,
+    "min_length_ratio": 0.5,
+    "max_sample_gap_nats": 6.0,
+    "min_gain_tokens_per_round": 0.5,
+    "max_context_tokens": 896,
+    "anchor_kl_positions": 32,
+    "kl_budget": 0.002,
+    "kl_initial_multiplier": 10.0,
+    "kl_dual_lr": 0.5,
+    "kl_multiplier_max": 1000.0,
+    "learning_rate": 0.0001,
+    "warmup_steps": 10,
+    "epochs_per_round": 3,
+    "rounds": 2,
+    "gradient_accumulation": 8,
+    "max_grad_norm": 1.0,
+    "eval_decode_prompts_per_domain": 6,
+    "eval_max_new_tokens": 384
+  },
+  "adapter": null,
+  "partitions": [
+    "train"
+  ],
+  "domains": [
+    "math",
+    "code"
+  ],
+  "per_domain": null,
+  "generators": [
+    "greedy",
+    "relaxed"
+  ],
+  "prompts": 304,
+  "source_run": "mdpd-v1-full-s17-r03",
+  "seed": 17
+}

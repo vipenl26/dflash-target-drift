@@ -1,0 +1,507 @@
+{
+  "kind": "vd-v1-speed",
+  "settings": {
+    "sets": [
+      "gsm8k",
+      "math500",
+      "humaneval",
+      "mbpp",
+      "mt-bench"
+    ],
+    "samples": 32,
+    "limit": 2,
+    "passes": 1,
+    "ar_passes": 1,
+    "seed": 0,
+    "max_new_tokens": 2048,
+    "warmup_tokens": 2048,
+    "block_size": 16,
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "stop_token_ids": [
+      151645
+    ],
+    "attention_implementation": "sdpa",
+    "dtype": "bfloat16",
+    "arms": [
+      "ar",
+      "strict",
+      "hook-strict",
+      "delta-4",
+      "auf-strict",
+      "auf-delta4"
+    ],
+    "ar_history_arm": "strict",
+    "order": "pass > shuffled prompts > turn > DFlash arms (latin_squares: Williams or Latin) > ar",
+    "selection": "random.seed(0) + official _limit_dataset, first --limit",
+    "warmup": [
+      {
+        "set": "gsm8k",
+        "line": 0,
+        "input_hash": "d232a94346cd3f16fe170c8d95919dd814b533d0971a5da963d2928f1d916c88"
+      },
+      {
+        "set": "mbpp",
+        "line": 0,
+        "input_hash": "c9b6804f5935d0cf030cfd78e0e88523888d2e6481416c815f6fde91137eb9ff"
+      },
+      {
+        "set": "mt-bench",
+        "line": 0,
+        "input_hash": "8af8008f66720cb0ef097241144136348593c7fe8611c5dc17d515b960b9ba47"
+      }
+    ],
+    "b2_spec": [
+      {
+        "name": "auf-strict",
+        "rule": "strict",
+        "reference": null,
+        "post_answer": false,
+        "target_adapter": null,
+        "target_checkpoint": null,
+        "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "gate": null,
+        "post_hoc": false,
+        "stack": "3090 baseline of the stack (2026-11-11): AUF drafter, strict rule (lossless)",
+        "compare_with": [
+          "strict"
+        ],
+        "drafter_identity": {
+          "path": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+          "sha256": {
+            "model.safetensors": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+          }
+        }
+      },
+      {
+        "name": "auf-delta4",
+        "rule": "delta-4-k1-m2-ledger",
+        "reference": null,
+        "post_answer": false,
+        "target_adapter": null,
+        "target_checkpoint": null,
+        "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "gate": null,
+        "post_hoc": false,
+        "stack": "3090 baseline of the stack (2026-11-11): AUF drafter + delta-4 rule",
+        "compare_with": [
+          "strict",
+          "delta-4"
+        ],
+        "drafter_identity": {
+          "path": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+          "sha256": {
+            "model.safetensors": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+          }
+        }
+      }
+    ]
+  },
+  "arms": {
+    "ar": {
+      "decoder": "dflash.model.dflash_generate",
+      "block_size": 1
+    },
+    "strict": {
+      "decoder": "dflash.model.dflash_generate",
+      "block_size": 16
+    },
+    "hook-strict": {
+      "decoder": "admission.generate_with_admission",
+      "block_size": 16,
+      "config_file": "configs/vd-v1/strict.json",
+      "config": {
+        "enabled": false,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.5,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "strict"
+      }
+    },
+    "delta-4": {
+      "decoder": "admission.generate_with_admission",
+      "block_size": 16,
+      "config_file": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "config": {
+        "enabled": true,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.0,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "delta-4-k1-m2-ledger"
+      }
+    },
+    "auf-strict": {
+      "decoder": "admission.generate_with_admission",
+      "block_size": 16,
+      "config_file": "configs/vd-v1/strict.json",
+      "config": {
+        "enabled": false,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.5,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "strict"
+      },
+      "b2_spec": {
+        "name": "auf-strict",
+        "rule": "strict",
+        "reference": null,
+        "post_answer": false,
+        "target_adapter": null,
+        "target_checkpoint": null,
+        "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "gate": null,
+        "post_hoc": false,
+        "stack": "3090 baseline of the stack (2026-11-11): AUF drafter, strict rule (lossless)",
+        "compare_with": [
+          "strict"
+        ],
+        "drafter_identity": {
+          "path": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+          "sha256": {
+            "model.safetensors": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+          }
+        }
+      }
+    },
+    "auf-delta4": {
+      "decoder": "admission.generate_with_admission",
+      "block_size": 16,
+      "config_file": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "config": {
+        "enabled": true,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.0,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "delta-4-k1-m2-ledger"
+      },
+      "b2_spec": {
+        "name": "auf-delta4",
+        "rule": "delta-4-k1-m2-ledger",
+        "reference": null,
+        "post_answer": false,
+        "target_adapter": null,
+        "target_checkpoint": null,
+        "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "gate": null,
+        "post_hoc": false,
+        "stack": "3090 baseline of the stack (2026-11-11): AUF drafter + delta-4 rule",
+        "compare_with": [
+          "strict",
+          "delta-4"
+        ],
+        "drafter_identity": {
+          "path": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+          "sha256": {
+            "model.safetensors": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+          }
+        }
+      }
+    }
+  },
+  "datasets": {
+    "gsm8k": {
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "cache_sha256": "336b69732ac12d673acced832db91a5a0e56c5f7b32544a96db803e9c5b79b23",
+      "lines": 1319,
+      "selected_lines": [
+        1101,
+        120,
+        474,
+        991,
+        192,
+        1020,
+        350,
+        480,
+        883,
+        1062,
+        799,
+        1257,
+        1070,
+        1234,
+        590,
+        446,
+        1302,
+        265,
+        175,
+        554,
+        1161,
+        625,
+        605,
+        1110,
+        204,
+        789,
+        197,
+        1126,
+        23,
+        1137,
+        1083,
+        1052
+      ],
+      "timed_lines": [
+        1101,
+        120
+      ],
+      "turns": [
+        1,
+        1
+      ],
+      "input_hashes": [
+        "4d1ae8be5f5e779a653be45c4409a81746416f79bb3ed9ab24b4ea30575d7569",
+        "fb15abcb3d322af7f2eb4beb6d525bf7a41ee1f75da51063e1b93f3106df8b0d"
+      ]
+    },
+    "math500": {
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "cache_sha256": "4f530d9d3126dca41c12a96e78ec0dd460b7202052ba86101c4da159cea33aac",
+      "lines": 500,
+      "selected_lines": [
+        419,
+        459,
+        130,
+        431,
+        370,
+        26,
+        201,
+        56,
+        366,
+        108,
+        231,
+        326,
+        118,
+        153,
+        493,
+        311,
+        333,
+        24,
+        367,
+        17,
+        150,
+        295,
+        247,
+        44,
+        274,
+        285,
+        481,
+        420,
+        164,
+        100,
+        199,
+        196
+      ],
+      "timed_lines": [
+        419,
+        459
+      ],
+      "turns": [
+        1,
+        1
+      ],
+      "input_hashes": [
+        "7c689d61c36ba0fe3fae198f143593e9bb2dc4da9a7ae80dfc10682db6fb5299",
+        "9b8c20abe0443e6ce2dadc738dcfdc80a4be24d848e0b196f794ab8fa54eee77"
+      ]
+    },
+    "humaneval": {
+      "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+      "cache_sha256": "8ab292c14203c9846aee2f4d2f132dc781ea04291eab2f2f1412744a13e1d39a",
+      "lines": 164,
+      "selected_lines": [
+        146,
+        67,
+        68,
+        94,
+        54,
+        50,
+        97,
+        71,
+        6,
+        14,
+        27,
+        9,
+        148,
+        108,
+        104,
+        121,
+        2,
+        82,
+        29,
+        88,
+        119,
+        83,
+        32,
+        48,
+        99,
+        39,
+        152,
+        131,
+        59,
+        123,
+        151,
+        47
+      ],
+      "timed_lines": [
+        146,
+        67
+      ],
+      "turns": [
+        1,
+        1
+      ],
+      "input_hashes": [
+        "c84f0b840937725874ba336c2760801864419e28ef8cc6f2956a4defea40726e",
+        "95870c8489cd5e06a00496273eeef53aba09140a1fbf47a58633e5edd41f0503"
+      ]
+    },
+    "mbpp": {
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "cache_sha256": "d0b62f2678dba29bdff41da21dddb8d40e04fc78e0419e3a525fab1fb603d6f5",
+      "lines": 257,
+      "selected_lines": [
+        45,
+        118,
+        210,
+        1,
+        227,
+        76,
+        19,
+        99,
+        127,
+        220,
+        59,
+        53,
+        167,
+        58,
+        219,
+        40,
+        57,
+        82,
+        183,
+        146,
+        195,
+        67,
+        39,
+        165,
+        131,
+        196,
+        65,
+        225,
+        250,
+        198,
+        248,
+        153
+      ],
+      "timed_lines": [
+        45,
+        118
+      ],
+      "turns": [
+        1,
+        1
+      ],
+      "input_hashes": [
+        "3b13c3d98728517141310ce58d59172ee07616a29e1ea48d3cba6cdec9b2c256",
+        "8eb11f1de0c6a73ab43d38934fc606dc3d7dac2b02a34119597a65db1a73eafa"
+      ]
+    },
+    "mt-bench": {
+      "revision": "e3a795c5e9a82ee40611c416b8a7786c73198991",
+      "cache_sha256": "bc5ef9521ba0b139fdeb78a52fe5815a0b3c0f6ff5bc03366452fc2f8f50dbe1",
+      "lines": 80,
+      "selected_lines": [
+        56,
+        44,
+        42,
+        50,
+        24,
+        31,
+        68,
+        11,
+        66,
+        41,
+        75,
+        8,
+        37,
+        29,
+        1,
+        14,
+        52,
+        59,
+        63,
+        18,
+        47,
+        2,
+        78,
+        74,
+        23,
+        7,
+        10,
+        60,
+        26,
+        15,
+        55,
+        71
+      ],
+      "timed_lines": [
+        56,
+        44
+      ],
+      "turns": [
+        2,
+        2
+      ],
+      "input_hashes": [
+        "3036050bb32d0c8e270f1395f0e21b30dc9397c5a70ff2abd8569a090d7a8c9a",
+        "f3fdd9e7debe853885852bff0abb140efd3dc8fa258bc6c90cc87625bd9e8608"
+      ]
+    }
+  },
+  "models": {
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd"
+    }
+  },
+  "model_dirs": {
+    "target": "/home/vipen/Documents/viplol/models/Qwen3-4B",
+    "drafter": "/home/vipen/Documents/viplol/models/Qwen3-4B-DFlash-b16"
+  },
+  "vendor_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "started_utc": "2026-11-13T17:03:16+00:00",
+  "host": "friday",
+  "gate": {
+    "exclusive": true,
+    "polls": 3,
+    "seconds": 20.0,
+    "hours": 24.0,
+    "max_load": 16.0,
+    "max_util": 5.0
+  },
+  "watcher": {
+    "seconds": 12.0,
+    "max_load": 16.0
+  },
+  "note": "Timing only from this run. wall_seconds: synchronize + perf_counter around one decoder call. ttft_seconds and tpot_seconds: the decoder return_stats values (TPOT excludes prefill and the first draft prefill). contaminated: overlap with a tainted watcher window known at write time; vd_v1_speed_report.py computes it again from events.jsonl.",
+  "harness": "scripts/ov_b2_speed.py (vd_v1_speed with spec arms)"
+}

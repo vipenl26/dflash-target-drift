@@ -1,0 +1,25 @@
+{
+  "config": "configs/levers-v1.json",
+  "selected": "results/levers-v1/simple-drift/data/p100.jsonl",
+  "source_run": "mdpd-v1-full-s17-r03",
+  "seed": 17,
+  "max_context_tokens": 896,
+  "general_ce": 196,
+  "rows": 1528,
+  "skipped": {},
+  "counts": {
+    "code:improved": 206,
+    "code:greedy-incorrect": 47,
+    "code:greedy-kept": 82,
+    "math:improved": 862,
+    "math:greedy-incorrect": 75,
+    "math:greedy-kept": 60,
+    "general:general-greedy": 196
+  },
+  "response_tokens": 408074,
+  "selected_sha256": "db512e74a135335d36f27785c2068085c4bcfa79518cbc7e3624473d4222305e",
+  "extra_prompts_sha256": "39da7aa7fa577255c2163bfa604b7b426a0eedebf7a67d68bd2574c6cf279b83",
+  "same_as": "sd-v1-p100 (train_sld.py --selected p100.jsonl --general-ce 196)",
+  "file": "train-F1.jsonl",
+  "file_sha256": "20b94a7e392c8792a6cf53ea003c7877bc7398217744dfe334da7dc247a677a9"
+}

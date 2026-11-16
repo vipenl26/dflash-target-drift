@@ -1,0 +1,46 @@
+{
+ "built_utc": "2026-10-24",
+ "seed": 17,
+ "sources": [
+  "results/levers-v1/sld-v1-collect-r1/selected.jsonl",
+  "results/levers-v1/sld-v1-collect-fresh/selected.jsonl",
+  "results/levers-v1/sld-v1-collect-official/selected.jsonl"
+ ],
+ "pool": {
+  "code": 335,
+  "math": 997
+ },
+ "subsets": {
+  "p25": {
+   "trajectories": 333,
+   "tokens": 87958,
+   "by_domain_generator": {
+    "code:relaxed": 67,
+    "code:greedy": 17,
+    "math:relaxed": 232,
+    "math:greedy": 17
+   }
+  },
+  "p50": {
+   "trajectories": 666,
+   "tokens": 180060,
+   "by_domain_generator": {
+    "code:relaxed": 138,
+    "code:greedy": 30,
+    "math:relaxed": 465,
+    "math:greedy": 33
+   }
+  },
+  "p100": {
+   "trajectories": 1332,
+   "tokens": 360743,
+   "by_domain_generator": {
+    "code:relaxed": 253,
+    "code:greedy": 82,
+    "math:relaxed": 937,
+    "math:greedy": 60
+   }
+  }
+ },
+ "extra_prompts": 1508
+}

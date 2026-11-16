@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "enable_thinking": false,
+  "max_length": 2048,
+  "max_gen_toks": 512,
+  "quality_drop_budget_pp": 1.0,
+  "tasks": ["arc_challenge", "hellaswag", "winogrande", "gsm8k"],
+  "smoke_limit": 4,
+  "note": "Smoke runs check plumbing only. Full suites are needed to assess the per-benchmark quality budget. MBPP is downloaded for code drift and generation; functional pass@1 requires an isolated code-execution evaluator."
+}

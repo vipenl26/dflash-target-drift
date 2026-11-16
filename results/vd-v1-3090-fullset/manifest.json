@@ -1,0 +1,123 @@
+{
+  "kind": "vd-v1-fullset",
+  "settings": {
+    "datasets": [
+      "gsm8k",
+      "math500",
+      "humaneval",
+      "mbpp"
+    ],
+    "arms": [
+      "strict",
+      "delta-4-k1-m2-ledger"
+    ],
+    "max_new_tokens": 2048,
+    "num_shards": 2,
+    "limit": null,
+    "block_size": 16,
+    "temperature": 0.0,
+    "enable_thinking": false,
+    "stop_token_ids": [
+      151645
+    ],
+    "attention_implementation": "sdpa",
+    "dtype": "bfloat16",
+    "order": "prompt-major",
+    "shard_rule": "index % num_shards",
+    "prompts": "all cache lines, first turn, no shuffle"
+  },
+  "arms": {
+    "strict": {
+      "enabled": false,
+      "max_gap": 4.0,
+      "per_block": 2,
+      "k_min": 1,
+      "theta": 0.5,
+      "budget_rate": 0.028,
+      "budget_base": 2,
+      "name": "strict"
+    },
+    "delta-4-k1-m2-ledger": {
+      "enabled": true,
+      "max_gap": 4.0,
+      "per_block": 2,
+      "k_min": 1,
+      "theta": 0.0,
+      "budget_rate": 0.028,
+      "budget_base": 2,
+      "name": "delta-4-k1-m2-ledger"
+    }
+  },
+  "arm_files": {
+    "strict": "configs/vd-v1/strict.json",
+    "delta-4-k1-m2-ledger": "configs/vd-v1/delta-4-k1-m2-ledger.json"
+  },
+  "datasets": {
+    "gsm8k": {
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "cache_sha256": "336b69732ac12d673acced832db91a5a0e56c5f7b32544a96db803e9c5b79b23",
+      "lines": 1319
+    },
+    "math500": {
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "cache_sha256": "4f530d9d3126dca41c12a96e78ec0dd460b7202052ba86101c4da159cea33aac",
+      "lines": 500
+    },
+    "humaneval": {
+      "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+      "cache_sha256": "8ab292c14203c9846aee2f4d2f132dc781ea04291eab2f2f1412744a13e1d39a",
+      "lines": 164
+    },
+    "mbpp": {
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "cache_sha256": "d0b62f2678dba29bdff41da21dddb8d40e04fc78e0419e3a525fab1fb603d6f5",
+      "lines": 257
+    }
+  },
+  "dataset_revisions": {
+    "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "math500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "humaneval": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+    "mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c"
+  },
+  "models": {
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd"
+    }
+  },
+  "model_dirs": {
+    "target": "/home/vipen/Documents/viplol/models/Qwen3-4B",
+    "drafter": "/home/vipen/Documents/viplol/models/Qwen3-4B-DFlash-b16"
+  },
+  "upstream_repo": "https://github.com/z-lab/dflash",
+  "vendor_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "started_utc": "2026-10-28T15:00:57+00:00",
+  "host": "friday",
+  "record_keys": [
+    "dataset",
+    "index",
+    "arm",
+    "input_hash",
+    "input_tokens",
+    "output_ids",
+    "output_tokens",
+    "completed",
+    "acceptance_lengths",
+    "rounds",
+    "admission",
+    "admissions",
+    "seconds"
+  ],
+  "note": "Correctness and rounds only. The \"seconds\" field is wall time with other processes on the same GPU; it is not a speed measurement. Acceptance length includes one target-provided token. The last round can extend past the output cap or the stop token, so sum(acceptance_lengths) can exceed output_tokens."
+}

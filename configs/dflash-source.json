@@ -1,0 +1,14 @@
+{
+  "repo": "https://github.com/z-lab/dflash",
+  "revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+  "sha256": {
+    ".gitignore": "739fb6e36c304757dbdd8e8b2b5c0f9f820432e05fff99676fd461f5fcfa482f",
+    "LICENSE": "6fd2aebd899c0b48ea9abb845aef043c6dadff00a6726a10a1bc32db528a5422",
+    "README.md": "c5e525e29e5a57e6a7a0d0b594dd844d14c0bdf39e80b002342ceb57edc77a25",
+    "dflash/__init__.py": "0a8ff290dec98679250b5f7adf61f6afd09a4b1fd581673e53adf5d76d8384ec",
+    "dflash/benchmark.py": "12100b7084d2e0b50be3d9c36092361310445fb8daed951e494863489fbd6bdf",
+    "dflash/model.py": "6dfb12d0eeebe085d78d23fc816a481a8b25257fd76891e939a41423c29c697b",
+    "dflash/model_mlx.py": "829fad8cc20ec010b784e427e55f4ce15078961fe0a4defb9abd8d04bced1e94",
+    "pyproject.toml": "f284417e52312ff8a0161fa9c876eb1fd1c07eff382496b26c40d8bd3edcc641"
+  }
+}

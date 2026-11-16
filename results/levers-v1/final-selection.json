@@ -1,0 +1,67 @@
+{
+  "rule": {
+    "regressions": 0,
+    "correct_at_least_reference": true,
+    "drift_limit": 0.0057,
+    "objective": "max tokens_per_round_ratio over all prompts"
+  },
+  "candidates": [
+    {
+      "path": "results/levers-v1/sld-v1-fresh-sft-narrow/paired-eval-x.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-sft-narrow/adapter",
+      "name": "sld-v1-fresh-sft-narrow",
+      "tokens_per_round_ratio": 0.9971908338255148,
+      "code": 0.9862244552150361,
+      "math": 1.0246224127760166,
+      "general": 0.98044940165872,
+      "correct": 49,
+      "ref_correct": 46,
+      "regressions": 1,
+      "drift_mean_kl": 0.012319019124366535,
+      "eligible": false
+    },
+    {
+      "path": "results/levers-v1/sld-v1-fresh-pref-mid/paired-eval-x.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-fresh-pref-mid/adapter",
+      "name": "sld-v1-fresh-pref-mid",
+      "tokens_per_round_ratio": 1.0240491584553808,
+      "code": 1.1079380691282321,
+      "math": 1.019424759205293,
+      "general": 1.002627211774247,
+      "correct": 51,
+      "ref_correct": 46,
+      "regressions": 0,
+      "drift_mean_kl": 0.009995538781658445,
+      "eligible": false
+    },
+    {
+      "path": "results/levers-v1/sld-v1-r1/paired-eval-x.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+      "name": "sld-v1-r1",
+      "tokens_per_round_ratio": 1.024829733559499,
+      "code": 1.1097222758726693,
+      "math": 1.036306097296243,
+      "general": 0.9920718274306737,
+      "correct": 50,
+      "ref_correct": 46,
+      "regressions": 1,
+      "drift_mean_kl": 0.0028641526590330573,
+      "eligible": false
+    },
+    {
+      "path": "results/levers-v1/sld-v1-pref-mid/paired-eval-x.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-mid/adapter",
+      "name": "sld-v1-pref-mid",
+      "tokens_per_round_ratio": 1.027969672338871,
+      "code": 1.1239412045190678,
+      "math": 1.05120463191572,
+      "general": 0.986210877618226,
+      "correct": 47,
+      "ref_correct": 46,
+      "regressions": 1,
+      "drift_mean_kl": 0.0035237818843511966,
+      "eligible": false
+    }
+  ],
+  "selected": null
+}

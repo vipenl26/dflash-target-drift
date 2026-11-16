@@ -1,0 +1,62 @@
+{
+ "utc": "2026-10-28 07:19:04 UTC",
+ "ist": "2026-10-28 12:49:04 IST",
+ "complete": true,
+ "calls": 72,
+ "schedule": 72,
+ "written_this_start": 72,
+ "identity_compared": 12,
+ "identity_mismatches": [],
+ "contaminated_calls": 0,
+ "watcher_samples": 14,
+ "watcher_errors": 0,
+ "peak_allocated_gib": 8.599574089050293,
+ "arms": {
+  "hook-strict": {
+   "calls": 12,
+   "tokens": 6421,
+   "seconds": 16.09981978801079,
+   "tokens_per_second": 398.82433993339407
+  },
+  "delta-4": {
+   "calls": 12,
+   "tokens": 5616,
+   "seconds": 12.358094248105772,
+   "tokens_per_second": 454.4390006461402
+  },
+  "strict": {
+   "calls": 12,
+   "tokens": 6421,
+   "seconds": 16.166852378926706,
+   "tokens_per_second": 397.17069529067356
+  },
+  "judge-A_v": {
+   "calls": 12,
+   "tokens": 6122,
+   "seconds": 13.079816970916,
+   "judge_calls": 165,
+   "judge_seconds": 0.036974067392293364,
+   "tokens_per_second": 468.0493628934371,
+   "judge_share_of_time": 0.0028268031176971443
+  },
+  "omega-rank": {
+   "calls": 12,
+   "tokens": 6339,
+   "seconds": 13.702354875975288,
+   "judge_calls": 178,
+   "judge_seconds": 0.024946311837993562,
+   "tokens_per_second": 462.6212105420172,
+   "judge_share_of_time": 0.0018205857360863284
+  },
+  "judge-B_v": {
+   "calls": 12,
+   "tokens": 5591,
+   "seconds": 12.1615352210938,
+   "judge_calls": 155,
+   "judge_seconds": 0.05284483375726268,
+   "tokens_per_second": 459.7281427350214,
+   "judge_share_of_time": 0.004345243655225779
+  }
+ },
+ "note": "Pooled per-arm sums over all calls; the paired analysis is vd_v1_speed_report.py."
+}

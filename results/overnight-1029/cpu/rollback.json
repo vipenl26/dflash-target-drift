@@ -1,0 +1,435 @@
+{
+ "generated": "2026-10-28 21:57 UTC / 2026-10-29 03:27 IST",
+ "rows": 10212,
+ "missing": {
+  "no_next_round": 232,
+  "no_stats": 232
+ },
+ "branch_fields": [
+  "acceptance_lengths",
+  "admitted",
+  "cid",
+  "completed",
+  "domain",
+  "gap",
+  "incl_prob",
+  "offset",
+  "omega",
+  "output_ids",
+  "output_tokens",
+  "prefix_identical",
+  "prompt_id",
+  "round",
+  "seconds",
+  "start",
+  "t",
+  "tier"
+ ],
+ "balk": {
+  "branches": 7545,
+  "balk_share": 0.10550033134526177,
+  "harm_after_balk": 0.016331658291457288,
+  "harm_after_no_balk": 0.013927989331752853,
+  "harm_events_after_balk": 13,
+  "harm_events_after_no_balk": 94,
+  "diff_pts": 0.24036689597044353,
+  "diff_ci_pts": [
+   -0.6088981031684328,
+   1.136957279460124
+  ],
+  "balk_rate_after_admission": 0.11263653672712697,
+  "balk_rate_strict_same_round": 0.12225673915221966,
+  "next_acc_after_admission": 6.638641146407456,
+  "next_acc_strict_same_round": 6.156528710291612
+ },
+ "single": {
+  "next_balk": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.5044831036405338,
+   "auc_ci": [
+    0.4754173099392148,
+    0.5370724184502234
+   ],
+   "auc_ipw": 0.4891065403512156,
+   "within_prompt": 0.5270083102493075,
+   "within_ci": [
+    0.4887287778023347,
+    0.5638617760678888
+   ]
+  },
+  "next_acc": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.5251351036670386,
+   "auc_ci": [
+    0.4679984179226603,
+    0.5853205549076095
+   ],
+   "auc_ipw": 0.46825420383482197,
+   "within_prompt": 0.5574792243767313,
+   "within_ci": [
+    0.48715033788048373,
+    0.6194962733677308
+   ]
+  },
+  "next2_acc_mean": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.4881745835664339,
+   "auc_ci": [
+    0.43409881273467193,
+    0.5452579819778448
+   ],
+   "auc_ipw": 0.41440643721002196,
+   "within_prompt": 0.5096952908587258,
+   "within_ci": [
+    0.45417700043062886,
+    0.5634892837136146
+   ]
+  },
+  "next_first_entropy": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.5937315116938389,
+   "auc_ci": [
+    0.5432327824209137,
+    0.6470067658977781
+   ],
+   "auc_ipw": 0.5871880910772901,
+   "within_prompt": 0.5380886426592798,
+   "within_ci": [
+    0.4692391246754623,
+    0.6050859623320836
+   ]
+  },
+  "next_first_margin": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.601576943064773,
+   "auc_ci": [
+    0.5534047762469818,
+    0.6504893815016635
+   ],
+   "auc_ipw": 0.59103344188861,
+   "within_prompt": 0.5443213296398892,
+   "within_ci": [
+    0.4797972499562095,
+    0.6045381343867889
+   ]
+  },
+  "next_round_entropy_mean": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.566660135117866,
+   "auc_ci": [
+    0.5127107118465244,
+    0.6177731275669196
+   ],
+   "auc_ipw": 0.5327604750431699,
+   "within_prompt": 0.5235457063711911,
+   "within_ci": [
+    0.45808872265883915,
+    0.5871166736067269
+   ]
+  },
+  "next_round_margin_min": {
+   "n": 9980,
+   "events": 107,
+   "auc": 0.5195132386921378,
+   "auc_ci": [
+    0.4675146771015562,
+    0.5705213518710145
+   ],
+   "auc_ipw": 0.5379862551517137,
+   "within_prompt": 0.4626038781163435,
+   "within_ci": [
+    0.40860334843907353,
+    0.5184672243265993
+   ]
+  },
+  "gap": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.5512636013447585,
+   "auc_ci": [
+    0.5059585291597223,
+    0.594638113600984
+   ],
+   "auc_ipw": 0.49390306198973893,
+   "within_prompt": 0.5445816186556928,
+   "within_ci": [
+    0.48192791310072414,
+    0.6065036154503295
+   ]
+  },
+  "entropy": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.5490753628952078,
+   "auc_ci": [
+    0.491875173483274,
+    0.6071705267093965
+   ],
+   "auc_ipw": 0.5409206001894591,
+   "within_prompt": 0.4897119341563786,
+   "within_ci": [
+    0.43189805556159383,
+    0.5530791433891993
+   ]
+  },
+  "p_argmax": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.514977780038567,
+   "auc_ci": [
+    0.4644442845437742,
+    0.5664629014864635
+   ],
+   "auc_ipw": 0.5133012741918525,
+   "within_prompt": 0.4828532235939643,
+   "within_ci": [
+    0.42580794205794203,
+    0.54209108178181
+   ]
+  },
+  "omega": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.5439340198939175,
+   "auc_ci": [
+    0.48982272918157654,
+    0.5950299496830838
+   ],
+   "auc_ipw": 0.591429854619356,
+   "within_prompt": 0.5342935528120714,
+   "within_ci": [
+    0.45949626302279933,
+    0.6076418375764674
+   ]
+  },
+  "logp_c": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.5581728301433084,
+   "auc_ci": [
+    0.5118676845224751,
+    0.601970370093907
+   ],
+   "auc_ipw": 0.47952178311308885,
+   "within_prompt": 0.5404663923182441,
+   "within_ci": [
+    0.4703352055614382,
+    0.6071479015334946
+   ]
+  },
+  "kl_eq": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.5355930949331088,
+   "auc_ci": [
+    0.4930076327744672,
+    0.5784420167384738
+   ],
+   "auc_ipw": 0.49420634609814906,
+   "within_prompt": 0.5445816186556928,
+   "within_ci": [
+    0.4870495285365975,
+    0.5994360212722968
+   ]
+  },
+  "position": {
+   "n": 10212,
+   "events": 107,
+   "auc": 0.491479650584748,
+   "auc_ci": [
+    0.44319165668801974,
+    0.5390853104136274
+   ],
+   "auc_ipw": 0.5326517035236327,
+   "within_prompt": 0.5150891632373114,
+   "within_ci": [
+    0.461857997566961,
+    0.5713586828052304
+   ]
+  }
+ },
+ "models": {
+  "A: admission time": {
+   "features": [
+    "best_logp",
+    "class_c_0",
+    "class_c_1",
+    "class_c_2",
+    "class_c_3",
+    "class_c_4",
+    "class_c_5",
+    "class_c_6",
+    "class_c_7",
+    "class_r_0",
+    "class_r_1",
+    "class_r_2",
+    "class_r_3",
+    "class_r_4",
+    "class_r_5",
+    "class_r_6",
+    "class_r_7",
+    "entropy",
+    "gap",
+    "kl_eq",
+    "logp_c",
+    "omega",
+    "p_argmax",
+    "position",
+    "rank_log",
+    "t"
+   ],
+   "auc": 0.5431945876705804,
+   "auc_ci": [
+    0.4871185747476346,
+    0.5953331544524556
+   ],
+   "auc_strict_pass": 0.5572817628892395,
+   "auc_strict_pass_ci": [
+    0.5025794724779997,
+    0.6097797629947775
+   ],
+   "within_prompt": 0.45816186556927296,
+   "within_ci": [
+    0.39049187269943647,
+    0.5291155189201894
+   ],
+   "per_domain": {
+    "gsm8k": {
+     "events": 24,
+     "auc_strict_pass": 0.595101861167002
+    },
+    "math": {
+     "events": 65,
+     "auc_strict_pass": 0.5573994533385397
+    },
+    "mbpp": {
+     "events": 18,
+     "auc_strict_pass": 0.41850697150775096
+    }
+   }
+  },
+  "N: next round": {
+   "features": [
+    "next2_acc_mean",
+    "next_acc",
+    "next_balk",
+    "next_first_entropy",
+    "next_first_margin",
+    "next_round_entropy_mean",
+    "next_round_margin_min"
+   ],
+   "auc": 0.59925918047418,
+   "auc_ci": [
+    0.5522097616492424,
+    0.6459313451853609
+   ],
+   "auc_strict_pass": 0.6142404749031767,
+   "auc_strict_pass_ci": [
+    0.5662974572883197,
+    0.6600488882310617
+   ],
+   "within_prompt": 0.48148148148148145,
+   "within_ci": [
+    0.4221199243346895,
+    0.5403129394122547
+   ],
+   "per_domain": {
+    "gsm8k": {
+     "events": 24,
+     "auc_strict_pass": 0.5818242790073775
+    },
+    "math": {
+     "events": 65,
+     "auc_strict_pass": 0.5932708577378628
+    },
+    "mbpp": {
+     "events": 18,
+     "auc_strict_pass": 0.5475881181259202
+    }
+   }
+  },
+  "A + N": {
+   "features": [
+    "best_logp",
+    "class_c_0",
+    "class_c_1",
+    "class_c_2",
+    "class_c_3",
+    "class_c_4",
+    "class_c_5",
+    "class_c_6",
+    "class_c_7",
+    "class_r_0",
+    "class_r_1",
+    "class_r_2",
+    "class_r_3",
+    "class_r_4",
+    "class_r_5",
+    "class_r_6",
+    "class_r_7",
+    "entropy",
+    "gap",
+    "kl_eq",
+    "logp_c",
+    "omega",
+    "p_argmax",
+    "position",
+    "rank_log",
+    "t",
+    "next2_acc_mean",
+    "next_acc",
+    "next_balk",
+    "next_first_entropy",
+    "next_first_margin",
+    "next_round_entropy_mean",
+    "next_round_margin_min"
+   ],
+   "auc": 0.5936544784436315,
+   "auc_ci": [
+    0.5373890534305644,
+    0.6461308874924331
+   ],
+   "auc_strict_pass": 0.6111865100820072,
+   "auc_strict_pass_ci": [
+    0.556920303550899,
+    0.6622631653756709
+   ],
+   "within_prompt": 0.4499314128943759,
+   "within_ci": [
+    0.38626607117522327,
+    0.5092622723660934
+   ],
+   "per_domain": {
+    "gsm8k": {
+     "events": 24,
+     "auc_strict_pass": 0.6182092555331993
+    },
+    "math": {
+     "events": 65,
+     "auc_strict_pass": 0.596876220226474
+    },
+    "mbpp": {
+     "events": 18,
+     "auc_strict_pass": 0.44777864380358534
+    }
+   }
+  }
+ },
+ "collection": {
+  "branches": 10212,
+  "tokens": 2486743,
+  "hours_at_d1_rate": 1.5825015909380171,
+  "branches_strict_pass": 7730,
+  "tokens_strict_pass": 1644679,
+  "hours_strict_pass": 1.0466329387807052,
+  "note": "D1 rate 436.5 tokens/s for 3 processes on praj (section 21.1)"
+ },
+ "reading": "Pooled AUC of the next-round model 0.599 [0.552, 0.646] is above 0.5, but this comes from differences between prompts and domains (the prompt property of task 1), not from the admission. Within-prompt AUC: admission-time model 0.458, next-round model 0.481, both 0.450 (lift -0.008). Best single next-round feature, within prompt: 0.557. No next-round model has a within-prompt lower bound above 0.5: the next round does not tell which admission harms. A rollback rule has no signal to act on in these data.",
+ "signal": false
+}

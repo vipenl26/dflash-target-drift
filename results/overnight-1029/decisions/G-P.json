@@ -1,0 +1,132 @@
+{
+  "gate": "G-P",
+  "plan": "docs/overnight-2026-10-29-plan.md section 4",
+  "rule": "GO if the most draftable correct sample per prompt gives pooled tokens per round >= 1.05 x the greedy output AND >= 1.05 x the median correct sample; else NO-GO (skip T1-T3 and refit).",
+  "inputs": {
+    "set_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/data/pilot",
+    "prompts": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/data/pilot/prompts.jsonl",
+    "samples_per_prompt": 8,
+    "temperature": 0.8,
+    "max_new_tokens": 1024,
+    "drafter": "pinned Qwen3-4B-DFlash-b16",
+    "features": "original target",
+    "code_grades": {
+      "code_expected": 450,
+      "code_graded": 450,
+      "code_missing": false,
+      "waited_seconds": 0,
+      "graded_file": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/graded/pilot-code.jsonl",
+      "time": "2026-10-28 22:19:55 UTC / 2026-10-29 03:49:55 IST"
+    },
+    "code_left_out": false
+  },
+  "counts": {
+    "prompts": 200,
+    "sampled": 200,
+    "samples": 1600,
+    "complete": 1439,
+    "graded": 1600,
+    "correct": 1190,
+    "scored": 1439
+  },
+  "pooled": {
+    "prompts": 164,
+    "correct_per_prompt": 7.2560975609756095,
+    "single_correct": 7,
+    "tpr_selected": 6.890859481582537,
+    "tpr_median": 6.185966735966736,
+    "ratio_vs_median": 1.1139502968092894,
+    "ratio_vs_median_ci": [
+      1.0989979224514457,
+      1.1290465476109166
+    ],
+    "length_selected": 369.6829268292683,
+    "length_median": 362.9268292682927,
+    "tpr_greedy": 6.801946256773195,
+    "ratio_vs_greedy": 1.0130717329206778,
+    "ratio_vs_greedy_ci": [
+      0.9893953714884532,
+      1.0380033587640147
+    ],
+    "length_greedy": 375.109756097561
+  },
+  "per_domain": {
+    "gsm8k": {
+      "prompts": 74,
+      "correct_per_prompt": 7.756756756756757,
+      "single_correct": 0,
+      "tpr_selected": 6.683572567783094,
+      "tpr_median": 5.967856089649071,
+      "ratio_vs_median": 1.1199285752509005,
+      "ratio_vs_median_ci": [
+        1.1028319731435663,
+        1.1389946089687497
+      ],
+      "length_selected": 283.22972972972974,
+      "length_median": 273.52702702702703,
+      "tpr_greedy": 6.336239103362391,
+      "ratio_vs_greedy": 1.0548169756151387,
+      "ratio_vs_greedy_ci": [
+        1.0255210629042695,
+        1.0863782421938357
+      ],
+      "length_greedy": 275.0945945945946
+    },
+    "math": {
+      "prompts": 61,
+      "correct_per_prompt": 7.081967213114754,
+      "single_correct": 3,
+      "tpr_selected": 7.465635738831615,
+      "tpr_median": 6.715561509265461,
+      "ratio_vs_median": 1.1116919603120716,
+      "ratio_vs_median_ci": [
+        1.0876586040243474,
+        1.1356228613514048
+      ],
+      "length_selected": 498.72131147540983,
+      "length_median": 493.1639344262295,
+      "tpr_greedy": 7.613499879894307,
+      "ratio_vs_greedy": 0.9805786900380506,
+      "ratio_vs_greedy_ci": [
+        0.950730792930976,
+        1.0128284672896746
+      ],
+      "length_greedy": 519.6065573770492
+    },
+    "mbpp": {
+      "prompts": 29,
+      "correct_per_prompt": 6.344827586206897,
+      "single_correct": 4,
+      "tpr_selected": 5.824826717076244,
+      "tpr_median": 5.253142857142858,
+      "ratio_vs_median": 1.1088270156514115,
+      "ratio_vs_median_ci": [
+        1.0628055745995497,
+        1.1625389506046544
+      ],
+      "length_selected": 318.86206896551727,
+      "length_median": 317.1034482758621,
+      "tpr_greedy": 5.67326139088729,
+      "ratio_vs_greedy": 1.0267157311722686,
+      "ratio_vs_greedy_ci": [
+        0.9504830794361772,
+        1.1066700208002112
+      ],
+      "length_greedy": 326.37931034482756
+    }
+  },
+  "greedy_replay_check": {
+    "texts": 200,
+    "rounds_equal": 101,
+    "rounds_ratio": 0.9998393058010606,
+    "tokens_per_round_replay": 6.732642237222758,
+    "tokens_per_round_real": 6.752771974931705,
+    "tokens_per_round_ratio": 0.9970190408052167,
+    "within_1pct": true
+  },
+  "definitions": "Tokens per round of a text = committed / rounds of its block replay (ov_t_draftability).\nPooled tokens per round of a set of texts = sum of committed / sum of rounds. A sample is complete when it\nhas a stop id within 1024 tokens (it is cut after the first stop id); incomplete samples are dropped. The\nmedian correct sample of a prompt is the correct sample at index k // 2 of its k correct samples sorted by\ntokens per round (the upper median). Intervals: paired bootstrap over prompts (2,000 resamples, seed 0).",
+  "time_utc": "2026-10-28 22:19:55 UTC",
+  "time_ist": "2026-10-29 03:49:55 IST",
+  "verdict": "NO-GO",
+  "reason": "selected/greedy 1.0131 (95% CI 0.9894-1.0380), selected/median 1.1140 (95% CI 1.0990-1.1290); threshold 1.05 for both"
+}

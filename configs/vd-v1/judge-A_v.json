@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "max_gap": 8.0,
+  "per_block": 2,
+  "k_min": 1,
+  "theta": 2.5543646812438965,
+  "budget_rate": 0.028,
+  "budget_base": 2,
+  "name": "judge-A_v"
+}

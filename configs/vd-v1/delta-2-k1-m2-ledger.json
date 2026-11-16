@@ -1,0 +1,1 @@
+{"enabled": true, "max_gap": 2.0, "per_block": 2, "k_min": 1, "theta": 0.0, "budget_rate": 0.028, "budget_base": 2, "name": "delta-2-k1-m2-ledger"}

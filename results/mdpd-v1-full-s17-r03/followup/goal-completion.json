@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "tokensUsed": 502058,
+  "timeUsedSeconds": 4763,
+  "updatedAt": 1792227776,
+  "source": "Goal tracker update_goal response",
+  "note": "Agent tracker figures are separate from experiment generation tokens and GPU job wall time. Monitoring reached its usage limit while the independent overnight runner continued. Follow-up checks finished after the user requested continuation."
+}

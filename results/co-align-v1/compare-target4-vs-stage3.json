@@ -1,0 +1,67 @@
+{
+  "baseline": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/dflash-co-align-stage3",
+  "adapted": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/dflash-co-align-target-4",
+  "per_dataset": {
+    "gsm8k": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 6.745025792188652,
+      "adapted_tokens_per_round": 6.793685756240822,
+      "ratio": 1.0072141998490982,
+      "ci95": [
+        0.9786986380320285,
+        1.0352016521312275
+      ]
+    },
+    "math500": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 7.769430051813472,
+      "adapted_tokens_per_round": 7.713773681515617,
+      "ratio": 0.9928364925191825,
+      "ci95": [
+        0.9496928836295789,
+        1.0315404544984528
+      ]
+    },
+    "humaneval": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 6.852008456659619,
+      "adapted_tokens_per_round": 6.69877594465141,
+      "ratio": 0.977636847213859,
+      "ci95": [
+        0.9433597107306168,
+        1.0153178505912148
+      ]
+    },
+    "mbpp": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 5.849648112603966,
+      "adapted_tokens_per_round": 5.835792174470814,
+      "ratio": 0.997631321086939,
+      "ci95": [
+        0.9669638672245643,
+        1.0252701795005292
+      ]
+    },
+    "mt-bench": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 3.483050847457627,
+      "adapted_tokens_per_round": 3.4015019210618234,
+      "ratio": 0.976586926241594,
+      "ci95": [
+        0.9428537575582989,
+        1.0050779693048395
+      ]
+    }
+  },
+  "pooled": {
+    "prompts": 160,
+    "baseline_tokens_per_round": 5.3186361438013865,
+    "adapted_tokens_per_round": 5.247215321740524,
+    "ratio": 0.9865715908872428,
+    "ci95": [
+      0.9678132658734008,
+      1.0037289682313932
+    ]
+  },
+  "note": "Tokens per round include the target-provided token. Bootstrap resamples prompts; conversations stay whole."
+}

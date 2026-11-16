@@ -1,0 +1,35 @@
+[
+  {
+    "name": "auf-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+    "gate": null,
+    "post_hoc": true,
+    "stack": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+    "compare_with": [
+      "strict",
+      "delta-4",
+      "hook-strict"
+    ]
+  },
+  {
+    "name": "auf-delta4",
+    "rule": "delta-4-k1-m2-ledger",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+    "gate": null,
+    "post_hoc": true,
+    "stack": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+    "compare_with": [
+      "strict",
+      "delta-4"
+    ]
+  }
+]

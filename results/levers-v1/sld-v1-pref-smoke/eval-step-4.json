@@ -1,0 +1,61 @@
+{
+  "label": "step-4",
+  "code": {
+    "replay_tokens_per_round": null,
+    "decode_tokens_per_round": 2.823529411764706,
+    "identical_outputs": 0,
+    "mean_common_prefix": 0.09480122324159021,
+    "correct": 0,
+    "decoded": 1
+  },
+  "general": {
+    "replay_tokens_per_round": null,
+    "decode_tokens_per_round": 2.0869565217391304,
+    "identical_outputs": 0,
+    "mean_common_prefix": 0.366412213740458,
+    "correct": null,
+    "decoded": 1
+  },
+  "math": {
+    "replay_tokens_per_round": null,
+    "decode_tokens_per_round": 4.8,
+    "identical_outputs": 0,
+    "mean_common_prefix": 0.12698412698412698,
+    "correct": 0,
+    "decoded": 1
+  },
+  "all": {
+    "replay_tokens_per_round": null,
+    "decode_tokens_per_round": 3.2368286445012786,
+    "identical_outputs": 0,
+    "decoded": 3,
+    "correct": 0,
+    "checked": 2
+  },
+  "details": [
+    {
+      "prompt_id": "mbpp:train:1",
+      "domain": "code",
+      "tokens_per_round": 2.823529411764706,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 48
+    },
+    {
+      "prompt_id": "alpaca:train:4620",
+      "domain": "general",
+      "tokens_per_round": 2.0869565217391304,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 48
+    },
+    {
+      "prompt_id": "gsm8k:train:2623",
+      "domain": "math",
+      "tokens_per_round": 4.8,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 48
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "adapter": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/base-zero-adapter",
+  "settings": {
+    "adapter": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/base-zero-adapter",
+    "merge_adapter": true,
+    "limit": 4,
+    "max_tokens": 256,
+    "generation_limit": 2,
+    "max_new_tokens": 64,
+    "output": "results/mdpd-v1-full-s17-r03/followup/zero-merged-drift.json"
+  },
+  "summary": {
+    "all": {
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.5708756725999375,
+      "adapted_nll": 2.5708756725999375,
+      "tokens": 474,
+      "base_perplexity": 13.07727083630905,
+      "adapted_perplexity": 13.07727083630905,
+      "tail_kl_nats": 0.0
+    },
+    "code": {
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.4024322946866354,
+      "adapted_nll": 1.4024322946866354,
+      "tokens": 150,
+      "base_perplexity": 4.065075413306612,
+      "adapted_perplexity": 4.065075413306612,
+      "tail_kl_nats": 0.0
+    },
+    "language": {
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.3270232677459717,
+      "adapted_nll": 3.3270232677459717,
+      "tokens": 200,
+      "base_perplexity": 27.85530039754957,
+      "adapted_perplexity": 27.85530039754957,
+      "tail_kl_nats": 0.0
+    },
+    "math": {
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.7647223472595215,
+      "adapted_nll": 2.7647223472595215,
+      "tokens": 124,
+      "base_perplexity": 15.874631743653495,
+      "adapted_perplexity": 15.874631743653495,
+      "tail_kl_nats": 0.0
+    }
+  },
+  "inference": "merged_bf16",
+  "evaluator_sha256": "1d77747afc854b3ebccaa7f50587608c2c1cb93ba47eca7dd22f00e5ca20bd33",
+  "context_sampling": "round_robin_by_domain",
+  "tail_fraction": 0.1,
+  "contexts": [
+    {
+      "id": "mbpp:0",
+      "domain": "code",
+      "tokens": 115,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 1.2069488763809204,
+      "adapted_nll": 1.2069488763809204
+    },
+    {
+      "id": "wikitext:3",
+      "domain": "language",
+      "tokens": 200,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.3270232677459717,
+      "adapted_nll": 3.3270232677459717
+    },
+    {
+      "id": "gsm8k:0",
+      "domain": "math",
+      "tokens": 124,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.7647223472595215,
+      "adapted_nll": 2.7647223472595215
+    },
+    {
+      "id": "mbpp:1",
+      "domain": "code",
+      "tokens": 35,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 2.0447349548339844,
+      "adapted_nll": 2.0447349548339844
+    }
+  ],
+  "generations": [
+    {
+      "id": "mbpp:0",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Sure! Here's a Python function that removes the **first and last occurrence** of a given character from a string:\n\n```python\ndef remove_first_last_occurrence(s, char):\n    # Find the first occurrence\n    first_index = s.find(char)\n    # Find the last occurrence\n    last_index = s",
+      "adapted_text": "Sure! Here's a Python function that removes the **first and last occurrence** of a given character from a string:\n\n```python\ndef remove_first_last_occurrence(s, char):\n    # Find the first occurrence\n    first_index = s.find(char)\n    # Find the last occurrence\n    last_index = s"
+    },
+    {
+      "id": "gsm8k:0",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Total eggs laid per day**\nJanet’s ducks lay **16 eggs per day**.\n\n---\n\n### **Step 2: Eggs eaten for breakfast**\nShe eats **3 eggs for breakfast every morning**.\n\nSo, **3 eggs",
+      "adapted_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Total eggs laid per day**\nJanet’s ducks lay **16 eggs per day**.\n\n---\n\n### **Step 2: Eggs eaten for breakfast**\nShe eats **3 eggs for breakfast every morning**.\n\nSo, **3 eggs"
+    }
+  ]
+}

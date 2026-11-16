@@ -1,0 +1,117 @@
+{
+  "gate": "G-T-F1-oldfull",
+  "plan": "docs/overnight-2026-10-29-plan.md section 4",
+  "inputs": {
+    "arm_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/fullset/F1-oldfull",
+    "ref_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/vd-v1-fullset/strict",
+    "ref_grades": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/ref/strict-grades.json",
+    "manifest": {
+      "kind": "full-checkpoint",
+      "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/overnight-1029/F1-oldfull",
+      "sha256": {
+        "model-00001-of-00002.safetensors": "9e0deb47e9ec14cd5a13d6fbd446472051d3f7a179ae70632592c208487d52bc",
+        "model-00002-of-00002.safetensors": "2dc2dbd83e39255a87bcf687c1808ca350aa0eba83ac7659863ffcdb689c0fb4"
+      }
+    },
+    "code_graded": 421,
+    "code_expected": 421,
+    "code_wait_seconds": 30,
+    "code_left_out": false,
+    "reference_check": {
+      "reference_math_regraded": 1819,
+      "agree_with_local_grades": 1819
+    },
+    "reference_code_wait_seconds": 0
+  },
+  "S1": {
+    "rounds_ratio": 0.9064742545101067,
+    "ci": [
+      0.8907431699302252,
+      0.922477992320286
+    ],
+    "passed": true
+  },
+  "S2": {
+    "diff_points": -4.151785714285714,
+    "ci_points": [
+      -5.580357142857143,
+      -2.7232142857142856
+    ],
+    "arm_pass": 1827,
+    "ref_pass": 1920,
+    "n": 2240,
+    "mcnemar_p": 2.1432992170361786e-08,
+    "sets": [
+      "gsm8k",
+      "math500",
+      "humaneval",
+      "mbpp"
+    ],
+    "passed": false
+  },
+  "S3": {
+    "length_ratio": 0.9301706770860153,
+    "ci": [
+      0.9113500207107318,
+      0.9484926919460541
+    ],
+    "passed": false
+  },
+  "S4": null,
+  "tokens_per_round": {
+    "arm": 6.995466122075649,
+    "ref": 6.817951796895103,
+    "ratio": 1.0260363127327163,
+    "ci": [
+      1.016223164406394,
+      1.0359593914472778
+    ]
+  },
+  "admissions": "n/a (strict decoding)",
+  "per_set": {
+    "gsm8k": {
+      "rounds_ratio": 0.9160478741736379,
+      "rounds_ci": [
+        0.8993727922730514,
+        0.9322597309690591
+      ],
+      "tokens_per_round_ratio": 1.0599626264132451,
+      "length_ratio": 0.9712427448442619,
+      "accuracy_diff_points": -2.350265352539803
+    },
+    "math500": {
+      "rounds_ratio": 0.893208885718249,
+      "rounds_ci": [
+        0.8589710479859739,
+        0.9278495285518669
+      ],
+      "tokens_per_round_ratio": 1.003576041234658,
+      "length_ratio": 0.8965866094733221,
+      "accuracy_diff_points": -5.6000000000000005
+    },
+    "humaneval": {
+      "rounds_ratio": 0.9001260806916427,
+      "rounds_ci": [
+        0.8425927621110282,
+        0.9592851038848081
+      ],
+      "tokens_per_round_ratio": 0.9898890343776744,
+      "length_ratio": 0.8908688114043537,
+      "accuracy_diff_points": -17.073170731707318
+    },
+    "mbpp": {
+      "rounds_ratio": 0.9153512097608051,
+      "rounds_ci": [
+        0.8740516368753704,
+        0.9584566282524088
+      ],
+      "tokens_per_round_ratio": 1.013854777779327,
+      "length_ratio": 0.9273428197540762,
+      "accuracy_diff_points": -2.3346303501945527
+    }
+  },
+  "verdict": "FAIL",
+  "note": "S4 is attribution only; the gate verdict uses S1-S3.",
+  "time_utc": "2026-10-29 03:14:16 UTC",
+  "time_ist": "2026-10-29 08:44:16 IST"
+}

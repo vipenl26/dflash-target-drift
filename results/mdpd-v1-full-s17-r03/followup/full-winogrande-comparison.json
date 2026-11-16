@@ -1,0 +1,15 @@
+{
+  "budget_pp": 1.0,
+  "metrics": [
+    {
+      "task": "winogrande",
+      "metric": "acc,none",
+      "baseline": 0.5580110497237569,
+      "adapted": 0.5580110497237569,
+      "drop_pp": 0.0,
+      "within_point_estimate_budget": true
+    }
+  ],
+  "all_point_estimates_within_budget": true,
+  "note": "Point estimates only; inspect saved paired samples and uncertainty before checkpoint selection."
+}

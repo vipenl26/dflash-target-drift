@@ -1,0 +1,147 @@
+{
+  "baseline": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/dflash-baseline-praj",
+  "adapted": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/dflash-vd-v1-delta-4-k1-m2-ledger",
+  "per_dataset": {
+    "gsm8k": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 6.021113243761996,
+      "adapted_tokens_per_round": 6.716820440028389,
+      "ratio": 1.1155446124497261,
+      "ci95": [
+        1.0687579597143682,
+        1.1711676789970262
+      ],
+      "baseline_rounds": 1563,
+      "adapted_rounds": 1409,
+      "rounds_ratio": 0.9014715291106846,
+      "rounds_ci95": [
+        0.8411502774916366,
+        0.9592008216500567
+      ],
+      "baseline_output_tokens": 9357,
+      "adapted_output_tokens": 9430,
+      "length_ratio": 1.0078016458266539,
+      "length_ci95": [
+        0.9615480664038195,
+        1.055726649069146
+      ]
+    },
+    "math500": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 7.418101328086571,
+      "adapted_tokens_per_round": 8.228443449048152,
+      "ratio": 1.1092384809969427,
+      "ci95": [
+        1.0626086808470498,
+        1.1604457740265988
+      ],
+      "baseline_rounds": 2033,
+      "adapted_rounds": 1786,
+      "rounds_ratio": 0.8785046728971962,
+      "rounds_ci95": [
+        0.8207413669386008,
+        0.9281950659441167
+      ],
+      "baseline_output_tokens": 14954,
+      "adapted_output_tokens": 14580,
+      "length_ratio": 0.9749899692389996,
+      "length_ci95": [
+        0.9346458254862753,
+        1.0113751276299234
+      ]
+    },
+    "humaneval": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 6.539908490086426,
+      "adapted_tokens_per_round": 7.609299516908212,
+      "ratio": 1.163517735522268,
+      "ci95": [
+        1.10357913248031,
+        1.2224902925010743
+      ],
+      "baseline_rounds": 1967,
+      "adapted_rounds": 1656,
+      "rounds_ratio": 0.8418912048805287,
+      "rounds_ci95": [
+        0.7833227193824053,
+        0.8995185572974187
+      ],
+      "baseline_output_tokens": 12812,
+      "adapted_output_tokens": 12565,
+      "length_ratio": 0.9807211988760537,
+      "length_ci95": [
+        0.9408829632073173,
+        1.0200530602542137
+      ]
+    },
+    "mbpp": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 5.506367495451789,
+      "adapted_tokens_per_round": 6.280875088214538,
+      "ratio": 1.1406567203156137,
+      "ci95": [
+        1.0966836956027022,
+        1.1851240346350063
+      ],
+      "baseline_rounds": 1649,
+      "adapted_rounds": 1417,
+      "rounds_ratio": 0.8593086719223771,
+      "rounds_ci95": [
+        0.8019588686070894,
+        0.9145062045611909
+      ],
+      "baseline_output_tokens": 9041,
+      "adapted_output_tokens": 8873,
+      "length_ratio": 0.9814179847362018,
+      "length_ci95": [
+        0.9292647715754313,
+        1.0291323585886956
+      ]
+    },
+    "mt-bench": {
+      "prompts": 32,
+      "baseline_tokens_per_round": 3.3093979191540166,
+      "adapted_tokens_per_round": 3.563776918829376,
+      "ratio": 1.0768656432044854,
+      "ci95": [
+        1.0258083316892581,
+        1.1181915343429398
+      ],
+      "baseline_rounds": 5863,
+      "adapted_rounds": 5433,
+      "rounds_ratio": 0.926658707146512,
+      "rounds_ci95": [
+        0.8777265906362545,
+        0.9792279092832042
+      ],
+      "baseline_output_tokens": 19331,
+      "adapted_output_tokens": 19260,
+      "length_ratio": 0.9963271429310434,
+      "length_ci95": [
+        0.9461738299611446,
+        1.048784198821609
+      ]
+    }
+  },
+  "pooled": {
+    "prompts": 160,
+    "baseline_tokens_per_round": 5.0354875717017205,
+    "adapted_tokens_per_round": 5.557046406290061,
+    "ratio": 1.103576630298798,
+    "ci95": [
+      1.0765403276117884,
+      1.1300899898615497
+    ],
+    "rounds_ratio": 0.8949139579349904,
+    "rounds_ci95": [
+      0.8673331673033596,
+      0.9226103687984096
+    ],
+    "length_ratio": 0.9879838155584396,
+    "length_ci95": [
+      0.9673979423891045,
+      1.008275742420464
+    ]
+  },
+  "note": "Tokens per round include the target-provided token. Bootstrap resamples prompts; conversations stay whole."
+}

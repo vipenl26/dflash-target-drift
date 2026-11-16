@@ -1,0 +1,1084 @@
+{
+  "generated": "2026-10-27 08:19 UTC / 2026-10-27 13:49 IST",
+  "settings": {
+    "results_root": "results",
+    "output_dir": "results/vd-v1",
+    "rules": [
+      "delta-2-k1-m2-ledger",
+      "delta-4-k1-m2-ledger",
+      "delta-1-k0"
+    ],
+    "baseline_dir": "dflash-baseline-praj",
+    "datasets": [
+      "gsm8k",
+      "math500",
+      "humaneval",
+      "mbpp",
+      "mt-bench"
+    ],
+    "d0_file": null,
+    "d0_cache": "cache-dflash-32",
+    "allow_missing": false
+  },
+  "baseline_dir": "results/dflash-baseline-praj",
+  "d0": {
+    "path": "results/vd-v1/d0-omega.json",
+    "cache": "cache-dflash-32",
+    "found": true,
+    "rules_present": [
+      "delta-2-k1-m2-ledger",
+      "delta-4-k1-m2-ledger"
+    ],
+    "rules_missing": [
+      "delta-1-k0"
+    ]
+  },
+  "rules": {
+    "delta-2-k1-m2-ledger": {
+      "run_dir": "results/dflash-vd-v1-delta-2-k1-m2-ledger",
+      "compare_file": "results/vd-v1/compare-delta-2-k1-m2-ledger-vs-strict.json",
+      "per_dataset": {
+        "gsm8k": {
+          "prompts": 32,
+          "strict_tokens_per_round": 6.021113243761996,
+          "rule_tokens_per_round": 6.704561911658218,
+          "ratio": 1.1135086885476353,
+          "ci95": [
+            1.0693438246780373,
+            1.1542026334406474
+          ],
+          "rounds_ratio": 0.8835572616762636,
+          "rounds_ci95": [
+            0.8419407523156864,
+            0.9266866291184648
+          ],
+          "length_ratio": 0.9843967083466924,
+          "length_ci95": [
+            0.9438972295717777,
+            1.0262323412155256
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1563,
+          "strict_committed_tokens": 9411,
+          "strict_output_tokens": 9357,
+          "turns": 32,
+          "rounds": 1381,
+          "official_rounds": 1381,
+          "committed_tokens": 9259,
+          "output_tokens": 9211,
+          "admissions": 196,
+          "omega_sum": 610.0,
+          "kl_sum": 18.679512587376344,
+          "strict_first_mismatch_sum": 8453.0,
+          "admissions_per_100": 2.1168592720596178,
+          "mean_omega": 3.1122448979591835,
+          "kl_eq_per_token": 0.0020174438478643853,
+          "rule_tokens_per_round_records": 6.704561911658218,
+          "strict_first_mismatch_tokens_per_round": 6.120926864590876,
+          "gain_per_unit": 0.05362127281951812,
+          "d0_ratio": 1.0846895074946468,
+          "d0_admissions_per_100": 1.9247853124074623,
+          "d0_gain_per_unit": 0.04399945643221879
+        },
+        "math500": {
+          "prompts": 32,
+          "strict_tokens_per_round": 7.418101328086571,
+          "rule_tokens_per_round": 8.25689084895259,
+          "ratio": 1.1130733436722111,
+          "ci95": [
+            1.0691195613891176,
+            1.1611380415644577
+          ],
+          "rounds_ratio": 0.8922774225282833,
+          "rounds_ci95": [
+            0.8548050120399192,
+            0.9327344801770858
+          ],
+          "length_ratio": 0.9938477999197539,
+          "length_ci95": [
+            0.9713128610533501,
+            1.017148488602958
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 2033,
+          "strict_committed_tokens": 15081,
+          "strict_output_tokens": 14954,
+          "turns": 32,
+          "rounds": 1814,
+          "official_rounds": 1814,
+          "committed_tokens": 14978,
+          "output_tokens": 14862,
+          "admissions": 332,
+          "omega_sum": 1137.0,
+          "kl_sum": 26.067773031446556,
+          "strict_first_mismatch_sum": 13509.0,
+          "admissions_per_100": 2.216584323674723,
+          "mean_omega": 3.424698795180723,
+          "kl_eq_per_token": 0.0017404041281510586,
+          "rule_tokens_per_round_records": 8.25689084895259,
+          "strict_first_mismatch_tokens_per_round": 7.447078280044101,
+          "gain_per_unit": 0.05101242594946921,
+          "d0_ratio": 1.0976567700705633,
+          "d0_admissions_per_100": 2.0377221177754867,
+          "d0_gain_per_unit": 0.04792447862183089
+        },
+        "humaneval": {
+          "prompts": 32,
+          "strict_tokens_per_round": 6.539908490086426,
+          "rule_tokens_per_round": 7.460023866348449,
+          "ratio": 1.140692393120911,
+          "ci95": [
+            1.0792004537338113,
+            1.198999511977328
+          ],
+          "rounds_ratio": 0.8520589730554143,
+          "rounds_ci95": [
+            0.7948054797884474,
+            0.9119581551437396
+          ],
+          "length_ratio": 0.9719013424914142,
+          "length_ci95": [
+            0.9339467124070124,
+            1.009764735932148
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1967,
+          "strict_committed_tokens": 12864,
+          "strict_output_tokens": 12812,
+          "turns": 32,
+          "rounds": 1676,
+          "official_rounds": 1676,
+          "committed_tokens": 12503,
+          "output_tokens": 12452,
+          "admissions": 222,
+          "omega_sum": 700.0,
+          "kl_sum": 22.153921967591497,
+          "strict_first_mismatch_sum": 11581.0,
+          "admissions_per_100": 1.7755738622730544,
+          "mean_omega": 3.1531531531531534,
+          "kl_eq_per_token": 0.00177188850416632,
+          "rule_tokens_per_round_records": 7.460023866348449,
+          "strict_first_mismatch_tokens_per_round": 6.909904534606206,
+          "gain_per_unit": 0.07923770230588964,
+          "d0_ratio": 1.079899141123631,
+          "d0_admissions_per_100": 1.8241517694272162,
+          "d0_gain_per_unit": 0.04380070916397449
+        },
+        "mbpp": {
+          "prompts": 32,
+          "strict_tokens_per_round": 5.506367495451789,
+          "rule_tokens_per_round": 5.949074074074074,
+          "ratio": 1.0803990251264481,
+          "ci95": [
+            1.0340025572585372,
+            1.1275104866319834
+          ],
+          "rounds_ratio": 0.9169193450576106,
+          "rounds_ci95": [
+            0.8482028744661578,
+            0.9809816108313831
+          ],
+          "length_ratio": 0.9920362791726579,
+          "length_ci95": [
+            0.9324974350713825,
+            1.0424245269531087
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1649,
+          "strict_committed_tokens": 9080,
+          "strict_output_tokens": 9041,
+          "turns": 32,
+          "rounds": 1512,
+          "official_rounds": 1512,
+          "committed_tokens": 8995,
+          "output_tokens": 8969,
+          "admissions": 185,
+          "omega_sum": 525.0,
+          "kl_sum": 17.077237076126583,
+          "strict_first_mismatch_sum": 8285.0,
+          "admissions_per_100": 2.056698165647582,
+          "mean_omega": 2.8378378378378377,
+          "kl_eq_per_token": 0.0018985255226377524,
+          "rule_tokens_per_round_records": 5.949074074074074,
+          "strict_first_mismatch_tokens_per_round": 5.479497354497354,
+          "gain_per_unit": 0.03909130978445412,
+          "d0_ratio": 1.0901721265963353,
+          "d0_admissions_per_100": 1.9863502088214322,
+          "d0_gain_per_unit": 0.04539588547672944
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "strict_tokens_per_round": 3.3093979191540166,
+          "rule_tokens_per_round": 3.5913802509547192,
+          "ratio": 1.0852065356567293,
+          "ci95": [
+            1.0446493452002052,
+            1.1246613861998407
+          ],
+          "rounds_ratio": 0.9379157427937915,
+          "rounds_ci95": [
+            0.9103767621399935,
+            0.9648504529673534
+          ],
+          "length_ratio": 1.0147431586570792,
+          "length_ci95": [
+            0.9757030882315137,
+            1.0622039839132091
+          ],
+          "strict_turns": 64,
+          "strict_rounds": 5863,
+          "strict_committed_tokens": 19403,
+          "strict_output_tokens": 19331,
+          "turns": 64,
+          "rounds": 5499,
+          "official_rounds": 5499,
+          "committed_tokens": 19749,
+          "output_tokens": 19616,
+          "admissions": 462,
+          "omega_sum": 1054.0,
+          "kl_sum": 44.66371752944108,
+          "strict_first_mismatch_sum": 18233.0,
+          "admissions_per_100": 2.3393589548837914,
+          "mean_omega": 2.2813852813852815,
+          "kl_eq_per_token": 0.0022615685619242027,
+          "rule_tokens_per_round_records": 3.5913802509547192,
+          "strict_first_mismatch_tokens_per_round": 3.3156937625022733,
+          "gain_per_unit": 0.0364230275472889,
+          "d0_ratio": 1.0836513994910941,
+          "d0_admissions_per_100": 2.4165932883279524,
+          "d0_gain_per_unit": 0.03461542324690174
+        }
+      },
+      "pooled": {
+        "prompts": 160,
+        "strict_tokens_per_round": 5.0354875717017205,
+        "rule_tokens_per_round": 5.511193401784212,
+        "ratio": 1.09447065915838,
+        "ci95": [
+          1.0738874652935908,
+          1.1153564714058177
+        ],
+        "rounds_ratio": 0.9087571701720841,
+        "rounds_ci95": [
+          0.8880928172354148,
+          0.9287083443567815
+        ],
+        "length_ratio": 0.9941216886785251,
+        "length_ci95": [
+          0.9754784651497596,
+          1.0122454179519733
+        ],
+        "strict_turns": 192,
+        "strict_rounds": 13075,
+        "strict_committed_tokens": 65839,
+        "strict_output_tokens": 65495,
+        "turns": 192,
+        "rounds": 11882,
+        "official_rounds": 11882,
+        "committed_tokens": 65484,
+        "output_tokens": 65110,
+        "admissions": 1397,
+        "omega_sum": 4026.0,
+        "kl_sum": 128.64216219198207,
+        "strict_first_mismatch_sum": 60061.0,
+        "admissions_per_100": 2.1333455500580296,
+        "mean_omega": 2.8818897637795278,
+        "kl_eq_per_token": 0.001964482349764554,
+        "rule_tokens_per_round_records": 5.511193401784212,
+        "strict_first_mismatch_tokens_per_round": 5.054788756101666,
+        "gain_per_unit": 0.044282867890675384,
+        "d0_ratio": 1.0878176247972609,
+        "d0_admissions_per_100": 2.026075576097941,
+        "d0_gain_per_unit": 0.043343706342085495
+      }
+    },
+    "delta-4-k1-m2-ledger": {
+      "run_dir": "results/dflash-vd-v1-delta-4-k1-m2-ledger",
+      "compare_file": "results/vd-v1/compare-delta-4-k1-m2-ledger-vs-strict.json",
+      "per_dataset": {
+        "gsm8k": {
+          "prompts": 32,
+          "strict_tokens_per_round": 6.021113243761996,
+          "rule_tokens_per_round": 6.716820440028389,
+          "ratio": 1.1155446124497261,
+          "ci95": [
+            1.0687579597143682,
+            1.1711676789970262
+          ],
+          "rounds_ratio": 0.9014715291106846,
+          "rounds_ci95": [
+            0.8411502774916366,
+            0.9592008216500567
+          ],
+          "length_ratio": 1.0078016458266539,
+          "length_ci95": [
+            0.9615480664038195,
+            1.055726649069146
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1563,
+          "strict_committed_tokens": 9411,
+          "strict_output_tokens": 9357,
+          "turns": 32,
+          "rounds": 1409,
+          "official_rounds": 1409,
+          "committed_tokens": 9464,
+          "output_tokens": 9430,
+          "admissions": 234,
+          "omega_sum": 759.0,
+          "kl_sum": 43.417339406358984,
+          "strict_first_mismatch_sum": 8471.0,
+          "admissions_per_100": 2.4725274725274726,
+          "mean_omega": 3.2435897435897436,
+          "kl_eq_per_token": 0.004587630960097103,
+          "rule_tokens_per_round_records": 6.716820440028389,
+          "strict_first_mismatch_tokens_per_round": 6.012065294535131,
+          "gain_per_unit": 0.046731376590778126,
+          "d0_ratio": 1.1051391862955031,
+          "d0_admissions_per_100": 2.373571013369502,
+          "d0_gain_per_unit": 0.044295782895599316
+        },
+        "math500": {
+          "prompts": 32,
+          "strict_tokens_per_round": 7.418101328086571,
+          "rule_tokens_per_round": 8.228443449048152,
+          "ratio": 1.1092384809969427,
+          "ci95": [
+            1.0626086808470498,
+            1.1604457740265988
+          ],
+          "rounds_ratio": 0.8785046728971962,
+          "rounds_ci95": [
+            0.8207413669386008,
+            0.9281950659441167
+          ],
+          "length_ratio": 0.9749899692389996,
+          "length_ci95": [
+            0.9346458254862753,
+            1.0113751276299234
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 2033,
+          "strict_committed_tokens": 15081,
+          "strict_output_tokens": 14954,
+          "turns": 32,
+          "rounds": 1786,
+          "official_rounds": 1786,
+          "committed_tokens": 14696,
+          "output_tokens": 14580,
+          "admissions": 338,
+          "omega_sum": 1132.0,
+          "kl_sum": 44.9004800355132,
+          "strict_first_mismatch_sum": 13226.0,
+          "admissions_per_100": 2.2999455634186172,
+          "mean_omega": 3.3491124260355027,
+          "kl_eq_per_token": 0.0030552857944687803,
+          "rule_tokens_per_round_records": 8.228443449048152,
+          "strict_first_mismatch_tokens_per_round": 7.405375139977604,
+          "gain_per_unit": 0.04749611587961744,
+          "d0_ratio": 1.1091066435894021,
+          "d0_admissions_per_100": 2.2927795450453154,
+          "d0_gain_per_unit": 0.04758706253515783
+        },
+        "humaneval": {
+          "prompts": 32,
+          "strict_tokens_per_round": 6.539908490086426,
+          "rule_tokens_per_round": 7.609299516908212,
+          "ratio": 1.163517735522268,
+          "ci95": [
+            1.10357913248031,
+            1.2224902925010743
+          ],
+          "rounds_ratio": 0.8418912048805287,
+          "rounds_ci95": [
+            0.7833227193824053,
+            0.8995185572974187
+          ],
+          "length_ratio": 0.9807211988760537,
+          "length_ci95": [
+            0.9408829632073173,
+            1.0200530602542137
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1967,
+          "strict_committed_tokens": 12864,
+          "strict_output_tokens": 12812,
+          "turns": 32,
+          "rounds": 1656,
+          "official_rounds": 1656,
+          "committed_tokens": 12601,
+          "output_tokens": 12565,
+          "admissions": 267,
+          "omega_sum": 772.0,
+          "kl_sum": 49.78298001430357,
+          "strict_first_mismatch_sum": 11562.0,
+          "admissions_per_100": 2.1188794540115863,
+          "mean_omega": 2.891385767790262,
+          "kl_eq_per_token": 0.003950716610927987,
+          "rule_tokens_per_round_records": 7.609299516908212,
+          "strict_first_mismatch_tokens_per_round": 6.981884057971015,
+          "gain_per_unit": 0.07717179720285011,
+          "d0_ratio": 1.0964463005279332,
+          "d0_admissions_per_100": 2.2421846927775784,
+          "d0_gain_per_unit": 0.04301443178994201
+        },
+        "mbpp": {
+          "prompts": 32,
+          "strict_tokens_per_round": 5.506367495451789,
+          "rule_tokens_per_round": 6.280875088214538,
+          "ratio": 1.1406567203156137,
+          "ci95": [
+            1.0966836956027022,
+            1.1851240346350063
+          ],
+          "rounds_ratio": 0.8593086719223771,
+          "rounds_ci95": [
+            0.8019588686070894,
+            0.9145062045611909
+          ],
+          "length_ratio": 0.9814179847362018,
+          "length_ci95": [
+            0.9292647715754313,
+            1.0291323585886956
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1649,
+          "strict_committed_tokens": 9080,
+          "strict_output_tokens": 9041,
+          "turns": 32,
+          "rounds": 1417,
+          "official_rounds": 1417,
+          "committed_tokens": 8900,
+          "output_tokens": 8873,
+          "admissions": 230,
+          "omega_sum": 683.0,
+          "kl_sum": 46.0583599901674,
+          "strict_first_mismatch_sum": 7987.0,
+          "admissions_per_100": 2.5842696629213484,
+          "mean_omega": 2.9695652173913043,
+          "kl_eq_per_token": 0.005175096628108697,
+          "rule_tokens_per_round_records": 6.280875088214538,
+          "strict_first_mismatch_tokens_per_round": 5.636556104446012,
+          "gain_per_unit": 0.05442803525256357,
+          "d0_ratio": 1.1139367018323154,
+          "d0_admissions_per_100": 2.4324593759346027,
+          "d0_gain_per_unit": 0.04684012524917852
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "strict_tokens_per_round": 3.3093979191540166,
+          "rule_tokens_per_round": 3.563776918829376,
+          "ratio": 1.0768656432044854,
+          "ci95": [
+            1.0258083316892581,
+            1.1181915343429398
+          ],
+          "rounds_ratio": 0.926658707146512,
+          "rounds_ci95": [
+            0.8777265906362545,
+            0.9792279092832042
+          ],
+          "length_ratio": 0.9963271429310434,
+          "length_ci95": [
+            0.9461738299611446,
+            1.048784198821609
+          ],
+          "strict_turns": 64,
+          "strict_rounds": 5863,
+          "strict_committed_tokens": 19403,
+          "strict_output_tokens": 19331,
+          "turns": 64,
+          "rounds": 5433,
+          "official_rounds": 5433,
+          "committed_tokens": 19362,
+          "output_tokens": 19260,
+          "admissions": 525,
+          "omega_sum": 1173.0,
+          "kl_sum": 106.99016341869253,
+          "strict_first_mismatch_sum": 17664.0,
+          "admissions_per_100": 2.7114967462039044,
+          "mean_omega": 2.2342857142857144,
+          "kl_eq_per_token": 0.005525780571154454,
+          "rule_tokens_per_round_records": 3.563776918829376,
+          "strict_first_mismatch_tokens_per_round": 3.2512424075096633,
+          "gain_per_unit": 0.028348049213814223,
+          "d0_ratio": 1.0963740458015268,
+          "d0_admissions_per_100": 2.7560197272991007,
+          "d0_gain_per_unit": 0.03496856167135397
+        }
+      },
+      "pooled": {
+        "prompts": 160,
+        "strict_tokens_per_round": 5.0354875717017205,
+        "rule_tokens_per_round": 5.557046406290061,
+        "ratio": 1.103576630298798,
+        "ci95": [
+          1.0765403276117884,
+          1.1300899898615497
+        ],
+        "rounds_ratio": 0.8949139579349904,
+        "rounds_ci95": [
+          0.8673331673033596,
+          0.9226103687984096
+        ],
+        "length_ratio": 0.9879838155584396,
+        "length_ci95": [
+          0.9673979423891045,
+          1.008275742420464
+        ],
+        "strict_turns": 192,
+        "strict_rounds": 13075,
+        "strict_committed_tokens": 65839,
+        "strict_output_tokens": 65495,
+        "turns": 192,
+        "rounds": 11701,
+        "official_rounds": 11701,
+        "committed_tokens": 65023,
+        "output_tokens": 64708,
+        "admissions": 1594,
+        "omega_sum": 4519.0,
+        "kl_sum": 291.1493228650357,
+        "strict_first_mismatch_sum": 58910.0,
+        "admissions_per_100": 2.451440259600449,
+        "mean_omega": 2.8350062735257215,
+        "kl_eq_per_token": 0.004477635957507892,
+        "rule_tokens_per_round_records": 5.557046406290061,
+        "strict_first_mismatch_tokens_per_round": 5.034612426288351,
+        "gain_per_unit": 0.04225133771592684,
+        "d0_ratio": 1.104162912236439,
+        "d0_admissions_per_100": 2.395952342092378,
+        "d0_gain_per_unit": 0.043474534282878834
+      }
+    },
+    "delta-1-k0": {
+      "run_dir": "results/dflash-vd-v1-delta-1-k0",
+      "compare_file": "results/vd-v1/compare-delta-1-k0-vs-strict.json",
+      "per_dataset": {
+        "gsm8k": {
+          "prompts": 32,
+          "strict_tokens_per_round": 6.021113243761996,
+          "rule_tokens_per_round": 6.656758669497523,
+          "ratio": 1.105569418810395,
+          "ci95": [
+            1.0673842214743166,
+            1.1493985119776282
+          ],
+          "rounds_ratio": 0.9040307101727447,
+          "rounds_ci95": [
+            0.8580557661517989,
+            0.9509489570302203
+          ],
+          "length_ratio": 1.0004274874425563,
+          "length_ci95": [
+            0.9625042389092664,
+            1.0359407134609036
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1563,
+          "strict_committed_tokens": 9411,
+          "strict_output_tokens": 9357,
+          "turns": 32,
+          "rounds": 1413,
+          "official_rounds": 1413,
+          "committed_tokens": 9406,
+          "output_tokens": 9361,
+          "admissions": 254,
+          "omega_sum": 390.0,
+          "kl_sum": 9.378589567244912,
+          "strict_first_mismatch_sum": 8762.0,
+          "admissions_per_100": 2.7004039974484373,
+          "mean_omega": 1.5354330708661417,
+          "kl_eq_per_token": 0.0009970858566069438,
+          "rule_tokens_per_round_records": 6.656758669497523,
+          "strict_first_mismatch_tokens_per_round": 6.200990799716914,
+          "gain_per_unit": 0.039093935170495114,
+          "d0_ratio": null,
+          "d0_admissions_per_100": null,
+          "d0_gain_per_unit": null
+        },
+        "math500": {
+          "prompts": 32,
+          "strict_tokens_per_round": 7.418101328086571,
+          "rule_tokens_per_round": 8.419553072625698,
+          "ratio": 1.1350010872387801,
+          "ci95": [
+            1.0916862531405702,
+            1.1834651041370134
+          ],
+          "rounds_ratio": 0.8804722085587802,
+          "rounds_ci95": [
+            0.8404298576370741,
+            0.9208994501178319
+          ],
+          "length_ratio": 1.0002674869600108,
+          "length_ci95": [
+            0.9874881384412495,
+            1.016830436639613
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 2033,
+          "strict_committed_tokens": 15081,
+          "strict_output_tokens": 14954,
+          "turns": 32,
+          "rounds": 1790,
+          "official_rounds": 1790,
+          "committed_tokens": 15071,
+          "output_tokens": 14958,
+          "admissions": 474,
+          "omega_sum": 806.0,
+          "kl_sum": 16.333952440132062,
+          "strict_first_mismatch_sum": 13791.0,
+          "admissions_per_100": 3.1451131311790856,
+          "mean_omega": 1.7004219409282701,
+          "kl_eq_per_token": 0.0010838001751796206,
+          "rule_tokens_per_round_records": 8.419553072625698,
+          "strict_first_mismatch_tokens_per_round": 7.704469273743017,
+          "gain_per_unit": 0.04292407986868471,
+          "d0_ratio": null,
+          "d0_admissions_per_100": null,
+          "d0_gain_per_unit": null
+        },
+        "humaneval": {
+          "prompts": 32,
+          "strict_tokens_per_round": 6.539908490086426,
+          "rule_tokens_per_round": 7.167391304347826,
+          "ratio": 1.095946726963011,
+          "ci95": [
+            1.0533812655443793,
+            1.143714863031982
+          ],
+          "rounds_ratio": 0.9354346720894764,
+          "rounds_ci95": [
+            0.8905106988347897,
+            0.9883376444109813
+          ],
+          "length_ratio": 1.0245863253200125,
+          "length_ci95": [
+            0.9829045502975494,
+            1.0721353113867487
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1967,
+          "strict_committed_tokens": 12864,
+          "strict_output_tokens": 12812,
+          "turns": 32,
+          "rounds": 1840,
+          "official_rounds": 1840,
+          "committed_tokens": 13188,
+          "output_tokens": 13127,
+          "admissions": 328,
+          "omega_sum": 543.0,
+          "kl_sum": 12.544709402674554,
+          "strict_first_mismatch_sum": 12317.0,
+          "admissions_per_100": 2.48710949347892,
+          "mean_omega": 1.6554878048780488,
+          "kl_eq_per_token": 0.0009512215197660414,
+          "rule_tokens_per_round_records": 7.167391304347826,
+          "strict_first_mismatch_tokens_per_round": 6.694021739130434,
+          "gain_per_unit": 0.03857760473134722,
+          "d0_ratio": null,
+          "d0_admissions_per_100": null,
+          "d0_gain_per_unit": null
+        },
+        "mbpp": {
+          "prompts": 32,
+          "strict_tokens_per_round": 5.506367495451789,
+          "rule_tokens_per_round": 6.068920676202861,
+          "ratio": 1.1021641183985151,
+          "ci95": [
+            1.058879018825015,
+            1.1460983567132876
+          ],
+          "rounds_ratio": 0.9326864766525167,
+          "rounds_ci95": [
+            0.8729889133762673,
+            0.9906935466869774
+          ],
+          "length_ratio": 1.0279836301294105,
+          "length_ci95": [
+            0.9680970162962296,
+            1.09045339464981
+          ],
+          "strict_turns": 32,
+          "strict_rounds": 1649,
+          "strict_committed_tokens": 9080,
+          "strict_output_tokens": 9041,
+          "turns": 32,
+          "rounds": 1538,
+          "official_rounds": 1538,
+          "committed_tokens": 9334,
+          "output_tokens": 9294,
+          "admissions": 203,
+          "omega_sum": 406.0,
+          "kl_sum": 7.750118898517603,
+          "strict_first_mismatch_sum": 8725.0,
+          "admissions_per_100": 2.174844653953289,
+          "mean_omega": 2.0,
+          "kl_eq_per_token": 0.0008303105740858799,
+          "rule_tokens_per_round_records": 6.068920676202861,
+          "strict_first_mismatch_tokens_per_round": 5.67295188556567,
+          "gain_per_unit": 0.04697536360254878,
+          "d0_ratio": null,
+          "d0_admissions_per_100": null,
+          "d0_gain_per_unit": null
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "strict_tokens_per_round": 3.3093979191540166,
+          "rule_tokens_per_round": 3.6976398438951867,
+          "ratio": 1.117314972156753,
+          "ci95": [
+            1.0894069677221752,
+            1.1423657965572678
+          ],
+          "rounds_ratio": 0.9177895275456252,
+          "rounds_ci95": [
+            0.8912709306505714,
+            0.9531523603809671
+          ],
+          "length_ratio": 1.0225027158450157,
+          "length_ci95": [
+            0.9996669562834958,
+            1.0530515582216948
+          ],
+          "strict_turns": 64,
+          "strict_rounds": 5863,
+          "strict_committed_tokens": 19403,
+          "strict_output_tokens": 19331,
+          "turns": 64,
+          "rounds": 5381,
+          "official_rounds": 5381,
+          "committed_tokens": 19897,
+          "output_tokens": 19766,
+          "admissions": 752,
+          "omega_sum": 754.0,
+          "kl_sum": 27.281147364055013,
+          "strict_first_mismatch_sum": 18391.0,
+          "admissions_per_100": 3.7794642408403276,
+          "mean_omega": 1.002659574468085,
+          "kl_eq_per_token": 0.0013711186291428363,
+          "rule_tokens_per_round_records": 3.6976398438951867,
+          "strict_first_mismatch_tokens_per_round": 3.417766214458279,
+          "gain_per_unit": 0.031040106396315357,
+          "d0_ratio": null,
+          "d0_admissions_per_100": null,
+          "d0_gain_per_unit": null
+        }
+      },
+      "pooled": {
+        "prompts": 160,
+        "strict_tokens_per_round": 5.0354875717017205,
+        "rule_tokens_per_round": 5.59237585688012,
+        "ratio": 1.1105927235940336,
+        "ci95": [
+          1.0919935494334836,
+          1.1287342031915222
+        ],
+        "rounds_ratio": 0.9148757170172084,
+        "rounds_ci95": [
+          0.8960628353454058,
+          0.9359665685733747
+        ],
+        "length_ratio": 1.0154362928467822,
+        "length_ci95": [
+          0.9999401827663315,
+          1.0312571437159415
+        ],
+        "strict_turns": 192,
+        "strict_rounds": 13075,
+        "strict_committed_tokens": 65839,
+        "strict_output_tokens": 65495,
+        "turns": 192,
+        "rounds": 11962,
+        "official_rounds": 11962,
+        "committed_tokens": 66896,
+        "output_tokens": 66506,
+        "admissions": 2011,
+        "omega_sum": 2899.0,
+        "kl_sum": 73.28851767262415,
+        "strict_first_mismatch_sum": 61986.0,
+        "admissions_per_100": 3.0061588136809374,
+        "mean_omega": 1.4415713575335654,
+        "kl_eq_per_token": 0.001095559041984934,
+        "rule_tokens_per_round_records": 5.59237585688012,
+        "strict_first_mismatch_tokens_per_round": 5.1819093797023905,
+        "gain_per_unit": 0.03678871624836635,
+        "d0_ratio": null,
+        "d0_admissions_per_100": null,
+        "d0_gain_per_unit": null
+      }
+    }
+  },
+  "skipped": {},
+  "summary": {
+    "pooled": {
+      "delta-2-k1-m2-ledger": {
+        "prompts": 160,
+        "strict_tokens_per_round": 5.0354875717017205,
+        "rule_tokens_per_round": 5.511193401784212,
+        "ratio": 1.09447065915838,
+        "ci95": [
+          1.0738874652935908,
+          1.1153564714058177
+        ],
+        "rounds_ratio": 0.9087571701720841,
+        "rounds_ci95": [
+          0.8880928172354148,
+          0.9287083443567815
+        ],
+        "length_ratio": 0.9941216886785251,
+        "length_ci95": [
+          0.9754784651497596,
+          1.0122454179519733
+        ],
+        "strict_turns": 192,
+        "strict_rounds": 13075,
+        "strict_committed_tokens": 65839,
+        "strict_output_tokens": 65495,
+        "turns": 192,
+        "rounds": 11882,
+        "official_rounds": 11882,
+        "committed_tokens": 65484,
+        "output_tokens": 65110,
+        "admissions": 1397,
+        "omega_sum": 4026.0,
+        "kl_sum": 128.64216219198207,
+        "strict_first_mismatch_sum": 60061.0,
+        "admissions_per_100": 2.1333455500580296,
+        "mean_omega": 2.8818897637795278,
+        "kl_eq_per_token": 0.001964482349764554,
+        "rule_tokens_per_round_records": 5.511193401784212,
+        "strict_first_mismatch_tokens_per_round": 5.054788756101666,
+        "gain_per_unit": 0.044282867890675384,
+        "d0_ratio": 1.0878176247972609,
+        "d0_admissions_per_100": 2.026075576097941,
+        "d0_gain_per_unit": 0.043343706342085495
+      },
+      "delta-4-k1-m2-ledger": {
+        "prompts": 160,
+        "strict_tokens_per_round": 5.0354875717017205,
+        "rule_tokens_per_round": 5.557046406290061,
+        "ratio": 1.103576630298798,
+        "ci95": [
+          1.0765403276117884,
+          1.1300899898615497
+        ],
+        "rounds_ratio": 0.8949139579349904,
+        "rounds_ci95": [
+          0.8673331673033596,
+          0.9226103687984096
+        ],
+        "length_ratio": 0.9879838155584396,
+        "length_ci95": [
+          0.9673979423891045,
+          1.008275742420464
+        ],
+        "strict_turns": 192,
+        "strict_rounds": 13075,
+        "strict_committed_tokens": 65839,
+        "strict_output_tokens": 65495,
+        "turns": 192,
+        "rounds": 11701,
+        "official_rounds": 11701,
+        "committed_tokens": 65023,
+        "output_tokens": 64708,
+        "admissions": 1594,
+        "omega_sum": 4519.0,
+        "kl_sum": 291.1493228650357,
+        "strict_first_mismatch_sum": 58910.0,
+        "admissions_per_100": 2.451440259600449,
+        "mean_omega": 2.8350062735257215,
+        "kl_eq_per_token": 0.004477635957507892,
+        "rule_tokens_per_round_records": 5.557046406290061,
+        "strict_first_mismatch_tokens_per_round": 5.034612426288351,
+        "gain_per_unit": 0.04225133771592684,
+        "d0_ratio": 1.104162912236439,
+        "d0_admissions_per_100": 2.395952342092378,
+        "d0_gain_per_unit": 0.043474534282878834
+      },
+      "delta-1-k0": {
+        "prompts": 160,
+        "strict_tokens_per_round": 5.0354875717017205,
+        "rule_tokens_per_round": 5.59237585688012,
+        "ratio": 1.1105927235940336,
+        "ci95": [
+          1.0919935494334836,
+          1.1287342031915222
+        ],
+        "rounds_ratio": 0.9148757170172084,
+        "rounds_ci95": [
+          0.8960628353454058,
+          0.9359665685733747
+        ],
+        "length_ratio": 1.0154362928467822,
+        "length_ci95": [
+          0.9999401827663315,
+          1.0312571437159415
+        ],
+        "strict_turns": 192,
+        "strict_rounds": 13075,
+        "strict_committed_tokens": 65839,
+        "strict_output_tokens": 65495,
+        "turns": 192,
+        "rounds": 11962,
+        "official_rounds": 11962,
+        "committed_tokens": 66896,
+        "output_tokens": 66506,
+        "admissions": 2011,
+        "omega_sum": 2899.0,
+        "kl_sum": 73.28851767262415,
+        "strict_first_mismatch_sum": 61986.0,
+        "admissions_per_100": 3.0061588136809374,
+        "mean_omega": 1.4415713575335654,
+        "kl_eq_per_token": 0.001095559041984934,
+        "rule_tokens_per_round_records": 5.59237585688012,
+        "strict_first_mismatch_tokens_per_round": 5.1819093797023905,
+        "gain_per_unit": 0.03678871624836635,
+        "d0_ratio": null,
+        "d0_admissions_per_100": null,
+        "d0_gain_per_unit": null
+      }
+    },
+    "rounds_ratio": {
+      "gsm8k": {
+        "delta-2-k1-m2-ledger": {
+          "rounds_ratio": 0.8835572616762636,
+          "rounds_ci95": [
+            0.8419407523156864,
+            0.9266866291184648
+          ]
+        },
+        "delta-4-k1-m2-ledger": {
+          "rounds_ratio": 0.9014715291106846,
+          "rounds_ci95": [
+            0.8411502774916366,
+            0.9592008216500567
+          ]
+        },
+        "delta-1-k0": {
+          "rounds_ratio": 0.9040307101727447,
+          "rounds_ci95": [
+            0.8580557661517989,
+            0.9509489570302203
+          ]
+        }
+      },
+      "math500": {
+        "delta-2-k1-m2-ledger": {
+          "rounds_ratio": 0.8922774225282833,
+          "rounds_ci95": [
+            0.8548050120399192,
+            0.9327344801770858
+          ]
+        },
+        "delta-4-k1-m2-ledger": {
+          "rounds_ratio": 0.8785046728971962,
+          "rounds_ci95": [
+            0.8207413669386008,
+            0.9281950659441167
+          ]
+        },
+        "delta-1-k0": {
+          "rounds_ratio": 0.8804722085587802,
+          "rounds_ci95": [
+            0.8404298576370741,
+            0.9208994501178319
+          ]
+        }
+      },
+      "humaneval": {
+        "delta-2-k1-m2-ledger": {
+          "rounds_ratio": 0.8520589730554143,
+          "rounds_ci95": [
+            0.7948054797884474,
+            0.9119581551437396
+          ]
+        },
+        "delta-4-k1-m2-ledger": {
+          "rounds_ratio": 0.8418912048805287,
+          "rounds_ci95": [
+            0.7833227193824053,
+            0.8995185572974187
+          ]
+        },
+        "delta-1-k0": {
+          "rounds_ratio": 0.9354346720894764,
+          "rounds_ci95": [
+            0.8905106988347897,
+            0.9883376444109813
+          ]
+        }
+      },
+      "mbpp": {
+        "delta-2-k1-m2-ledger": {
+          "rounds_ratio": 0.9169193450576106,
+          "rounds_ci95": [
+            0.8482028744661578,
+            0.9809816108313831
+          ]
+        },
+        "delta-4-k1-m2-ledger": {
+          "rounds_ratio": 0.8593086719223771,
+          "rounds_ci95": [
+            0.8019588686070894,
+            0.9145062045611909
+          ]
+        },
+        "delta-1-k0": {
+          "rounds_ratio": 0.9326864766525167,
+          "rounds_ci95": [
+            0.8729889133762673,
+            0.9906935466869774
+          ]
+        }
+      },
+      "mt-bench": {
+        "delta-2-k1-m2-ledger": {
+          "rounds_ratio": 0.9379157427937915,
+          "rounds_ci95": [
+            0.9103767621399935,
+            0.9648504529673534
+          ]
+        },
+        "delta-4-k1-m2-ledger": {
+          "rounds_ratio": 0.926658707146512,
+          "rounds_ci95": [
+            0.8777265906362545,
+            0.9792279092832042
+          ]
+        },
+        "delta-1-k0": {
+          "rounds_ratio": 0.9177895275456252,
+          "rounds_ci95": [
+            0.8912709306505714,
+            0.9531523603809671
+          ]
+        }
+      },
+      "pooled": {
+        "delta-2-k1-m2-ledger": {
+          "rounds_ratio": 0.9087571701720841,
+          "rounds_ci95": [
+            0.8880928172354148,
+            0.9287083443567815
+          ]
+        },
+        "delta-4-k1-m2-ledger": {
+          "rounds_ratio": 0.8949139579349904,
+          "rounds_ci95": [
+            0.8673331673033596,
+            0.9226103687984096
+          ]
+        },
+        "delta-1-k0": {
+          "rounds_ratio": 0.9148757170172084,
+          "rounds_ci95": [
+            0.8960628353454058,
+            0.9359665685733747
+          ]
+        }
+      }
+    }
+  },
+  "note": "Ratios and intervals come from the compare files; admission counts come from the run records. Pooled numbers are token-weighted."
+}

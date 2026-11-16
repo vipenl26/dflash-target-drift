@@ -1,0 +1,1419 @@
+{
+  "note": "Code rows rescored locally in bwrap from saved greedy outputs; math rows are unchanged.",
+  "pairs": [
+    {
+      "reference": "results/co-align-v1/reference-dev-auf.json",
+      "adapted": "results/co-align-v1/paired-target-2.json",
+      "groups": {
+        "code": {
+          "prompts": 16,
+          "reference_passed": 6,
+          "adapted_passed": 7,
+          "regressions": [],
+          "improvements": [
+            "mbpp:train:63"
+          ]
+        },
+        "code-official": {
+          "prompts": 32,
+          "reference_passed": 19,
+          "adapted_passed": 18,
+          "regressions": [
+            "mbpp-official:validation:586"
+          ],
+          "improvements": []
+        }
+      },
+      "code_total": {
+        "prompts": 48,
+        "reference_passed": 25,
+        "adapted_passed": 25,
+        "regressions": 1,
+        "improvements": 1
+      },
+      "reference_records": {
+        "mbpp:train:102": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:6": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:79": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:33": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:72": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:63": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:35": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:59": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:84": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:9": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:99": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:55": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:67": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:40": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:71": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:54": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:564": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:590": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:594": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:556": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:554": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:588": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:586": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:596": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:559": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:557": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:589": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:580": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:585": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:595": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:569": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:598": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:560": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:587": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:600": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:593": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:558": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:567": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:579": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:578": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:565": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:583": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:573": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:563": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:568": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:597": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:599": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:582": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        }
+      },
+      "adapted_records": {
+        "mbpp:train:102": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:6": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:79": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:33": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:72": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:63": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:35": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:59": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:84": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:9": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:99": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:55": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:67": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:40": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:71": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:54": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:564": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:590": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:594": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:556": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:554": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:588": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:586": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:596": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:559": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:557": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:589": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:580": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:585": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:595": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:569": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:598": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:560": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:587": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:600": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:593": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:558": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:567": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:579": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:578": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:565": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:583": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:573": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:563": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:568": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:597": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:599": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:582": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        }
+      }
+    },
+    {
+      "reference": "results/co-align-v1/reference-dev-d3.json",
+      "adapted": "results/co-align-v1/paired-target-4.json",
+      "groups": {
+        "code": {
+          "prompts": 16,
+          "reference_passed": 6,
+          "adapted_passed": 7,
+          "regressions": [],
+          "improvements": [
+            "mbpp:train:63"
+          ]
+        },
+        "code-official": {
+          "prompts": 32,
+          "reference_passed": 19,
+          "adapted_passed": 18,
+          "regressions": [
+            "mbpp-official:validation:586"
+          ],
+          "improvements": []
+        }
+      },
+      "code_total": {
+        "prompts": 48,
+        "reference_passed": 25,
+        "adapted_passed": 25,
+        "regressions": 1,
+        "improvements": 1
+      },
+      "reference_records": {
+        "mbpp:train:102": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:6": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:79": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:33": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:72": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:63": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:35": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:59": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:84": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:9": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:99": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:55": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:67": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:40": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:71": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:54": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:564": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:590": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:594": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:556": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:554": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:588": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:586": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:596": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:559": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:557": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:589": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:580": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:585": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:595": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:569": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:598": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:560": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:587": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:600": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:593": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:558": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:567": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:579": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:578": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:565": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:583": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:573": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:563": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:568": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:597": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:599": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:582": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        }
+      },
+      "adapted_records": {
+        "mbpp:train:102": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:6": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:79": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:33": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:72": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:63": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:35": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:59": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:84": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:9": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:99": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:55": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:67": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:40": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:71": {
+          "group": "code",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp:train:54": {
+          "group": "code",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:564": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:590": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:594": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:556": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:554": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:588": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:586": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:596": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:559": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:557": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:589": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:580": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:585": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:595": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:569": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:598": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:560": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:587": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:600": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:593": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:558": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:567": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:579": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:578": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:565": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:583": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:573": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:563": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:568": {
+          "group": "code-official",
+          "passed": true,
+          "status": "isolated-training-tests-aliased",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:597": {
+          "group": "code-official",
+          "passed": false,
+          "status": "incomplete",
+          "completed": false,
+          "saved": false
+        },
+        "mbpp-official:validation:599": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        },
+        "mbpp-official:validation:582": {
+          "group": "code-official",
+          "passed": false,
+          "status": "isolated-training-tests",
+          "completed": true,
+          "saved": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "auf-delta4",
+    "rule": "delta-4-k1-m2-ledger",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+    "gate": null,
+    "post_hoc": true,
+    "stack": "quick 3090 check before Eval 1 (2026-10-29): 1 pass, 3 arms, no full-set accuracy",
+    "compare_with": ["strict", "delta-4"]
+  }
+]

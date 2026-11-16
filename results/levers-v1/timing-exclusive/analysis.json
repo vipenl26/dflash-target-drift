@@ -1,0 +1,124 @@
+{
+  "results/levers-v1/timing-exclusive/sld-v1-r1.json": {
+    "code": {
+      "prompts": 16,
+      "tokens_per_round_ratio": 1.1097222758726693,
+      "tokens_per_round_ci": [
+        1.0176394935382531,
+        1.2099430694053923
+      ],
+      "replay_ratio": 1.0,
+      "replay_ci": [
+        1.0,
+        1.0
+      ],
+      "spec_speed_ratio": 0.962619897277349,
+      "spec_speed_ci": [
+        0.8611465148433122,
+        1.103151801037686
+      ],
+      "ar_control_ratio": 0.9032159580635716,
+      "ar_control_ci": [
+        0.8093365314780715,
+        1.0198629869269125
+      ],
+      "ref_spec_tokens_per_second": 90.49752228216181,
+      "spec_tokens_per_second": 87.1147156031092,
+      "correct": 9,
+      "ref_correct": 8,
+      "checked": 16,
+      "regressions": 0,
+      "outputs_identical": 7
+    },
+    "general": {
+      "prompts": 16,
+      "tokens_per_round_ratio": 0.9920718274306737,
+      "tokens_per_round_ci": [
+        0.9661393088014988,
+        1.0127203823044375
+      ],
+      "replay_ratio": 1.0,
+      "replay_ci": [
+        1.0,
+        1.0
+      ],
+      "spec_speed_ratio": 1.0718046971118915,
+      "spec_speed_ci": [
+        0.8856781994524658,
+        1.3387938197282447
+      ],
+      "ar_control_ratio": 1.0465737866404115,
+      "ar_control_ci": [
+        0.9011596209436259,
+        1.2869822975475176
+      ],
+      "ref_spec_tokens_per_second": 53.729661266972876,
+      "spec_tokens_per_second": 57.58770332017239,
+      "correct": 0,
+      "ref_correct": 0,
+      "checked": 0,
+      "regressions": 0,
+      "outputs_identical": 5
+    },
+    "math": {
+      "prompts": 16,
+      "tokens_per_round_ratio": 1.036306097296243,
+      "tokens_per_round_ci": [
+        0.9909236480003021,
+        1.0974354842896734
+      ],
+      "replay_ratio": 1.0,
+      "replay_ci": [
+        1.0,
+        1.0
+      ],
+      "spec_speed_ratio": 1.037738857249217,
+      "spec_speed_ci": [
+        0.8644724820628731,
+        1.260850991914718
+      ],
+      "ar_control_ratio": 0.9558164232046612,
+      "ar_control_ci": [
+        0.8534888354323068,
+        1.0681211793450716
+      ],
+      "ref_spec_tokens_per_second": 110.6009118445503,
+      "spec_tokens_per_second": 114.77486386828501,
+      "correct": 15,
+      "ref_correct": 14,
+      "checked": 16,
+      "regressions": 0,
+      "outputs_identical": 1
+    },
+    "all": {
+      "prompts": 48,
+      "tokens_per_round_ratio": 1.0559731337316653,
+      "tokens_per_round_ci": [
+        1.0157498424932019,
+        1.1052753088455693
+      ],
+      "replay_ratio": 1.0,
+      "replay_ci": [
+        1.0,
+        1.0
+      ],
+      "spec_speed_ratio": 1.0328910787762835,
+      "spec_speed_ci": [
+        0.9266800487014257,
+        1.1630377275421313
+      ],
+      "ar_control_ratio": 0.9680484420390402,
+      "ar_control_ci": [
+        0.9018933682587098,
+        1.0446725955008676
+      ],
+      "ref_spec_tokens_per_second": 82.62991252179476,
+      "spec_tokens_per_second": 85.34769948382653,
+      "correct": 24,
+      "ref_correct": 22,
+      "checked": 32,
+      "regressions": 0,
+      "outputs_identical": 13
+    }
+  }
+}

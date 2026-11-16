@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "upstream_repo": "https://github.com/z-lab/dflash",
+    "upstream_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B"
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+      "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16"
+    },
+    "settings": {
+      "datasets": [
+        "mt-bench"
+      ],
+      "samples": 32,
+      "max_new_tokens": 512,
+      "output_dir": "results/drafter-rollouts-v1-mtbench/R3-relaxcut-delta4",
+      "adapter": null,
+      "reference_dir": "results/dflash-baseline-praj",
+      "draft": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/R3-relaxcut/checkpoint-006280",
+      "admission": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "judge": null
+    },
+    "temperature": 0,
+    "enable_thinking": false,
+    "block_size": 16,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "versions": {
+      "torch": "2.13.0+cu130",
+      "transformers": "4.57.6",
+      "datasets": "5.0.1"
+    },
+    "timing_note": "Official decode timing excludes target prefill and first draft prefill; full wall time is also captured. Acceptance length includes one target-provided token. Final blocks may extend beyond the output cap.",
+    "dataset_revisions": {
+      "mt-bench": "e3a795c5e9a82ee40611c416b8a7786c73198991"
+    },
+    "adapter": null,
+    "trained_drafter": {
+      "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/R3-relaxcut/checkpoint-006280",
+      "sha256": "1f149498748ee235ad179370785afb371ca46e76203b010eb2381eb04fe1d2b7",
+      "record": {
+        "step": 6280,
+        "labels": "target-argmax",
+        "metrics": {
+          "step": 6280,
+          "lr": 1.000000566674393e-05,
+          "grad_norm": 2.426259994506836,
+          "peak_gib": 10.671833038330078,
+          "seconds": 1805.514631986618,
+          "label_mismatch_count": 13.0,
+          "label_valid_count": 410.0,
+          "support_auf": 6.6187500059604645,
+          "support_relaxed": 7.1500000059604645,
+          "admitted_per_block": 0.125,
+          "block_loss": 0.6648287028074265,
+          "accepted_proxy": 5.7750000059604645,
+          "first_position_match": 0.8687500059604645,
+          "label_mismatch": 0.03170731707317073
+        },
+        "eval": {
+          "label": "step-6280",
+          "code": {
+            "replay_tokens_per_round": 6.646807766641762,
+            "decode_tokens_per_round": 6.998240740740741,
+            "identical_outputs": 4,
+            "mean_common_prefix": 0.9054064257937856,
+            "correct": 0,
+            "decoded": 6
+          },
+          "general": {
+            "replay_tokens_per_round": 2.9450149485059836,
+            "decode_tokens_per_round": 3.1409327291092404,
+            "identical_outputs": 3,
+            "mean_common_prefix": 0.875,
+            "correct": null,
+            "decoded": 6
+          },
+          "math": {
+            "replay_tokens_per_round": 7.194515567805562,
+            "decode_tokens_per_round": 7.855222183197559,
+            "identical_outputs": 2,
+            "mean_common_prefix": 0.89966042433229,
+            "correct": 2,
+            "decoded": 6
+          },
+          "all": {
+            "replay_tokens_per_round": 5.5954460943177695,
+            "decode_tokens_per_round": 5.99813188434918,
+            "identical_outputs": 9,
+            "decoded": 18,
+            "correct": 2,
+            "checked": 6
+          }
+        }
+      }
+    },
+    "attention_implementation": "sdpa",
+    "admission": {
+      "config": {
+        "enabled": true,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.0,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "delta-4-k1-m2-ledger"
+      },
+      "config_file": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "judge_file": null,
+      "note": "vd-v1 verifier drift: the official decoder admits draft tokens by this rule; outputs are not the strict outputs"
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "mt-bench",
+      "prompts": 32,
+      "evaluated_turns": 64,
+      "baseline_decode_tokens_per_second": 26.647052341061134,
+      "dflash_decode_tokens_per_second": 66.8633873762762,
+      "decode_speedup": 2.5092226532405113,
+      "baseline_decode_ms_per_token": 37.52760294837842,
+      "dflash_decode_ms_per_token": 14.955868065320455,
+      "baseline_full_tokens_per_second": 26.610313637226795,
+      "dflash_full_tokens_per_second": 66.70247689770903,
+      "full_wall_time_speedup": 2.5666436014869443,
+      "official_mean_acceptance_length": 4.732065000202901,
+      "acceptance_histogram": {
+        "0": 0.0,
+        "1": 0.2731390311146121,
+        "2": 0.20972823946435604,
+        "3": 0.15202835762111067,
+        "4": 0.09826703426545884,
+        "5": 0.07030326900354471,
+        "6": 0.04568727845608507,
+        "7": 0.037022449783379284,
+        "8": 0.024419062623079954,
+        "9": 0.018905080740448995,
+        "10": 0.011027963765261915,
+        "11": 0.007877116975187082,
+        "12": 0.007680189050807405,
+        "13": 0.007877116975187082,
+        "14": 0.004332414336352895,
+        "15": 0.00531705395825128,
+        "16": 0.026388341866876722
+      },
+      "interior_mean_accepted_draft_tokens": 2.7155963302752295,
+      "interior_draft_prefix_acceptance_rate": 0.18103975535168196,
+      "interior_full_block_acceptance_rate": 0.02632628639808536,
+      "equivalent_turns": 9,
+      "equivalence_checked_turns": 64,
+      "baseline_output_tokens": 19377,
+      "dflash_output_tokens": 18924,
+      "dflash_verifier_rounds": 5078,
+      "output_length_ratio_vs_ar": 0.9766217680755535,
+      "admissions_per_100": 2.7861010355884983,
+      "kl_eq_per_token": 0.005195458880505021,
+      "max_peak_allocated_gib": 8.812058448791504
+    }
+  ]
+}

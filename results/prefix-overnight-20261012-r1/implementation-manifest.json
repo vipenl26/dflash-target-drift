@@ -1,0 +1,14 @@
+{
+  "python": "/home/harsha/miniconda3/envs/viplol/bin/python",
+  "sha256": {
+    "scripts/prefix_loss.py": "e86ffad9ff8224479c53457053b9ab707e333e547ade1aea7430810fd071be93",
+    "scripts/prefix_training.py": "b78a05d9b1fc9461ba161a1c865267a8a38f6b354111dd9dfa5938f0b1a55e3a",
+    "scripts/speculation.py": "4dbc4c50205c4bc2466fb9a04a6d9f506aad999109fec9271dff6c2cf57ff580",
+    "scripts/run_prefix_overnight.py": "8dab7656764370d39d88170a1ef677c68841f8b1a343000a74c0fd6330fa0cbe",
+    "configs/prefix-loss.json": "116392675d1708c94e74ecc73a6abf3d3652164a276377d13e6740ad570f0f7d",
+    "configs/prefix-overnight.json": "0130ee58b1a240429f8788b10f9b9f40bca9ba6f99857884410bb4b5d78f6890",
+    "configs/lora.json": "15cec57b9a3fa703af89ffbd5c7e1e914b594614d4040e855d7e392621a6f63b",
+    "configs/evaluation.json": "ef4ee571892171272f6bd9499c0003af34fdc794d8337979bad69db831c2dd34"
+  },
+  "tests": "19 loss tests, 3 training-contract tests, original loss tests, and two-step real-model smoke test passed."
+}

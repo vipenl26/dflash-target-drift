@@ -1,0 +1,10 @@
+{
+  "task_type": "CAUSAL_LM",
+  "r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.0,
+  "bias": "none",
+  "target_modules": ["o_proj", "down_proj"],
+  "layers_to_transform": [34, 35],
+  "layers_pattern": "layers"
+}

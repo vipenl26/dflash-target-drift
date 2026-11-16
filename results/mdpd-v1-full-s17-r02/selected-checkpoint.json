@@ -1,0 +1,182 @@
+{
+  "path": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r02/base-zero-adapter",
+  "validation": {
+    "domains": {
+      "math": {
+        "blocks": 24,
+        "mean_accepted_draft_tokens": 5.166666666666667,
+        "block_drift": {
+          "mean_kl": 0.0,
+          "tail_kl": 0.0,
+          "positions": 360
+        },
+        "ordinary_drift": {
+          "mean_kl": 0.0,
+          "tail_kl": 0.0,
+          "positions": 128
+        },
+        "argmax_flips": 0,
+        "positions": 360,
+        "accepted_by_prompt": {
+          "gsm8k:train:1931": [
+            4,
+            3,
+            5,
+            14,
+            4,
+            2,
+            0
+          ],
+          "gsm8k:train:6087": [
+            11,
+            15
+          ],
+          "gsm8k:train:2623": [
+            14,
+            3,
+            1,
+            11,
+            3
+          ],
+          "gsm8k:train:7433": [
+            0,
+            5,
+            5
+          ],
+          "gsm8k:train:7319": [
+            0,
+            14
+          ],
+          "gsm8k:train:4152": [
+            1,
+            5
+          ],
+          "gsm8k:train:5627": [
+            2,
+            2
+          ],
+          "gsm8k:train:4156": [
+            0
+          ]
+        }
+      },
+      "code": {
+        "blocks": 24,
+        "mean_accepted_draft_tokens": 5.708333333333333,
+        "block_drift": {
+          "mean_kl": 0.0,
+          "tail_kl": 0.0,
+          "positions": 360
+        },
+        "ordinary_drift": {
+          "mean_kl": 0.0,
+          "tail_kl": 0.0,
+          "positions": 128
+        },
+        "argmax_flips": 0,
+        "positions": 360,
+        "accepted_by_prompt": {
+          "mbpp:train:1": [
+            1,
+            4,
+            0,
+            1,
+            0,
+            9
+          ],
+          "mbpp:train:60": [
+            0,
+            3,
+            5,
+            11,
+            3,
+            7
+          ],
+          "mbpp:train:62": [
+            10,
+            11,
+            5,
+            8,
+            3,
+            15,
+            14,
+            3
+          ],
+          "mbpp:train:47": [
+            1
+          ],
+          "mbpp:train:3": [
+            0,
+            15
+          ],
+          "mbpp:train:87": [
+            8
+          ]
+        }
+      },
+      "general": {
+        "blocks": 24,
+        "mean_accepted_draft_tokens": 2.7916666666666665,
+        "block_drift": {
+          "mean_kl": 0.0,
+          "tail_kl": 0.0,
+          "positions": 360
+        },
+        "ordinary_drift": {
+          "mean_kl": 0.0,
+          "tail_kl": 0.0,
+          "positions": 128
+        },
+        "argmax_flips": 0,
+        "positions": 360,
+        "accepted_by_prompt": {
+          "alpaca:train:8655": [
+            3,
+            7,
+            2,
+            1
+          ],
+          "alpaca:train:8646": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "alpaca:train:31617": [
+            1,
+            0
+          ],
+          "alpaca:train:3571": [
+            3,
+            3
+          ],
+          "alpaca:train:39941": [
+            1,
+            1,
+            0,
+            1,
+            2,
+            5
+          ],
+          "alpaca:train:51952": [
+            3
+          ],
+          "alpaca:train:34542": [
+            7,
+            6,
+            5,
+            8
+          ],
+          "alpaca:train:3402": [
+            6
+          ]
+        }
+      }
+    },
+    "mean_accepted_draft_tokens": 4.555555555555555,
+    "meets_measured_drift_budgets": true,
+    "quality_budget_certified": false
+  },
+  "step": 0,
+  "reason": "Original-target fallback; no trained improvement yet."
+}

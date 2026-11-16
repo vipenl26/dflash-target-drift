@@ -1,0 +1,35 @@
+{
+ "utc": "2026-10-29 07:28:52 UTC",
+ "ist": "2026-10-29 12:58:52 IST",
+ "complete": true,
+ "calls": 576,
+ "schedule": 576,
+ "written_this_start": 576,
+ "identity_compared": 0,
+ "identity_mismatches": [],
+ "contaminated_calls": 0,
+ "watcher_samples": 150,
+ "watcher_errors": 0,
+ "peak_allocated_gib": 9.65256404876709,
+ "arms": {
+  "delta-4": {
+   "calls": 192,
+   "tokens": 94430,
+   "seconds": 575.5091293961741,
+   "tokens_per_second": 164.0808028520351
+  },
+  "strict": {
+   "calls": 192,
+   "tokens": 92213,
+   "seconds": 616.4517322909087,
+   "tokens_per_second": 149.58673188784863
+  },
+  "auf-delta4": {
+   "calls": 192,
+   "tokens": 91524,
+   "seconds": 526.3647442990914,
+   "tokens_per_second": 173.879426749741
+  }
+ },
+ "note": "Pooled per-arm sums over all calls; the paired analysis is vd_v1_speed_report.py."
+}

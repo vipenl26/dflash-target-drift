@@ -1,0 +1,309 @@
+{
+  "config": {
+    "prompts_per_domain": {
+      "math": 40,
+      "code": 32,
+      "general": 16
+    },
+    "max_new_tokens": 512,
+    "deltas": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "sample_temperatures": [
+      0.7,
+      1.0
+    ],
+    "samples_per_temperature": 4,
+    "max_length_ratio": 1.5,
+    "min_length_ratio": 0.5,
+    "max_sample_gap_nats": 6.0,
+    "min_gain_tokens_per_round": 0.5,
+    "probe_prompts_per_domain": 8,
+    "probe_epsilons": [
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "probe_steps": 40,
+    "decay": 0.9
+  },
+  "headroom": {
+    "code": {
+      "prompts": 32,
+      "greedy_tokens_per_round": 6.0457,
+      "greedy_correct_rate": 0.5,
+      "best_correct_tokens_per_round": 6.9373,
+      "best_any_tokens_per_round": 7.0641,
+      "oracle_ratio": 1.1475,
+      "prompts_with_correct_gain_ge_0_5": 13,
+      "best_relaxed_gain": 0.6338,
+      "best_sample_gain": 0.4203,
+      "selection_reasons": {
+        "greedy-incorrect": 7,
+        "greedy-kept": 6,
+        "improved": 10,
+        "no-correct-candidate": 9
+      },
+      "selected_tokens_per_round": 6.4626,
+      "generators": {
+        "greedy": {
+          "tokens_per_round": 6.0457,
+          "gain": 0.0,
+          "correct": 0.5,
+          "completed": 0.9688,
+          "length_ratio": 1.0,
+          "non_greedy_per_100": 0.1952,
+          "mean_logprob": -0.0487,
+          "n": 32
+        },
+        "relaxed-0.5": {
+          "tokens_per_round": 6.1298,
+          "gain": 0.0842,
+          "correct": 0.5,
+          "completed": 0.9688,
+          "length_ratio": 1.0582,
+          "non_greedy_per_100": 0.93,
+          "mean_logprob": -0.0514,
+          "n": 32
+        },
+        "relaxed-1.0": {
+          "tokens_per_round": 6.3425,
+          "gain": 0.2968,
+          "correct": 0.4688,
+          "completed": 0.9688,
+          "length_ratio": 1.0567,
+          "non_greedy_per_100": 1.6664,
+          "mean_logprob": -0.0551,
+          "n": 32
+        },
+        "relaxed-2.0": {
+          "tokens_per_round": 6.4598,
+          "gain": 0.4142,
+          "correct": 0.5,
+          "completed": 1.0,
+          "length_ratio": 1.0456,
+          "non_greedy_per_100": 2.2652,
+          "mean_logprob": -0.0652,
+          "n": 32
+        },
+        "relaxed-4.0": {
+          "tokens_per_round": 6.6995,
+          "gain": 0.6538,
+          "correct": 0.5625,
+          "completed": 0.9688,
+          "length_ratio": 1.0707,
+          "non_greedy_per_100": 3.898,
+          "mean_logprob": -0.1183,
+          "n": 32
+        },
+        "sample-T0.7": {
+          "tokens_per_round": 5.8709,
+          "gain": -0.1747,
+          "correct": 0.4688,
+          "completed": 0.9141,
+          "length_ratio": 1.108,
+          "non_greedy_per_100": 2.157,
+          "mean_logprob": -0.0665,
+          "n": 128
+        },
+        "sample-T1.0": {
+          "tokens_per_round": 5.8919,
+          "gain": -0.1538,
+          "correct": 0.4531,
+          "completed": 0.8516,
+          "length_ratio": 1.1642,
+          "non_greedy_per_100": 3.3755,
+          "mean_logprob": -0.0978,
+          "n": 128
+        }
+      }
+    },
+    "general": {
+      "prompts": 16,
+      "greedy_tokens_per_round": 2.9839,
+      "greedy_correct_rate": null,
+      "best_correct_tokens_per_round": 3.6237,
+      "best_any_tokens_per_round": 3.6237,
+      "oracle_ratio": 1.2144,
+      "prompts_with_correct_gain_ge_0_5": 11,
+      "best_relaxed_gain": 0.6116,
+      "best_sample_gain": 0.171,
+      "selection_reasons": {
+        "greedy-kept": 16
+      },
+      "selected_tokens_per_round": 2.9839,
+      "generators": {
+        "greedy": {
+          "tokens_per_round": 2.9839,
+          "gain": 0.0,
+          "correct": null,
+          "completed": 0.6875,
+          "length_ratio": 1.0,
+          "non_greedy_per_100": 0.3336,
+          "mean_logprob": -0.1398,
+          "n": 16
+        },
+        "relaxed-0.5": {
+          "tokens_per_round": 3.1255,
+          "gain": 0.1416,
+          "correct": null,
+          "completed": 0.6875,
+          "length_ratio": 1.0165,
+          "non_greedy_per_100": 1.7351,
+          "mean_logprob": -0.1489,
+          "n": 16
+        },
+        "relaxed-1.0": {
+          "tokens_per_round": 3.2077,
+          "gain": 0.2238,
+          "correct": null,
+          "completed": 0.6875,
+          "length_ratio": 1.0024,
+          "non_greedy_per_100": 2.8974,
+          "mean_logprob": -0.1527,
+          "n": 16
+        },
+        "relaxed-2.0": {
+          "tokens_per_round": 3.3055,
+          "gain": 0.3216,
+          "correct": null,
+          "completed": 0.6875,
+          "length_ratio": 0.9938,
+          "non_greedy_per_100": 6.0831,
+          "mean_logprob": -0.2088,
+          "n": 16
+        },
+        "relaxed-4.0": {
+          "tokens_per_round": 3.5861,
+          "gain": 0.6022,
+          "correct": null,
+          "completed": 0.6875,
+          "length_ratio": 0.991,
+          "non_greedy_per_100": 10.5305,
+          "mean_logprob": -0.3522,
+          "n": 16
+        },
+        "sample-T0.7": {
+          "tokens_per_round": 2.881,
+          "gain": -0.1029,
+          "correct": null,
+          "completed": 0.7031,
+          "length_ratio": 1.0348,
+          "non_greedy_per_100": 7.0193,
+          "mean_logprob": -0.223,
+          "n": 64
+        },
+        "sample-T1.0": {
+          "tokens_per_round": 2.8714,
+          "gain": -0.1125,
+          "correct": null,
+          "completed": 0.6719,
+          "length_ratio": 1.0086,
+          "non_greedy_per_100": 9.676,
+          "mean_logprob": -0.3113,
+          "n": 64
+        }
+      }
+    },
+    "math": {
+      "prompts": 40,
+      "greedy_tokens_per_round": 6.1364,
+      "greedy_correct_rate": 0.975,
+      "best_correct_tokens_per_round": 7.7621,
+      "best_any_tokens_per_round": 7.8249,
+      "oracle_ratio": 1.2649,
+      "prompts_with_correct_gain_ge_0_5": 37,
+      "best_relaxed_gain": 1.7,
+      "best_sample_gain": 0.6993,
+      "selection_reasons": {
+        "greedy-kept": 2,
+        "improved": 37,
+        "no-correct-candidate": 1
+      },
+      "selected_tokens_per_round": 7.7827,
+      "generators": {
+        "greedy": {
+          "tokens_per_round": 6.1364,
+          "gain": 0.0,
+          "correct": 0.975,
+          "completed": 1.0,
+          "length_ratio": 1.0,
+          "non_greedy_per_100": 0.1702,
+          "mean_logprob": -0.055,
+          "n": 40
+        },
+        "relaxed-0.5": {
+          "tokens_per_round": 6.5359,
+          "gain": 0.3995,
+          "correct": 0.95,
+          "completed": 1.0,
+          "length_ratio": 0.9905,
+          "non_greedy_per_100": 1.1539,
+          "mean_logprob": -0.0607,
+          "n": 40
+        },
+        "relaxed-1.0": {
+          "tokens_per_round": 6.9485,
+          "gain": 0.8121,
+          "correct": 0.975,
+          "completed": 1.0,
+          "length_ratio": 1.0251,
+          "non_greedy_per_100": 2.2561,
+          "mean_logprob": -0.0706,
+          "n": 40
+        },
+        "relaxed-2.0": {
+          "tokens_per_round": 7.333,
+          "gain": 1.1966,
+          "correct": 0.95,
+          "completed": 0.975,
+          "length_ratio": 1.045,
+          "non_greedy_per_100": 3.5161,
+          "mean_logprob": -0.0917,
+          "n": 40
+        },
+        "relaxed-4.0": {
+          "tokens_per_round": 7.6816,
+          "gain": 1.5451,
+          "correct": 0.95,
+          "completed": 0.975,
+          "length_ratio": 1.0165,
+          "non_greedy_per_100": 5.5289,
+          "mean_logprob": -0.1542,
+          "n": 40
+        },
+        "sample-T0.7": {
+          "tokens_per_round": 6.1055,
+          "gain": -0.0309,
+          "correct": 0.9313,
+          "completed": 0.9688,
+          "length_ratio": 1.0174,
+          "non_greedy_per_100": 2.9636,
+          "mean_logprob": -0.0865,
+          "n": 160
+        },
+        "sample-T1.0": {
+          "tokens_per_round": 5.966,
+          "gain": -0.1704,
+          "correct": 0.925,
+          "completed": 0.975,
+          "length_ratio": 1.0353,
+          "non_greedy_per_100": 4.2419,
+          "mean_logprob": -0.1158,
+          "n": 160
+        }
+      }
+    }
+  },
+  "probe": {
+    "summary": {},
+    "records": []
+  },
+  "prompts_collected": 88,
+  "elapsed_seconds": 0.03983426094055176
+}

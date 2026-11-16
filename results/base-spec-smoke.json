@@ -1,0 +1,97 @@
+{
+  "adapter": null,
+  "settings": {
+    "adapter": null,
+    "limit": 1,
+    "repeats": 1,
+    "max_new_tokens": 32,
+    "output": "results/base-spec-smoke.json"
+  },
+  "summary": {
+    "ar_tokens_per_second": 38.045335566785745,
+    "spec_tokens_per_second": 105.1070759815355,
+    "speedup": 2.7626796929423287,
+    "mean_accepted_draft_tokens": 4.125,
+    "prefix_acceptance_rate": 0.275,
+    "mean_committed_tokens_per_verification": 5.125,
+    "full_block_acceptance_rate": 0.125,
+    "note": "End-of-output blocks include proposals beyond the output cap; raw block statistics are retained. Timings include prefill and host overhead. SDPA reference implementation."
+  },
+  "records": [
+    {
+      "id": "gsm8k:0",
+      "repeat": 0,
+      "tokens": 32,
+      "ar_seconds": 0.8411017940379679,
+      "spec_seconds": 0.3044514339417219,
+      "ar_tokens_per_second": 38.045335566785745,
+      "spec_tokens_per_second": 105.1070759815355,
+      "blocks": [
+        {
+          "accepted_draft_tokens": 3,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 4,
+          "visible_committed_tokens": 4,
+          "censored": false,
+          "first_rejection_position": 4
+        },
+        {
+          "accepted_draft_tokens": 4,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 5,
+          "visible_committed_tokens": 5,
+          "censored": false,
+          "first_rejection_position": 5
+        },
+        {
+          "accepted_draft_tokens": 2,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 3,
+          "visible_committed_tokens": 3,
+          "censored": false,
+          "first_rejection_position": 3
+        },
+        {
+          "accepted_draft_tokens": 0,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 1,
+          "visible_committed_tokens": 1,
+          "censored": false,
+          "first_rejection_position": 1
+        },
+        {
+          "accepted_draft_tokens": 4,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 5,
+          "visible_committed_tokens": 5,
+          "censored": false,
+          "first_rejection_position": 5
+        },
+        {
+          "accepted_draft_tokens": 3,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 4,
+          "visible_committed_tokens": 4,
+          "censored": false,
+          "first_rejection_position": 4
+        },
+        {
+          "accepted_draft_tokens": 2,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 3,
+          "visible_committed_tokens": 3,
+          "censored": false,
+          "first_rejection_position": 3
+        },
+        {
+          "accepted_draft_tokens": 15,
+          "proposed_draft_tokens": 15,
+          "committed_tokens": 16,
+          "visible_committed_tokens": 7,
+          "censored": true,
+          "first_rejection_position": null
+        }
+      ]
+    }
+  ]
+}

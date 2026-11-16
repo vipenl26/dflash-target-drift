@@ -1,0 +1,53 @@
+{
+ "utc": "2026-10-29 05:18:06 UTC",
+ "ist": "2026-10-29 10:48:06 IST",
+ "complete": true,
+ "calls": 3072,
+ "schedule": 3072,
+ "written_this_start": 3072,
+ "identity_compared": 576,
+ "identity_mismatches": [],
+ "contaminated_calls": 0,
+ "watcher_samples": 433,
+ "watcher_errors": 0,
+ "peak_allocated_gib": 9.632004737854004,
+ "arms": {
+  "hook-strict": {
+   "calls": 576,
+   "tokens": 282732,
+   "seconds": 881.0166944916709,
+   "tokens_per_second": 320.9155987255505
+  },
+  "strict": {
+   "calls": 576,
+   "tokens": 282732,
+   "seconds": 875.7350331108901,
+   "tokens_per_second": 322.8510785912558
+  },
+  "auf-delta4": {
+   "calls": 576,
+   "tokens": 272103,
+   "seconds": 738.9118972258293,
+   "tokens_per_second": 368.24823232862195
+  },
+  "auf-strict": {
+   "calls": 576,
+   "tokens": 282732,
+   "seconds": 847.1111309106345,
+   "tokens_per_second": 333.7602230489716
+  },
+  "delta-4": {
+   "calls": 576,
+   "tokens": 275373,
+   "seconds": 787.8803599317907,
+   "tokens_per_second": 349.51118723639706
+  },
+  "ar": {
+   "calls": 192,
+   "tokens": 92829,
+   "seconds": 1000.8880268301582,
+   "tokens_per_second": 92.74663849660803
+  }
+ },
+ "note": "Pooled per-arm sums over all calls; the paired analysis is vd_v1_speed_report.py."
+}

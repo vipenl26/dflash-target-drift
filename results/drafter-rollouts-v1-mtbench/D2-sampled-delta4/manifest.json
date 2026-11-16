@@ -1,0 +1,113 @@
+{
+  "upstream_repo": "https://github.com/z-lab/dflash",
+  "upstream_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+  "target": {
+    "repo_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B"
+  },
+  "drafter": {
+    "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+    "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+    "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16"
+  },
+  "settings": {
+    "datasets": [
+      "mt-bench"
+    ],
+    "samples": 32,
+    "max_new_tokens": 512,
+    "output_dir": "results/drafter-rollouts-v1-mtbench/D2-sampled-delta4",
+    "adapter": null,
+    "reference_dir": "results/dflash-baseline-praj",
+    "draft": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/D2-sampled/checkpoint-006280",
+    "admission": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+    "judge": null
+  },
+  "temperature": 0,
+  "enable_thinking": false,
+  "block_size": 16,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "4.57.6",
+    "datasets": "5.0.1"
+  },
+  "timing_note": "Official decode timing excludes target prefill and first draft prefill; full wall time is also captured. Acceptance length includes one target-provided token. Final blocks may extend beyond the output cap.",
+  "dataset_revisions": {
+    "mt-bench": "e3a795c5e9a82ee40611c416b8a7786c73198991"
+  },
+  "adapter": null,
+  "trained_drafter": {
+    "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/D2-sampled/checkpoint-006280",
+    "sha256": "8d2240d4d080553bd3e7cf0239ac12cef39de3c0b5e002144915e9c97c9d67fb",
+    "record": {
+      "step": 6280,
+      "labels": "target-argmax",
+      "metrics": {
+        "step": 6280,
+        "lr": 1.000000566674393e-05,
+        "grad_norm": 1.0700035095214844,
+        "peak_gib": 10.671833038330078,
+        "seconds": 1702.749169588089,
+        "label_mismatch_count": 18.0,
+        "label_valid_count": 468.0,
+        "block_loss": 0.3783886395394802,
+        "accepted_proxy": 6.5625,
+        "first_position_match": 0.9375,
+        "label_mismatch": 0.038461538461538464
+      },
+      "eval": {
+        "label": "step-6280",
+        "code": {
+          "replay_tokens_per_round": 6.594853518857454,
+          "decode_tokens_per_round": 6.961676516942474,
+          "identical_outputs": 4,
+          "mean_common_prefix": 0.9054064257937856,
+          "correct": 0,
+          "decoded": 6
+        },
+        "general": {
+          "replay_tokens_per_round": 2.918926641805921,
+          "decode_tokens_per_round": 3.072488910517277,
+          "identical_outputs": 3,
+          "mean_common_prefix": 0.875,
+          "correct": null,
+          "decoded": 6
+        },
+        "math": {
+          "replay_tokens_per_round": 7.2481558247183635,
+          "decode_tokens_per_round": 7.888899602383265,
+          "identical_outputs": 2,
+          "mean_common_prefix": 0.89966042433229,
+          "correct": 2,
+          "decoded": 6
+        },
+        "all": {
+          "replay_tokens_per_round": 5.587311995127247,
+          "decode_tokens_per_round": 5.974355009947672,
+          "identical_outputs": 9,
+          "decoded": 18,
+          "correct": 2,
+          "checked": 6
+        }
+      }
+    }
+  },
+  "attention_implementation": "sdpa",
+  "admission": {
+    "config": {
+      "enabled": true,
+      "max_gap": 4.0,
+      "per_block": 2,
+      "k_min": 1,
+      "theta": 0.0,
+      "budget_rate": 0.028,
+      "budget_base": 2,
+      "name": "delta-4-k1-m2-ledger"
+    },
+    "config_file": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+    "judge_file": null,
+    "note": "vd-v1 verifier drift: the official decoder admits draft tokens by this rule; outputs are not the strict outputs"
+  }
+}

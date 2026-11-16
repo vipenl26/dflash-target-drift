@@ -1,0 +1,92 @@
+{
+  "best": {
+    "step": 0,
+    "score": 5.777777777777778,
+    "path": null
+  },
+  "baseline": {
+    "replay_tokens_per_round": 5.682017543859648,
+    "decode_tokens_per_round": 5.777777777777778,
+    "identical_outputs": 0,
+    "decoded": 3,
+    "correct": 0,
+    "checked": 2
+  },
+  "steps": 2,
+  "labels": "target-argmax",
+  "elapsed_seconds": 7.769732236862183,
+  "evals": [
+    {
+      "step": 0,
+      "label": "step-0",
+      "code": {
+        "replay_tokens_per_round": 4.526315789473684,
+        "decode_tokens_per_round": 5.333333333333333,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.5581395348837209,
+        "correct": 0,
+        "decoded": 1
+      },
+      "general": {
+        "replay_tokens_per_round": 2.694736842105263,
+        "decode_tokens_per_round": 2.4,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.09375,
+        "correct": null,
+        "decoded": 1
+      },
+      "math": {
+        "replay_tokens_per_round": 9.825,
+        "decode_tokens_per_round": 9.6,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.12213740458015267,
+        "correct": 0,
+        "decoded": 1
+      },
+      "all": {
+        "replay_tokens_per_round": 5.682017543859648,
+        "decode_tokens_per_round": 5.777777777777778,
+        "identical_outputs": 0,
+        "decoded": 3,
+        "correct": 0,
+        "checked": 2
+      }
+    },
+    {
+      "step": 2,
+      "label": "step-2",
+      "code": {
+        "replay_tokens_per_round": 4.526315789473684,
+        "decode_tokens_per_round": 4.363636363636363,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.5581395348837209,
+        "correct": 0,
+        "decoded": 1
+      },
+      "general": {
+        "replay_tokens_per_round": 2.680628272251309,
+        "decode_tokens_per_round": 2.4,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.09375,
+        "correct": null,
+        "decoded": 1
+      },
+      "math": {
+        "replay_tokens_per_round": 9.825,
+        "decode_tokens_per_round": 9.6,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.12213740458015267,
+        "correct": 0,
+        "decoded": 1
+      },
+      "all": {
+        "replay_tokens_per_round": 5.677314687241664,
+        "decode_tokens_per_round": 5.454545454545454,
+        "identical_outputs": 0,
+        "decoded": 3,
+        "correct": 0,
+        "checked": 2
+      }
+    }
+  ]
+}

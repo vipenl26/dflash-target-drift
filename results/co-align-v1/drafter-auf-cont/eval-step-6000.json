@@ -1,0 +1,181 @@
+{
+  "label": "step-6000",
+  "code": {
+    "replay_tokens_per_round": 6.64258658008658,
+    "decode_tokens_per_round": 6.945434207499424,
+    "identical_outputs": 4,
+    "mean_common_prefix": 0.9054064257937856,
+    "correct": 0,
+    "decoded": 6
+  },
+  "general": {
+    "replay_tokens_per_round": 2.949932719653593,
+    "decode_tokens_per_round": 3.1084616648808363,
+    "identical_outputs": 3,
+    "mean_common_prefix": 0.875,
+    "correct": null,
+    "decoded": 6
+  },
+  "math": {
+    "replay_tokens_per_round": 7.237481974748701,
+    "decode_tokens_per_round": 7.8081710292583635,
+    "identical_outputs": 2,
+    "mean_common_prefix": 0.89966042433229,
+    "correct": 2,
+    "decoded": 6
+  },
+  "all": {
+    "replay_tokens_per_round": 5.610000424829625,
+    "decode_tokens_per_round": 5.9540223005462085,
+    "identical_outputs": 9,
+    "decoded": 18,
+    "correct": 2,
+    "checked": 6
+  },
+  "details": [
+    {
+      "prompt_id": "mbpp:train:63",
+      "domain": "code",
+      "tokens_per_round": 4.095238095238095,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 86
+    },
+    {
+      "prompt_id": "mbpp:train:67",
+      "domain": "code",
+      "tokens_per_round": 10.12,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 253
+    },
+    {
+      "prompt_id": "mbpp:train:102",
+      "domain": "code",
+      "tokens_per_round": 5.288888888888889,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 238
+    },
+    {
+      "prompt_id": "mbpp:train:71",
+      "domain": "code",
+      "tokens_per_round": 5.043478260869565,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 232
+    },
+    {
+      "prompt_id": "mbpp:train:40",
+      "domain": "code",
+      "tokens_per_round": 9.25,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 37
+    },
+    {
+      "prompt_id": "mbpp:train:9",
+      "domain": "code",
+      "tokens_per_round": 7.875,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 63
+    },
+    {
+      "prompt_id": "alpaca:train:7305",
+      "domain": "general",
+      "tokens_per_round": 2.8656716417910446,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "alpaca:train:46477",
+      "domain": "general",
+      "tokens_per_round": 2.369565217391304,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 109
+    },
+    {
+      "prompt_id": "alpaca:train:49301",
+      "domain": "general",
+      "tokens_per_round": 2.742857142857143,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "alpaca:train:51731",
+      "domain": "general",
+      "tokens_per_round": 5.0,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 15
+    },
+    {
+      "prompt_id": "alpaca:train:32483",
+      "domain": "general",
+      "tokens_per_round": 3.1296296296296298,
+      "identical": true,
+      "correct": null,
+      "output_tokens": 169
+    },
+    {
+      "prompt_id": "alpaca:train:31378",
+      "domain": "general",
+      "tokens_per_round": 2.543046357615894,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "math:train:prealgebra:440",
+      "domain": "math",
+      "tokens_per_round": 9.6,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "gsm8k:train:5579",
+      "domain": "math",
+      "tokens_per_round": 6.9818181818181815,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "math:train:algebra:474",
+      "domain": "math",
+      "tokens_per_round": 8.268292682926829,
+      "identical": true,
+      "correct": true,
+      "output_tokens": 339
+    },
+    {
+      "prompt_id": "gsm8k:train:1844",
+      "domain": "math",
+      "tokens_per_round": 5.9361702127659575,
+      "identical": true,
+      "correct": true,
+      "output_tokens": 279
+    },
+    {
+      "prompt_id": "math:train:algebra:1717",
+      "domain": "math",
+      "tokens_per_round": 8.533333333333333,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    },
+    {
+      "prompt_id": "math:train:prealgebra:60",
+      "domain": "math",
+      "tokens_per_round": 7.529411764705882,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 384
+    }
+  ]
+}

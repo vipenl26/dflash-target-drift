@@ -1,0 +1,281 @@
+{
+  "path": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+  "validation": {
+    "domains": {
+      "math": {
+        "blocks": 24,
+        "mean_accepted_draft_tokens": 5.166666666666667,
+        "block_drift": {
+          "mean_kl": 0.0003042341260495634,
+          "tail_kl": 0.0026928853233888126,
+          "positions": 360
+        },
+        "ordinary_drift": {
+          "mean_kl": 0.0002075896491275793,
+          "tail_kl": 0.0020430417537751896,
+          "positions": 128
+        },
+        "argmax_flips": 2,
+        "positions": 360,
+        "accepted_by_prompt": {
+          "gsm8k:train:1931": [
+            4,
+            3,
+            5,
+            14,
+            4,
+            2,
+            0
+          ],
+          "gsm8k:train:6087": [
+            11,
+            15
+          ],
+          "gsm8k:train:2623": [
+            14,
+            3,
+            1,
+            11,
+            3
+          ],
+          "gsm8k:train:7433": [
+            0,
+            5,
+            5
+          ],
+          "gsm8k:train:7319": [
+            0,
+            14
+          ],
+          "gsm8k:train:4152": [
+            1,
+            5
+          ],
+          "gsm8k:train:5627": [
+            2,
+            2
+          ],
+          "gsm8k:train:4156": [
+            0
+          ]
+        }
+      },
+      "code": {
+        "blocks": 24,
+        "mean_accepted_draft_tokens": 5.833333333333333,
+        "block_drift": {
+          "mean_kl": 0.00021081686503662624,
+          "tail_kl": 0.0019991917005326184,
+          "positions": 360
+        },
+        "ordinary_drift": {
+          "mean_kl": 0.00016874166959515298,
+          "tail_kl": 0.0016613340500883239,
+          "positions": 128
+        },
+        "argmax_flips": 1,
+        "positions": 360,
+        "accepted_by_prompt": {
+          "mbpp:train:1": [
+            1,
+            4,
+            3,
+            1,
+            0,
+            9
+          ],
+          "mbpp:train:60": [
+            0,
+            3,
+            5,
+            11,
+            3,
+            7
+          ],
+          "mbpp:train:62": [
+            10,
+            11,
+            5,
+            8,
+            3,
+            15,
+            14,
+            3
+          ],
+          "mbpp:train:47": [
+            1
+          ],
+          "mbpp:train:3": [
+            0,
+            15
+          ],
+          "mbpp:train:87": [
+            8
+          ]
+        }
+      },
+      "general": {
+        "blocks": 24,
+        "mean_accepted_draft_tokens": 2.7916666666666665,
+        "block_drift": {
+          "mean_kl": 0.00022335863659660028,
+          "tail_kl": 0.0015646371692936453,
+          "positions": 360
+        },
+        "ordinary_drift": {
+          "mean_kl": 0.00014788493862961924,
+          "tail_kl": 0.0013931642192451714,
+          "positions": 128
+        },
+        "argmax_flips": 2,
+        "positions": 360,
+        "accepted_by_prompt": {
+          "alpaca:train:8655": [
+            3,
+            7,
+            2,
+            1
+          ],
+          "alpaca:train:8646": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "alpaca:train:31617": [
+            1,
+            0
+          ],
+          "alpaca:train:3571": [
+            3,
+            3
+          ],
+          "alpaca:train:39941": [
+            1,
+            1,
+            0,
+            1,
+            2,
+            5
+          ],
+          "alpaca:train:51952": [
+            3
+          ],
+          "alpaca:train:34542": [
+            7,
+            6,
+            5,
+            8
+          ],
+          "alpaca:train:3402": [
+            6
+          ]
+        }
+      }
+    },
+    "mean_accepted_draft_tokens": 4.597222222222222,
+    "meets_measured_drift_budgets": true,
+    "quality_budget_certified": false,
+    "development_quality": {
+      "gsm8k:train:7319": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "2",
+        "expected": "2"
+      },
+      "gsm8k:train:7433": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "10",
+        "expected": "10"
+      },
+      "gsm8k:train:4152": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "120",
+        "expected": "120"
+      },
+      "gsm8k:train:1931": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "4914",
+        "expected": "4914"
+      },
+      "gsm8k:train:5627": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "129",
+        "expected": "129"
+      },
+      "gsm8k:train:2623": {
+        "passed": false,
+        "status": "numeric-final-answer",
+        "predicted": "207",
+        "expected": "163"
+      },
+      "gsm8k:train:4156": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "18",
+        "expected": "18"
+      },
+      "gsm8k:train:6087": {
+        "passed": true,
+        "status": "numeric-final-answer",
+        "predicted": "121",
+        "expected": "121"
+      },
+      "mbpp:train:47": {
+        "passed": true,
+        "status": "isolated-training-tests",
+        "returncode": 0,
+        "stderr": ""
+      },
+      "mbpp:train:19": {
+        "passed": false,
+        "status": "isolated-training-tests",
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n    assert is_upper(\"person\") ==\"PERSON\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      "mbpp:train:85": {
+        "passed": true,
+        "status": "isolated-training-tests",
+        "returncode": 0,
+        "stderr": ""
+      },
+      "mbpp:train:87": {
+        "passed": true,
+        "status": "isolated-training-tests",
+        "returncode": 0,
+        "stderr": ""
+      },
+      "mbpp:train:1": {
+        "passed": false,
+        "status": "isolated-training-tests",
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\n    assert get_ludic(10) == [1, 2, 3, 5, 7]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      "mbpp:train:62": {
+        "passed": false,
+        "status": "isolated-training-tests",
+        "returncode": 1,
+        "stderr": "  File \"<string>\", line 41\n    Length of LCS: 4\n           ^^\nSyntaxError: invalid syntax\n"
+      },
+      "mbpp:train:3": {
+        "passed": true,
+        "status": "isolated-training-tests",
+        "returncode": 0,
+        "stderr": ""
+      },
+      "mbpp:train:60": {
+        "passed": true,
+        "status": "isolated-training-tests",
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    "correct_to_incorrect_regressions": []
+  },
+  "step": 32,
+  "reason": "Higher fixed-block development acceptance within measured drift limits. Task quality pending."
+}

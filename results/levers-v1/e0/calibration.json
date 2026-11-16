@@ -1,0 +1,108 @@
+{
+  "config": {
+    "limit": 64,
+    "max_tokens": 256,
+    "schemes": [
+      "int8_channel",
+      "int4_g128"
+    ]
+  },
+  "results": {
+    "bf16_identity": {
+      "all": {
+        "tokens": 9242,
+        "mean_kl": 0.0,
+        "tail_kl": 0.0,
+        "argmax_flip_rate": 0.0
+      },
+      "code": {
+        "tokens": 1666,
+        "mean_kl": 0.0,
+        "tail_kl": 0.0,
+        "argmax_flip_rate": 0.0
+      },
+      "language": {
+        "tokens": 3353,
+        "mean_kl": 0.0,
+        "tail_kl": 0.0,
+        "argmax_flip_rate": 0.0
+      },
+      "math": {
+        "tokens": 4223,
+        "mean_kl": 0.0,
+        "tail_kl": 0.0,
+        "argmax_flip_rate": 0.0
+      }
+    },
+    "int8_channel": {
+      "all": {
+        "tokens": 9242,
+        "mean_kl": 0.005706630037721425,
+        "tail_kl": 0.045219799518786574,
+        "argmax_flip_rate": 0.02759143042631465
+      },
+      "code": {
+        "tokens": 1666,
+        "mean_kl": 0.004455618274097396,
+        "tail_kl": 0.03941911965062072,
+        "argmax_flip_rate": 0.028211284513805522
+      },
+      "language": {
+        "tokens": 3353,
+        "mean_kl": 0.006372043811275893,
+        "tail_kl": 0.043020630712687434,
+        "argmax_flip_rate": 0.035788845809722636
+      },
+      "math": {
+        "tokens": 4223,
+        "mean_kl": 0.005671833261843968,
+        "tail_kl": 0.048505433076600726,
+        "argmax_flip_rate": 0.020838266635093534
+      }
+    },
+    "int4_g128": {
+      "all": {
+        "tokens": 9242,
+        "mean_kl": 0.24821366858260505,
+        "tail_kl": 1.758483502220463,
+        "argmax_flip_rate": 0.15148236312486474
+      },
+      "code": {
+        "tokens": 1666,
+        "mean_kl": 0.17763086098010372,
+        "tail_kl": 1.456225048728332,
+        "argmax_flip_rate": 0.10384153661464586
+      },
+      "language": {
+        "tokens": 3353,
+        "mean_kl": 0.3491459524243972,
+        "tail_kl": 2.1723505168088844,
+        "argmax_flip_rate": 0.21682075753056965
+      },
+      "math": {
+        "tokens": 4223,
+        "mean_kl": 0.1959202775677431,
+        "tail_kl": 1.4758260629137638,
+        "argmax_flip_rate": 0.11839924224484963
+      }
+    },
+    "project_budget": {
+      "all": {
+        "mean_kl": 0.0005,
+        "tail_kl": 0.005,
+        "argmax_flip_rate": null
+      },
+      "note": "Budget used by the prefix-loss and MDPD runs."
+    },
+    "mdpd_selected_adapter": {
+      "all": {
+        "mean_kl": 0.00021849,
+        "tail_kl": 0.00155652,
+        "argmax_flip_rate": 0.004112
+      },
+      "note": "Merged cycle-01 adapter, results/mdpd-v1-full-s17-r03/final-report.md"
+    }
+  },
+  "quantized_linear_layers": 252,
+  "note": "Fake quantization: round-to-nearest, per-output-channel INT8 or group-128 INT4 on all decoder linear layers; embeddings and LM head stay BF16. Teacher-forced forward KL in nats per token against the BF16 model on the shared drift contexts. One resident model; weights swapped per group of contexts."
+}

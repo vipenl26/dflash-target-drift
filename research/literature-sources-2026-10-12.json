@@ -1,0 +1,215 @@
+{
+  "retrieved_on": "2026-10-12",
+  "papers": [
+    {
+      "key": "halfway",
+      "url": "https://sergiu-nistor.com/assets/publications/Halfway_Speculative_Decoding.pdf",
+      "resolved_url": "https://sergiu-nistor.com/assets/publications/Halfway_Speculative_Decoding.pdf",
+      "bytes": 467785,
+      "sha256": "58257360147e96d60b8a5bac6644f25fbe458081c1f3a9623012856157e0013e",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/halfway.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/halfway.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "lk-losses",
+      "url": "https://arxiv.org/pdf/2602.23881",
+      "resolved_url": "https://arxiv.org/pdf/2602.23881",
+      "bytes": 1837406,
+      "sha256": "e494ab2c539065022ca90af68bf574d5168320cf01b62251ead8e23324a76f02",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/lk-losses.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/lk-losses.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "medusa",
+      "url": "https://arxiv.org/pdf/2401.10774",
+      "resolved_url": "https://arxiv.org/pdf/2401.10774",
+      "bytes": 2121059,
+      "sha256": "93d98f2e858c87ee04be440ee81ab8ad93700652ed759227d25fcf75cfdd5ef0",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/medusa.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/medusa.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "dflash",
+      "url": "https://arxiv.org/pdf/2602.06036",
+      "resolved_url": "https://arxiv.org/pdf/2602.06036",
+      "bytes": 499459,
+      "sha256": "ffa514e6ce180eb1f7a39c49372f3b8170b99f8bc142d4a4daa0f087bf2ceb91",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/dflash.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/dflash.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "d-pace",
+      "url": "https://arxiv.org/pdf/2605.18810",
+      "resolved_url": "https://arxiv.org/pdf/2605.18810",
+      "bytes": 923334,
+      "sha256": "dc1b357528e9e99dc9a3570792423d2f88842cd860201a47353d4f28e6b1685e",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/d-pace.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/d-pace.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "angelspec",
+      "url": "https://arxiv.org/pdf/2607.25852",
+      "resolved_url": "https://arxiv.org/pdf/2607.25852",
+      "bytes": 1320325,
+      "sha256": "5eac19e3ac72136bdeab1f4d18e83c9e7a99ec34babe63514b812efebb69e324",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/angelspec.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/angelspec.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "xpress",
+      "url": "https://arxiv.org/pdf/2608.02438",
+      "resolved_url": "https://arxiv.org/pdf/2608.02438",
+      "bytes": 613804,
+      "sha256": "3062447be736f1a4d6ee94a6ddb06c1fa98a75828035642d42009a980542b1e1",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/xpress.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/xpress.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "asd",
+      "url": "https://arxiv.org/pdf/2608.03447",
+      "resolved_url": "https://arxiv.org/pdf/2608.03447",
+      "bytes": 893197,
+      "sha256": "f849f4f8c6ab87ae0c438820aa43b35ece4380fed6302f3120149043643e2dd4",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/asd.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/asd.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "distillspec",
+      "url": "https://arxiv.org/pdf/2310.08461",
+      "resolved_url": "https://arxiv.org/pdf/2310.08461",
+      "bytes": 1886760,
+      "sha256": "c9a399bf8bf5bc0658bb7212990bb589227931e85c1b80cc28e7c89924d9566e",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/distillspec.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/distillspec.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "direct-alignment",
+      "url": "https://arxiv.org/pdf/2403.00858",
+      "resolved_url": "https://arxiv.org/pdf/2403.00858",
+      "bytes": 337873,
+      "sha256": "ff1bb867ed3af7b8bbb21733af8bc9d33e33ee1e28b4bdb6ac16c180bd2bbdc5",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/direct-alignment.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/direct-alignment.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "eagle3",
+      "url": "https://arxiv.org/pdf/2503.01840",
+      "resolved_url": "https://arxiv.org/pdf/2503.01840",
+      "bytes": 946062,
+      "sha256": "8a178337a1b05067907167dd81a43a7184596d71d4b795d6a0c73e6235fe1a27",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/eagle3.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/eagle3.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "online-sd",
+      "url": "https://arxiv.org/pdf/2310.07177",
+      "resolved_url": "https://arxiv.org/pdf/2310.07177",
+      "bytes": 2380181,
+      "sha256": "48286f9ef3e2e7daded63fb4b7b9fc71637763942939d76348f3e02f46d74af2",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/online-sd.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/online-sd.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "eda",
+      "url": "https://arxiv.org/pdf/2603.09527",
+      "resolved_url": "https://arxiv.org/pdf/2603.09527",
+      "bytes": 1813411,
+      "sha256": "9481bc0cc33be96a5f54c7cba7d293cd5abb40b9d7e42ca4b40fe967ce8f3607",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/eda.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/eda.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "steering",
+      "url": "https://arxiv.org/pdf/2511.09844",
+      "resolved_url": "https://arxiv.org/pdf/2511.09844",
+      "bytes": 1122894,
+      "sha256": "b86720846622563fe0bbbc44927a926c94c56dafc7f80366b5122645e3bd3f9c",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/steering.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/steering.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "acceptance-theory",
+      "url": "https://arxiv.org/pdf/2606.30265",
+      "resolved_url": "https://arxiv.org/pdf/2606.30265",
+      "bytes": 1055856,
+      "sha256": "bbe6f221c16e34bde65aab394ce166ccc96a702561fbeec0cf70664be89fa31e",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/acceptance-theory.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/acceptance-theory.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "dvi",
+      "url": "https://arxiv.org/pdf/2510.05421",
+      "resolved_url": "https://arxiv.org/pdf/2510.05421",
+      "bytes": 546835,
+      "sha256": "0b990150b91b064cb0362dfcd34a30fa9052a7d8e4b8e93c2e9d978ee6a6d84f",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/dvi.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/dvi.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "tss",
+      "url": "https://arxiv.org/pdf/2609.26100",
+      "resolved_url": "https://arxiv.org/pdf/2609.26100",
+      "bytes": 1826225,
+      "sha256": "970b5ac140200b9e08dc09e68d58b1c88bdf283b005a6e9639c590d462042113",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/tss.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/tss.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "ddtree",
+      "url": "https://arxiv.org/pdf/2604.12989",
+      "resolved_url": "https://arxiv.org/pdf/2604.12989",
+      "bytes": 615764,
+      "sha256": "f0e7f0ec80d19e76860536dbc91776a695cfe7d2dee7bfb7b65980b1c150fa22",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/ddtree.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/ddtree.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "dflare",
+      "url": "https://arxiv.org/pdf/2606.02091",
+      "resolved_url": "https://arxiv.org/pdf/2606.02091",
+      "bytes": 821793,
+      "sha256": "f6b301797ca5496de7bdedb15fd5ae47a04248b62074adfe283ab168a972161f",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/dflare.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/dflare.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "judge-decoding",
+      "url": "https://arxiv.org/pdf/2501.19309",
+      "resolved_url": "https://arxiv.org/pdf/2501.19309",
+      "bytes": 8053451,
+      "sha256": "3e83b2ef3c9c1cbb3e26b097aea5bfd4768dd993bbeeeda25797ad32a3faec0d",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/judge-decoding.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/judge-decoding.txt",
+      "status": "downloaded"
+    },
+    {
+      "key": "leviathan",
+      "url": "https://arxiv.org/pdf/2211.17192",
+      "resolved_url": "https://arxiv.org/pdf/2211.17192",
+      "bytes": 574982,
+      "sha256": "8967e2daab74178b8a73a6f0b0780c5cbb40f9f6dcbd5c456b24a89c128c52ed",
+      "pdf": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/leviathan.pdf",
+      "text": "/home/harsha/viplol/data/target-drift/literature/2026-10-12/leviathan.txt",
+      "status": "downloaded"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "upstream_repo": "https://github.com/z-lab/dflash",
+    "upstream_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756",
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B"
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+      "local_dir": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16"
+    },
+    "settings": {
+      "datasets": [
+        "mt-bench"
+      ],
+      "samples": 32,
+      "max_new_tokens": 512,
+      "output_dir": "results/drafter-rollouts-v1-mtbench/D4-free-delta4",
+      "adapter": null,
+      "reference_dir": "results/dflash-baseline-praj",
+      "draft": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/D4-free/checkpoint-006280",
+      "admission": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "judge": null
+    },
+    "temperature": 0,
+    "enable_thinking": false,
+    "block_size": 16,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "versions": {
+      "torch": "2.13.0+cu130",
+      "transformers": "4.57.6",
+      "datasets": "5.0.1"
+    },
+    "timing_note": "Official decode timing excludes target prefill and first draft prefill; full wall time is also captured. Acceptance length includes one target-provided token. Final blocks may extend beyond the output cap.",
+    "dataset_revisions": {
+      "mt-bench": "e3a795c5e9a82ee40611c416b8a7786c73198991"
+    },
+    "adapter": null,
+    "trained_drafter": {
+      "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/drafter-rollouts-v1/D4-free/checkpoint-006280",
+      "sha256": "44643552524a462ddd27e9797ccaab94a6d471f985add059a70538160d4f98b6",
+      "record": {
+        "step": 6280,
+        "labels": "target-argmax",
+        "metrics": {
+          "step": 6280,
+          "lr": 1.000000566674393e-05,
+          "grad_norm": 1.8330985307693481,
+          "peak_gib": 10.671833038330078,
+          "seconds": 1934.3460114002228,
+          "label_mismatch_count": 101.0,
+          "label_valid_count": 480.0,
+          "block_loss": 0.252600759267807,
+          "accepted_proxy": 8.78125,
+          "first_position_match": 0.90625,
+          "label_mismatch": 0.21041666666666667
+        },
+        "eval": {
+          "label": "step-6280",
+          "code": {
+            "replay_tokens_per_round": 6.143488496580796,
+            "decode_tokens_per_round": 6.5348939476599055,
+            "identical_outputs": 4,
+            "mean_common_prefix": 0.9054064257937856,
+            "correct": 0,
+            "decoded": 6
+          },
+          "general": {
+            "replay_tokens_per_round": 2.661777513377922,
+            "decode_tokens_per_round": 2.712926754465828,
+            "identical_outputs": 3,
+            "mean_common_prefix": 0.875,
+            "correct": null,
+            "decoded": 6
+          },
+          "math": {
+            "replay_tokens_per_round": 6.739405738776202,
+            "decode_tokens_per_round": 7.353028771542923,
+            "identical_outputs": 2,
+            "mean_common_prefix": 0.89966042433229,
+            "correct": 2,
+            "decoded": 6
+          },
+          "all": {
+            "replay_tokens_per_round": 5.181557249578306,
+            "decode_tokens_per_round": 5.533616491222885,
+            "identical_outputs": 9,
+            "decoded": 18,
+            "correct": 2,
+            "checked": 6
+          }
+        }
+      }
+    },
+    "attention_implementation": "sdpa",
+    "admission": {
+      "config": {
+        "enabled": true,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.0,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "name": "delta-4-k1-m2-ledger"
+      },
+      "config_file": "configs/vd-v1/delta-4-k1-m2-ledger.json",
+      "judge_file": null,
+      "note": "vd-v1 verifier drift: the official decoder admits draft tokens by this rule; outputs are not the strict outputs"
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "mt-bench",
+      "prompts": 32,
+      "evaluated_turns": 64,
+      "baseline_decode_tokens_per_second": 25.900803605974133,
+      "dflash_decode_tokens_per_second": 59.058027796408005,
+      "decode_speedup": 2.2801619862785265,
+      "baseline_decode_ms_per_token": 38.60884068358966,
+      "dflash_decode_ms_per_token": 16.932499057491746,
+      "baseline_full_tokens_per_second": 25.560505523446373,
+      "dflash_full_tokens_per_second": 59.56222740402019,
+      "full_wall_time_speedup": 2.3928932238265164,
+      "official_mean_acceptance_length": 4.447089055760351,
+      "acceptance_histogram": {
+        "0": 0.0,
+        "1": 0.2738702623906705,
+        "2": 0.24252915451895043,
+        "3": 0.15652332361516036,
+        "4": 0.10167638483965015,
+        "5": 0.057762390670553936,
+        "6": 0.04154518950437318,
+        "7": 0.02295918367346939,
+        "8": 0.01967930029154519,
+        "9": 0.012208454810495626,
+        "10": 0.01348396501457726,
+        "11": 0.00783527696793003,
+        "12": 0.008381924198250729,
+        "13": 0.00510204081632653,
+        "14": 0.004919825072886298,
+        "15": 0.00619533527696793,
+        "16": 0.02532798833819242
+      },
+      "interior_mean_accepted_draft_tokens": 2.528576696165192,
+      "interior_draft_prefix_acceptance_rate": 0.16857177974434612,
+      "interior_full_block_acceptance_rate": 0.024889380530973452,
+      "equivalent_turns": 10,
+      "equivalence_checked_turns": 64,
+      "baseline_output_tokens": 19938,
+      "dflash_output_tokens": 19416,
+      "dflash_verifier_rounds": 5488,
+      "output_length_ratio_vs_ar": 0.973818838399037,
+      "admissions_per_100": 2.5721166162832403,
+      "kl_eq_per_token": 0.00509710280038301,
+      "max_peak_allocated_gib": 8.812060356140137
+    }
+  ]
+}

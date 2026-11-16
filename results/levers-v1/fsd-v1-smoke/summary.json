@@ -1,0 +1,158 @@
+{
+  "best": {
+    "step": 0,
+    "score": 3.2368286445012786,
+    "path": null,
+    "kl": 0.0
+  },
+  "baseline": {
+    "replay_tokens_per_round": 4.047544252006727,
+    "decode_tokens_per_round": 3.2368286445012786,
+    "identical_outputs": 0,
+    "decoded": 3,
+    "correct": 0,
+    "checked": 2
+  },
+  "evals": [
+    {
+      "step": 0,
+      "label": "step-0",
+      "code": {
+        "replay_tokens_per_round": 3.7586206896551726,
+        "decode_tokens_per_round": 2.823529411764706,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.14678899082568808,
+        "correct": 0,
+        "decoded": 1
+      },
+      "general": {
+        "replay_tokens_per_round": 2.5686274509803924,
+        "decode_tokens_per_round": 2.0869565217391304,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.366412213740458,
+        "correct": null,
+        "decoded": 1
+      },
+      "math": {
+        "replay_tokens_per_round": 5.815384615384615,
+        "decode_tokens_per_round": 4.8,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.12698412698412698,
+        "correct": 0,
+        "decoded": 1
+      },
+      "all": {
+        "replay_tokens_per_round": 4.047544252006727,
+        "decode_tokens_per_round": 3.2368286445012786,
+        "identical_outputs": 0,
+        "decoded": 3,
+        "correct": 0,
+        "checked": 2
+      }
+    },
+    {
+      "step": 2,
+      "label": "step-2",
+      "code": {
+        "replay_tokens_per_round": 3.802325581395349,
+        "decode_tokens_per_round": 2.823529411764706,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.14678899082568808,
+        "correct": 0,
+        "decoded": 1
+      },
+      "general": {
+        "replay_tokens_per_round": 2.5686274509803924,
+        "decode_tokens_per_round": 2.0869565217391304,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.366412213740458,
+        "correct": null,
+        "decoded": 1
+      },
+      "math": {
+        "replay_tokens_per_round": 5.90625,
+        "decode_tokens_per_round": 4.8,
+        "identical_outputs": 0,
+        "mean_common_prefix": 0.12698412698412698,
+        "correct": 0,
+        "decoded": 1
+      },
+      "all": {
+        "replay_tokens_per_round": 4.092401010791914,
+        "decode_tokens_per_round": 3.2368286445012786,
+        "identical_outputs": 0,
+        "decoded": 3,
+        "correct": 0,
+        "checked": 2
+      },
+      "train_kl_recent": 0.0006989806424826384
+    }
+  ],
+  "config": {
+    "run_name": "fsd-v1",
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "o_proj",
+        "down_proj"
+      ],
+      "layers_to_transform": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "layers_pattern": "layers"
+    },
+    "max_context_tokens": 768,
+    "blocks_per_sequence": 8,
+    "decay": 0.9,
+    "kl_positions": 24,
+    "kl_budget": 0.002,
+    "kl_initial_multiplier": 10.0,
+    "kl_dual_lr": 0.5,
+    "kl_multiplier_max": 1000.0,
+    "learning_rate": 0.0001,
+    "warmup_steps": 20,
+    "optimizer_steps": 2,
+    "gradient_accumulation": 1,
+    "max_grad_norm": 1.0,
+    "eval_interval": 2,
+    "eval_replay_prompts_per_domain": 1,
+    "eval_decode_prompts_per_domain": 1,
+    "eval_max_new_tokens": 48
+  },
+  "elapsed_seconds": 13.798872470855713
+}

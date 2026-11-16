@@ -1,0 +1,2373 @@
+{
+  "kind": "ov_t draftability check against the real strict decoder",
+  "generated": "2026-10-28 22:11:20 UTC | 03:41:20 IST",
+  "run_dir": "results/vd-v1-fullset/strict",
+  "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/Qwen3-4B-DFlash-b16",
+  "per_set": 64,
+  "tolerance": 0.01,
+  "seconds": 28.77092742919922,
+  "pooled": {
+    "texts": 256,
+    "rounds_equal": 112,
+    "replay_rounds": 16262,
+    "real_rounds": 16252,
+    "rounds_ratio": 1.0006153088850602,
+    "tokens_per_round_replay": 6.574468085106383,
+    "tokens_per_round_real": 6.59500369185331,
+    "tokens_per_round_ratio": 0.9968861872249906,
+    "length_per_round_ratio": 0.9993850694871479
+  },
+  "per_set_summary": {
+    "gsm8k": {
+      "texts": 64,
+      "rounds_equal": 26,
+      "replay_rounds": 3156,
+      "real_rounds": 3157,
+      "rounds_ratio": 0.9996832435856826,
+      "tokens_per_round_replay": 6.091571609632446,
+      "tokens_per_round_real": 6.10801393728223,
+      "tokens_per_round_ratio": 0.9973080729974397,
+      "length_per_round_ratio": 1.0003168567807352
+    },
+    "math500": {
+      "texts": 64,
+      "rounds_equal": 30,
+      "replay_rounds": 5641,
+      "real_rounds": 5657,
+      "rounds_ratio": 0.99717164574863,
+      "tokens_per_round_replay": 7.675766708030491,
+      "tokens_per_round_real": 7.6694360968711335,
+      "tokens_per_round_ratio": 1.0008254337189066,
+      "length_per_round_ratio": 1.0028363765289843
+    },
+    "humaneval": {
+      "texts": 64,
+      "rounds_equal": 24,
+      "replay_rounds": 3861,
+      "real_rounds": 3843,
+      "rounds_ratio": 1.0046838407494145,
+      "tokens_per_round_replay": 6.142968142968143,
+      "tokens_per_round_real": 6.187874056726516,
+      "tokens_per_round_ratio": 0.9927429173013698,
+      "length_per_round_ratio": 0.9953379953379953
+    },
+    "mbpp": {
+      "texts": 64,
+      "rounds_equal": 32,
+      "replay_rounds": 3604,
+      "real_rounds": 3595,
+      "rounds_ratio": 1.0025034770514603,
+      "tokens_per_round_replay": 5.735849056603773,
+      "tokens_per_round_real": 5.767176634214186,
+      "tokens_per_round_ratio": 0.9945679524666264,
+      "length_per_round_ratio": 0.9975027746947835
+    }
+  },
+  "rows": [
+    {
+      "dataset": "gsm8k",
+      "index": 0,
+      "output_tokens": 247,
+      "replay_rounds": 43,
+      "real_rounds": 43,
+      "replay_committed": 247,
+      "real_committed": 248
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 1,
+      "output_tokens": 166,
+      "replay_rounds": 34,
+      "real_rounds": 35,
+      "replay_committed": 165,
+      "real_committed": 165
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 2,
+      "output_tokens": 334,
+      "replay_rounds": 55,
+      "real_rounds": 55,
+      "replay_committed": 334,
+      "real_committed": 335
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 3,
+      "output_tokens": 202,
+      "replay_rounds": 33,
+      "real_rounds": 33,
+      "replay_committed": 202,
+      "real_committed": 202
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 4,
+      "output_tokens": 291,
+      "replay_rounds": 53,
+      "real_rounds": 52,
+      "replay_committed": 291,
+      "real_committed": 292
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 5,
+      "output_tokens": 274,
+      "replay_rounds": 47,
+      "real_rounds": 49,
+      "replay_committed": 274,
+      "real_committed": 275
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 6,
+      "output_tokens": 274,
+      "replay_rounds": 34,
+      "real_rounds": 33,
+      "replay_committed": 274,
+      "real_committed": 275
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 7,
+      "output_tokens": 482,
+      "replay_rounds": 85,
+      "real_rounds": 84,
+      "replay_committed": 482,
+      "real_committed": 483
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 8,
+      "output_tokens": 531,
+      "replay_rounds": 82,
+      "real_rounds": 80,
+      "replay_committed": 530,
+      "real_committed": 532
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 9,
+      "output_tokens": 326,
+      "replay_rounds": 56,
+      "real_rounds": 56,
+      "replay_committed": 326,
+      "real_committed": 327
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 10,
+      "output_tokens": 313,
+      "replay_rounds": 45,
+      "real_rounds": 45,
+      "replay_committed": 313,
+      "real_committed": 314
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 11,
+      "output_tokens": 259,
+      "replay_rounds": 28,
+      "real_rounds": 28,
+      "replay_committed": 259,
+      "real_committed": 260
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 12,
+      "output_tokens": 387,
+      "replay_rounds": 81,
+      "real_rounds": 80,
+      "replay_committed": 387,
+      "real_committed": 388
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 13,
+      "output_tokens": 431,
+      "replay_rounds": 72,
+      "real_rounds": 73,
+      "replay_committed": 431,
+      "real_committed": 432
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 14,
+      "output_tokens": 320,
+      "replay_rounds": 43,
+      "real_rounds": 44,
+      "replay_committed": 320,
+      "real_committed": 321
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 15,
+      "output_tokens": 367,
+      "replay_rounds": 67,
+      "real_rounds": 66,
+      "replay_committed": 367,
+      "real_committed": 368
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 16,
+      "output_tokens": 237,
+      "replay_rounds": 37,
+      "real_rounds": 38,
+      "replay_committed": 237,
+      "real_committed": 238
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 17,
+      "output_tokens": 297,
+      "replay_rounds": 49,
+      "real_rounds": 50,
+      "replay_committed": 297,
+      "real_committed": 297
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 18,
+      "output_tokens": 244,
+      "replay_rounds": 44,
+      "real_rounds": 43,
+      "replay_committed": 244,
+      "real_committed": 245
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 19,
+      "output_tokens": 413,
+      "replay_rounds": 76,
+      "real_rounds": 73,
+      "replay_committed": 413,
+      "real_committed": 414
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 20,
+      "output_tokens": 370,
+      "replay_rounds": 67,
+      "real_rounds": 67,
+      "replay_committed": 370,
+      "real_committed": 371
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 21,
+      "output_tokens": 240,
+      "replay_rounds": 53,
+      "real_rounds": 54,
+      "replay_committed": 240,
+      "real_committed": 241
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 22,
+      "output_tokens": 250,
+      "replay_rounds": 41,
+      "real_rounds": 41,
+      "replay_committed": 250,
+      "real_committed": 251
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 23,
+      "output_tokens": 203,
+      "replay_rounds": 35,
+      "real_rounds": 35,
+      "replay_committed": 203,
+      "real_committed": 203
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 24,
+      "output_tokens": 207,
+      "replay_rounds": 31,
+      "real_rounds": 32,
+      "replay_committed": 207,
+      "real_committed": 208
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 25,
+      "output_tokens": 338,
+      "replay_rounds": 51,
+      "real_rounds": 51,
+      "replay_committed": 338,
+      "real_committed": 339
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 26,
+      "output_tokens": 295,
+      "replay_rounds": 40,
+      "real_rounds": 40,
+      "replay_committed": 295,
+      "real_committed": 296
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 27,
+      "output_tokens": 219,
+      "replay_rounds": 36,
+      "real_rounds": 36,
+      "replay_committed": 219,
+      "real_committed": 220
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 28,
+      "output_tokens": 245,
+      "replay_rounds": 32,
+      "real_rounds": 32,
+      "replay_committed": 245,
+      "real_committed": 246
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 29,
+      "output_tokens": 283,
+      "replay_rounds": 49,
+      "real_rounds": 48,
+      "replay_committed": 283,
+      "real_committed": 284
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 30,
+      "output_tokens": 290,
+      "replay_rounds": 33,
+      "real_rounds": 34,
+      "replay_committed": 290,
+      "real_committed": 291
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 31,
+      "output_tokens": 317,
+      "replay_rounds": 37,
+      "real_rounds": 37,
+      "replay_committed": 317,
+      "real_committed": 318
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 32,
+      "output_tokens": 217,
+      "replay_rounds": 42,
+      "real_rounds": 43,
+      "replay_committed": 217,
+      "real_committed": 218
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 33,
+      "output_tokens": 234,
+      "replay_rounds": 27,
+      "real_rounds": 27,
+      "replay_committed": 234,
+      "real_committed": 235
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 34,
+      "output_tokens": 250,
+      "replay_rounds": 30,
+      "real_rounds": 29,
+      "replay_committed": 250,
+      "real_committed": 251
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 35,
+      "output_tokens": 234,
+      "replay_rounds": 37,
+      "real_rounds": 42,
+      "replay_committed": 234,
+      "real_committed": 235
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 36,
+      "output_tokens": 246,
+      "replay_rounds": 40,
+      "real_rounds": 40,
+      "replay_committed": 246,
+      "real_committed": 247
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 37,
+      "output_tokens": 562,
+      "replay_rounds": 114,
+      "real_rounds": 112,
+      "replay_committed": 562,
+      "real_committed": 563
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 38,
+      "output_tokens": 269,
+      "replay_rounds": 43,
+      "real_rounds": 44,
+      "replay_committed": 269,
+      "real_committed": 270
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 39,
+      "output_tokens": 297,
+      "replay_rounds": 49,
+      "real_rounds": 49,
+      "replay_committed": 297,
+      "real_committed": 298
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 40,
+      "output_tokens": 309,
+      "replay_rounds": 39,
+      "real_rounds": 39,
+      "replay_committed": 309,
+      "real_committed": 310
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 41,
+      "output_tokens": 356,
+      "replay_rounds": 73,
+      "real_rounds": 74,
+      "replay_committed": 356,
+      "real_committed": 357
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 42,
+      "output_tokens": 237,
+      "replay_rounds": 33,
+      "real_rounds": 32,
+      "replay_committed": 237,
+      "real_committed": 238
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 43,
+      "output_tokens": 377,
+      "replay_rounds": 58,
+      "real_rounds": 56,
+      "replay_committed": 377,
+      "real_committed": 378
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 44,
+      "output_tokens": 345,
+      "replay_rounds": 51,
+      "real_rounds": 51,
+      "replay_committed": 345,
+      "real_committed": 346
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 45,
+      "output_tokens": 335,
+      "replay_rounds": 51,
+      "real_rounds": 50,
+      "replay_committed": 335,
+      "real_committed": 336
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 46,
+      "output_tokens": 295,
+      "replay_rounds": 62,
+      "real_rounds": 61,
+      "replay_committed": 295,
+      "real_committed": 296
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 47,
+      "output_tokens": 397,
+      "replay_rounds": 44,
+      "real_rounds": 44,
+      "replay_committed": 397,
+      "real_committed": 398
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 48,
+      "output_tokens": 203,
+      "replay_rounds": 41,
+      "real_rounds": 41,
+      "replay_committed": 203,
+      "real_committed": 204
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 49,
+      "output_tokens": 234,
+      "replay_rounds": 21,
+      "real_rounds": 21,
+      "replay_committed": 234,
+      "real_committed": 235
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 50,
+      "output_tokens": 244,
+      "replay_rounds": 53,
+      "real_rounds": 52,
+      "replay_committed": 244,
+      "real_committed": 245
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 51,
+      "output_tokens": 267,
+      "replay_rounds": 45,
+      "real_rounds": 47,
+      "replay_committed": 267,
+      "real_committed": 268
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 52,
+      "output_tokens": 352,
+      "replay_rounds": 52,
+      "real_rounds": 53,
+      "replay_committed": 352,
+      "real_committed": 353
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 53,
+      "output_tokens": 294,
+      "replay_rounds": 45,
+      "real_rounds": 44,
+      "replay_committed": 294,
+      "real_committed": 295
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 54,
+      "output_tokens": 522,
+      "replay_rounds": 96,
+      "real_rounds": 97,
+      "replay_committed": 522,
+      "real_committed": 523
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 55,
+      "output_tokens": 185,
+      "replay_rounds": 38,
+      "real_rounds": 37,
+      "replay_committed": 185,
+      "real_committed": 186
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 56,
+      "output_tokens": 136,
+      "replay_rounds": 30,
+      "real_rounds": 30,
+      "replay_committed": 136,
+      "real_committed": 137
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 57,
+      "output_tokens": 289,
+      "replay_rounds": 54,
+      "real_rounds": 54,
+      "replay_committed": 288,
+      "real_committed": 288
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 58,
+      "output_tokens": 352,
+      "replay_rounds": 59,
+      "real_rounds": 57,
+      "replay_committed": 352,
+      "real_committed": 351
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 59,
+      "output_tokens": 169,
+      "replay_rounds": 23,
+      "real_rounds": 23,
+      "replay_committed": 169,
+      "real_committed": 170
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 60,
+      "output_tokens": 325,
+      "replay_rounds": 55,
+      "real_rounds": 56,
+      "replay_committed": 325,
+      "real_committed": 326
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 61,
+      "output_tokens": 242,
+      "replay_rounds": 43,
+      "real_rounds": 45,
+      "replay_committed": 242,
+      "real_committed": 243
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 62,
+      "output_tokens": 499,
+      "replay_rounds": 91,
+      "real_rounds": 91,
+      "replay_committed": 499,
+      "real_committed": 500
+    },
+    {
+      "dataset": "gsm8k",
+      "index": 63,
+      "output_tokens": 303,
+      "replay_rounds": 48,
+      "real_rounds": 49,
+      "replay_committed": 303,
+      "real_committed": 304
+    },
+    {
+      "dataset": "math500",
+      "index": 0,
+      "output_tokens": 357,
+      "replay_rounds": 52,
+      "real_rounds": 52,
+      "replay_committed": 357,
+      "real_committed": 358
+    },
+    {
+      "dataset": "math500",
+      "index": 1,
+      "output_tokens": 773,
+      "replay_rounds": 80,
+      "real_rounds": 80,
+      "replay_committed": 773,
+      "real_committed": 774
+    },
+    {
+      "dataset": "math500",
+      "index": 2,
+      "output_tokens": 350,
+      "replay_rounds": 30,
+      "real_rounds": 30,
+      "replay_committed": 350,
+      "real_committed": 351
+    },
+    {
+      "dataset": "math500",
+      "index": 3,
+      "output_tokens": 334,
+      "replay_rounds": 40,
+      "real_rounds": 40,
+      "replay_committed": 334,
+      "real_committed": 335
+    },
+    {
+      "dataset": "math500",
+      "index": 4,
+      "output_tokens": 821,
+      "replay_rounds": 159,
+      "real_rounds": 158,
+      "replay_committed": 821,
+      "real_committed": 822
+    },
+    {
+      "dataset": "math500",
+      "index": 5,
+      "output_tokens": 412,
+      "replay_rounds": 74,
+      "real_rounds": 74,
+      "replay_committed": 412,
+      "real_committed": 413
+    },
+    {
+      "dataset": "math500",
+      "index": 6,
+      "output_tokens": 344,
+      "replay_rounds": 45,
+      "real_rounds": 46,
+      "replay_committed": 344,
+      "real_committed": 345
+    },
+    {
+      "dataset": "math500",
+      "index": 7,
+      "output_tokens": 614,
+      "replay_rounds": 80,
+      "real_rounds": 80,
+      "replay_committed": 613,
+      "real_committed": 613
+    },
+    {
+      "dataset": "math500",
+      "index": 8,
+      "output_tokens": 334,
+      "replay_rounds": 43,
+      "real_rounds": 44,
+      "replay_committed": 334,
+      "real_committed": 335
+    },
+    {
+      "dataset": "math500",
+      "index": 9,
+      "output_tokens": 2048,
+      "replay_rounds": 361,
+      "real_rounds": 365,
+      "replay_committed": 2048,
+      "real_committed": 2055
+    },
+    {
+      "dataset": "math500",
+      "index": 10,
+      "output_tokens": 629,
+      "replay_rounds": 89,
+      "real_rounds": 90,
+      "replay_committed": 629,
+      "real_committed": 630
+    },
+    {
+      "dataset": "math500",
+      "index": 11,
+      "output_tokens": 2048,
+      "replay_rounds": 244,
+      "real_rounds": 243,
+      "replay_committed": 2048,
+      "real_committed": 2062
+    },
+    {
+      "dataset": "math500",
+      "index": 12,
+      "output_tokens": 756,
+      "replay_rounds": 86,
+      "real_rounds": 88,
+      "replay_committed": 756,
+      "real_committed": 757
+    },
+    {
+      "dataset": "math500",
+      "index": 13,
+      "output_tokens": 284,
+      "replay_rounds": 39,
+      "real_rounds": 39,
+      "replay_committed": 284,
+      "real_committed": 285
+    },
+    {
+      "dataset": "math500",
+      "index": 14,
+      "output_tokens": 394,
+      "replay_rounds": 55,
+      "real_rounds": 54,
+      "replay_committed": 394,
+      "real_committed": 395
+    },
+    {
+      "dataset": "math500",
+      "index": 15,
+      "output_tokens": 1513,
+      "replay_rounds": 158,
+      "real_rounds": 159,
+      "replay_committed": 1513,
+      "real_committed": 1514
+    },
+    {
+      "dataset": "math500",
+      "index": 16,
+      "output_tokens": 284,
+      "replay_rounds": 43,
+      "real_rounds": 42,
+      "replay_committed": 284,
+      "real_committed": 285
+    },
+    {
+      "dataset": "math500",
+      "index": 17,
+      "output_tokens": 518,
+      "replay_rounds": 81,
+      "real_rounds": 83,
+      "replay_committed": 518,
+      "real_committed": 518
+    },
+    {
+      "dataset": "math500",
+      "index": 18,
+      "output_tokens": 815,
+      "replay_rounds": 166,
+      "real_rounds": 167,
+      "replay_committed": 815,
+      "real_committed": 816
+    },
+    {
+      "dataset": "math500",
+      "index": 19,
+      "output_tokens": 1336,
+      "replay_rounds": 166,
+      "real_rounds": 166,
+      "replay_committed": 1336,
+      "real_committed": 1337
+    },
+    {
+      "dataset": "math500",
+      "index": 20,
+      "output_tokens": 147,
+      "replay_rounds": 17,
+      "real_rounds": 16,
+      "replay_committed": 147,
+      "real_committed": 148
+    },
+    {
+      "dataset": "math500",
+      "index": 21,
+      "output_tokens": 1504,
+      "replay_rounds": 177,
+      "real_rounds": 177,
+      "replay_committed": 1504,
+      "real_committed": 1505
+    },
+    {
+      "dataset": "math500",
+      "index": 22,
+      "output_tokens": 900,
+      "replay_rounds": 123,
+      "real_rounds": 124,
+      "replay_committed": 900,
+      "real_committed": 901
+    },
+    {
+      "dataset": "math500",
+      "index": 23,
+      "output_tokens": 487,
+      "replay_rounds": 50,
+      "real_rounds": 50,
+      "replay_committed": 487,
+      "real_committed": 488
+    },
+    {
+      "dataset": "math500",
+      "index": 24,
+      "output_tokens": 1041,
+      "replay_rounds": 141,
+      "real_rounds": 141,
+      "replay_committed": 1041,
+      "real_committed": 1042
+    },
+    {
+      "dataset": "math500",
+      "index": 25,
+      "output_tokens": 1212,
+      "replay_rounds": 110,
+      "real_rounds": 106,
+      "replay_committed": 1212,
+      "real_committed": 1213
+    },
+    {
+      "dataset": "math500",
+      "index": 26,
+      "output_tokens": 1246,
+      "replay_rounds": 201,
+      "real_rounds": 204,
+      "replay_committed": 1246,
+      "real_committed": 1247
+    },
+    {
+      "dataset": "math500",
+      "index": 27,
+      "output_tokens": 384,
+      "replay_rounds": 47,
+      "real_rounds": 47,
+      "replay_committed": 384,
+      "real_committed": 385
+    },
+    {
+      "dataset": "math500",
+      "index": 28,
+      "output_tokens": 221,
+      "replay_rounds": 39,
+      "real_rounds": 40,
+      "replay_committed": 221,
+      "real_committed": 222
+    },
+    {
+      "dataset": "math500",
+      "index": 29,
+      "output_tokens": 365,
+      "replay_rounds": 49,
+      "real_rounds": 49,
+      "replay_committed": 365,
+      "real_committed": 366
+    },
+    {
+      "dataset": "math500",
+      "index": 30,
+      "output_tokens": 270,
+      "replay_rounds": 37,
+      "real_rounds": 36,
+      "replay_committed": 270,
+      "real_committed": 271
+    },
+    {
+      "dataset": "math500",
+      "index": 31,
+      "output_tokens": 263,
+      "replay_rounds": 29,
+      "real_rounds": 29,
+      "replay_committed": 263,
+      "real_committed": 263
+    },
+    {
+      "dataset": "math500",
+      "index": 32,
+      "output_tokens": 475,
+      "replay_rounds": 91,
+      "real_rounds": 92,
+      "replay_committed": 475,
+      "real_committed": 476
+    },
+    {
+      "dataset": "math500",
+      "index": 33,
+      "output_tokens": 813,
+      "replay_rounds": 99,
+      "real_rounds": 99,
+      "replay_committed": 813,
+      "real_committed": 814
+    },
+    {
+      "dataset": "math500",
+      "index": 34,
+      "output_tokens": 717,
+      "replay_rounds": 74,
+      "real_rounds": 74,
+      "replay_committed": 717,
+      "real_committed": 718
+    },
+    {
+      "dataset": "math500",
+      "index": 35,
+      "output_tokens": 346,
+      "replay_rounds": 37,
+      "real_rounds": 37,
+      "replay_committed": 346,
+      "real_committed": 347
+    },
+    {
+      "dataset": "math500",
+      "index": 36,
+      "output_tokens": 1105,
+      "replay_rounds": 95,
+      "real_rounds": 96,
+      "replay_committed": 1105,
+      "real_committed": 1106
+    },
+    {
+      "dataset": "math500",
+      "index": 37,
+      "output_tokens": 312,
+      "replay_rounds": 62,
+      "real_rounds": 62,
+      "replay_committed": 312,
+      "real_committed": 313
+    },
+    {
+      "dataset": "math500",
+      "index": 38,
+      "output_tokens": 171,
+      "replay_rounds": 21,
+      "real_rounds": 21,
+      "replay_committed": 171,
+      "real_committed": 172
+    },
+    {
+      "dataset": "math500",
+      "index": 39,
+      "output_tokens": 449,
+      "replay_rounds": 50,
+      "real_rounds": 50,
+      "replay_committed": 449,
+      "real_committed": 450
+    },
+    {
+      "dataset": "math500",
+      "index": 40,
+      "output_tokens": 274,
+      "replay_rounds": 38,
+      "real_rounds": 38,
+      "replay_committed": 274,
+      "real_committed": 275
+    },
+    {
+      "dataset": "math500",
+      "index": 41,
+      "output_tokens": 1268,
+      "replay_rounds": 138,
+      "real_rounds": 137,
+      "replay_committed": 1268,
+      "real_committed": 1269
+    },
+    {
+      "dataset": "math500",
+      "index": 42,
+      "output_tokens": 263,
+      "replay_rounds": 30,
+      "real_rounds": 30,
+      "replay_committed": 263,
+      "real_committed": 263
+    },
+    {
+      "dataset": "math500",
+      "index": 43,
+      "output_tokens": 2048,
+      "replay_rounds": 232,
+      "real_rounds": 231,
+      "replay_committed": 2048,
+      "real_committed": 2059
+    },
+    {
+      "dataset": "math500",
+      "index": 44,
+      "output_tokens": 579,
+      "replay_rounds": 81,
+      "real_rounds": 82,
+      "replay_committed": 579,
+      "real_committed": 580
+    },
+    {
+      "dataset": "math500",
+      "index": 45,
+      "output_tokens": 149,
+      "replay_rounds": 17,
+      "real_rounds": 17,
+      "replay_committed": 149,
+      "real_committed": 150
+    },
+    {
+      "dataset": "math500",
+      "index": 46,
+      "output_tokens": 927,
+      "replay_rounds": 125,
+      "real_rounds": 127,
+      "replay_committed": 927,
+      "real_committed": 928
+    },
+    {
+      "dataset": "math500",
+      "index": 47,
+      "output_tokens": 484,
+      "replay_rounds": 54,
+      "real_rounds": 54,
+      "replay_committed": 484,
+      "real_committed": 485
+    },
+    {
+      "dataset": "math500",
+      "index": 48,
+      "output_tokens": 289,
+      "replay_rounds": 46,
+      "real_rounds": 46,
+      "replay_committed": 289,
+      "real_committed": 290
+    },
+    {
+      "dataset": "math500",
+      "index": 49,
+      "output_tokens": 202,
+      "replay_rounds": 20,
+      "real_rounds": 21,
+      "replay_committed": 202,
+      "real_committed": 203
+    },
+    {
+      "dataset": "math500",
+      "index": 50,
+      "output_tokens": 1152,
+      "replay_rounds": 161,
+      "real_rounds": 160,
+      "replay_committed": 1152,
+      "real_committed": 1153
+    },
+    {
+      "dataset": "math500",
+      "index": 51,
+      "output_tokens": 526,
+      "replay_rounds": 75,
+      "real_rounds": 76,
+      "replay_committed": 526,
+      "real_committed": 527
+    },
+    {
+      "dataset": "math500",
+      "index": 52,
+      "output_tokens": 305,
+      "replay_rounds": 30,
+      "real_rounds": 31,
+      "replay_committed": 305,
+      "real_committed": 306
+    },
+    {
+      "dataset": "math500",
+      "index": 53,
+      "output_tokens": 306,
+      "replay_rounds": 42,
+      "real_rounds": 42,
+      "replay_committed": 306,
+      "real_committed": 306
+    },
+    {
+      "dataset": "math500",
+      "index": 54,
+      "output_tokens": 155,
+      "replay_rounds": 25,
+      "real_rounds": 26,
+      "replay_committed": 155,
+      "real_committed": 156
+    },
+    {
+      "dataset": "math500",
+      "index": 55,
+      "output_tokens": 1365,
+      "replay_rounds": 208,
+      "real_rounds": 206,
+      "replay_committed": 1365,
+      "real_committed": 1366
+    },
+    {
+      "dataset": "math500",
+      "index": 56,
+      "output_tokens": 195,
+      "replay_rounds": 19,
+      "real_rounds": 21,
+      "replay_committed": 195,
+      "real_committed": 196
+    },
+    {
+      "dataset": "math500",
+      "index": 57,
+      "output_tokens": 312,
+      "replay_rounds": 42,
+      "real_rounds": 42,
+      "replay_committed": 312,
+      "real_committed": 313
+    },
+    {
+      "dataset": "math500",
+      "index": 58,
+      "output_tokens": 210,
+      "replay_rounds": 21,
+      "real_rounds": 22,
+      "replay_committed": 210,
+      "real_committed": 211
+    },
+    {
+      "dataset": "math500",
+      "index": 59,
+      "output_tokens": 355,
+      "replay_rounds": 42,
+      "real_rounds": 42,
+      "replay_committed": 355,
+      "real_committed": 356
+    },
+    {
+      "dataset": "math500",
+      "index": 60,
+      "output_tokens": 2048,
+      "replay_rounds": 244,
+      "real_rounds": 246,
+      "replay_committed": 2048,
+      "real_committed": 2049
+    },
+    {
+      "dataset": "math500",
+      "index": 61,
+      "output_tokens": 548,
+      "replay_rounds": 58,
+      "real_rounds": 58,
+      "replay_committed": 548,
+      "real_committed": 548
+    },
+    {
+      "dataset": "math500",
+      "index": 62,
+      "output_tokens": 1115,
+      "replay_rounds": 158,
+      "real_rounds": 157,
+      "replay_committed": 1115,
+      "real_committed": 1116
+    },
+    {
+      "dataset": "math500",
+      "index": 63,
+      "output_tokens": 833,
+      "replay_rounds": 95,
+      "real_rounds": 95,
+      "replay_committed": 833,
+      "real_committed": 834
+    },
+    {
+      "dataset": "humaneval",
+      "index": 0,
+      "output_tokens": 446,
+      "replay_rounds": 74,
+      "real_rounds": 73,
+      "replay_committed": 446,
+      "real_committed": 447
+    },
+    {
+      "dataset": "humaneval",
+      "index": 1,
+      "output_tokens": 440,
+      "replay_rounds": 77,
+      "real_rounds": 78,
+      "replay_committed": 440,
+      "real_committed": 441
+    },
+    {
+      "dataset": "humaneval",
+      "index": 2,
+      "output_tokens": 286,
+      "replay_rounds": 42,
+      "real_rounds": 40,
+      "replay_committed": 285,
+      "real_committed": 285
+    },
+    {
+      "dataset": "humaneval",
+      "index": 3,
+      "output_tokens": 340,
+      "replay_rounds": 65,
+      "real_rounds": 64,
+      "replay_committed": 340,
+      "real_committed": 341
+    },
+    {
+      "dataset": "humaneval",
+      "index": 4,
+      "output_tokens": 318,
+      "replay_rounds": 41,
+      "real_rounds": 41,
+      "replay_committed": 318,
+      "real_committed": 319
+    },
+    {
+      "dataset": "humaneval",
+      "index": 5,
+      "output_tokens": 337,
+      "replay_rounds": 59,
+      "real_rounds": 59,
+      "replay_committed": 337,
+      "real_committed": 338
+    },
+    {
+      "dataset": "humaneval",
+      "index": 6,
+      "output_tokens": 348,
+      "replay_rounds": 58,
+      "real_rounds": 58,
+      "replay_committed": 348,
+      "real_committed": 349
+    },
+    {
+      "dataset": "humaneval",
+      "index": 7,
+      "output_tokens": 262,
+      "replay_rounds": 52,
+      "real_rounds": 53,
+      "replay_committed": 262,
+      "real_committed": 263
+    },
+    {
+      "dataset": "humaneval",
+      "index": 8,
+      "output_tokens": 284,
+      "replay_rounds": 45,
+      "real_rounds": 44,
+      "replay_committed": 284,
+      "real_committed": 285
+    },
+    {
+      "dataset": "humaneval",
+      "index": 9,
+      "output_tokens": 370,
+      "replay_rounds": 68,
+      "real_rounds": 68,
+      "replay_committed": 370,
+      "real_committed": 371
+    },
+    {
+      "dataset": "humaneval",
+      "index": 10,
+      "output_tokens": 520,
+      "replay_rounds": 87,
+      "real_rounds": 86,
+      "replay_committed": 520,
+      "real_committed": 521
+    },
+    {
+      "dataset": "humaneval",
+      "index": 11,
+      "output_tokens": 408,
+      "replay_rounds": 66,
+      "real_rounds": 63,
+      "replay_committed": 408,
+      "real_committed": 409
+    },
+    {
+      "dataset": "humaneval",
+      "index": 12,
+      "output_tokens": 360,
+      "replay_rounds": 57,
+      "real_rounds": 56,
+      "replay_committed": 360,
+      "real_committed": 361
+    },
+    {
+      "dataset": "humaneval",
+      "index": 13,
+      "output_tokens": 339,
+      "replay_rounds": 45,
+      "real_rounds": 44,
+      "replay_committed": 339,
+      "real_committed": 340
+    },
+    {
+      "dataset": "humaneval",
+      "index": 14,
+      "output_tokens": 290,
+      "replay_rounds": 44,
+      "real_rounds": 44,
+      "replay_committed": 290,
+      "real_committed": 291
+    },
+    {
+      "dataset": "humaneval",
+      "index": 15,
+      "output_tokens": 223,
+      "replay_rounds": 31,
+      "real_rounds": 31,
+      "replay_committed": 223,
+      "real_committed": 224
+    },
+    {
+      "dataset": "humaneval",
+      "index": 16,
+      "output_tokens": 257,
+      "replay_rounds": 46,
+      "real_rounds": 46,
+      "replay_committed": 257,
+      "real_committed": 258
+    },
+    {
+      "dataset": "humaneval",
+      "index": 17,
+      "output_tokens": 600,
+      "replay_rounds": 99,
+      "real_rounds": 100,
+      "replay_committed": 600,
+      "real_committed": 601
+    },
+    {
+      "dataset": "humaneval",
+      "index": 18,
+      "output_tokens": 408,
+      "replay_rounds": 75,
+      "real_rounds": 75,
+      "replay_committed": 408,
+      "real_committed": 409
+    },
+    {
+      "dataset": "humaneval",
+      "index": 19,
+      "output_tokens": 467,
+      "replay_rounds": 77,
+      "real_rounds": 76,
+      "replay_committed": 467,
+      "real_committed": 468
+    },
+    {
+      "dataset": "humaneval",
+      "index": 20,
+      "output_tokens": 537,
+      "replay_rounds": 79,
+      "real_rounds": 77,
+      "replay_committed": 537,
+      "real_committed": 538
+    },
+    {
+      "dataset": "humaneval",
+      "index": 21,
+      "output_tokens": 443,
+      "replay_rounds": 68,
+      "real_rounds": 69,
+      "replay_committed": 443,
+      "real_committed": 444
+    },
+    {
+      "dataset": "humaneval",
+      "index": 22,
+      "output_tokens": 254,
+      "replay_rounds": 45,
+      "real_rounds": 44,
+      "replay_committed": 254,
+      "real_committed": 255
+    },
+    {
+      "dataset": "humaneval",
+      "index": 23,
+      "output_tokens": 231,
+      "replay_rounds": 70,
+      "real_rounds": 71,
+      "replay_committed": 231,
+      "real_committed": 232
+    },
+    {
+      "dataset": "humaneval",
+      "index": 24,
+      "output_tokens": 269,
+      "replay_rounds": 59,
+      "real_rounds": 59,
+      "replay_committed": 269,
+      "real_committed": 270
+    },
+    {
+      "dataset": "humaneval",
+      "index": 25,
+      "output_tokens": 493,
+      "replay_rounds": 68,
+      "real_rounds": 67,
+      "replay_committed": 493,
+      "real_committed": 494
+    },
+    {
+      "dataset": "humaneval",
+      "index": 26,
+      "output_tokens": 356,
+      "replay_rounds": 43,
+      "real_rounds": 43,
+      "replay_committed": 356,
+      "real_committed": 357
+    },
+    {
+      "dataset": "humaneval",
+      "index": 27,
+      "output_tokens": 191,
+      "replay_rounds": 41,
+      "real_rounds": 42,
+      "replay_committed": 190,
+      "real_committed": 192
+    },
+    {
+      "dataset": "humaneval",
+      "index": 28,
+      "output_tokens": 215,
+      "replay_rounds": 42,
+      "real_rounds": 44,
+      "replay_committed": 215,
+      "real_committed": 216
+    },
+    {
+      "dataset": "humaneval",
+      "index": 29,
+      "output_tokens": 254,
+      "replay_rounds": 45,
+      "real_rounds": 43,
+      "replay_committed": 254,
+      "real_committed": 255
+    },
+    {
+      "dataset": "humaneval",
+      "index": 30,
+      "output_tokens": 286,
+      "replay_rounds": 51,
+      "real_rounds": 51,
+      "replay_committed": 286,
+      "real_committed": 287
+    },
+    {
+      "dataset": "humaneval",
+      "index": 31,
+      "output_tokens": 290,
+      "replay_rounds": 32,
+      "real_rounds": 32,
+      "replay_committed": 290,
+      "real_committed": 291
+    },
+    {
+      "dataset": "humaneval",
+      "index": 32,
+      "output_tokens": 823,
+      "replay_rounds": 167,
+      "real_rounds": 167,
+      "replay_committed": 823,
+      "real_committed": 824
+    },
+    {
+      "dataset": "humaneval",
+      "index": 33,
+      "output_tokens": 443,
+      "replay_rounds": 54,
+      "real_rounds": 52,
+      "replay_committed": 443,
+      "real_committed": 444
+    },
+    {
+      "dataset": "humaneval",
+      "index": 34,
+      "output_tokens": 254,
+      "replay_rounds": 31,
+      "real_rounds": 29,
+      "replay_committed": 254,
+      "real_committed": 255
+    },
+    {
+      "dataset": "humaneval",
+      "index": 35,
+      "output_tokens": 220,
+      "replay_rounds": 38,
+      "real_rounds": 38,
+      "replay_committed": 220,
+      "real_committed": 221
+    },
+    {
+      "dataset": "humaneval",
+      "index": 36,
+      "output_tokens": 421,
+      "replay_rounds": 70,
+      "real_rounds": 68,
+      "replay_committed": 421,
+      "real_committed": 422
+    },
+    {
+      "dataset": "humaneval",
+      "index": 37,
+      "output_tokens": 469,
+      "replay_rounds": 66,
+      "real_rounds": 67,
+      "replay_committed": 469,
+      "real_committed": 470
+    },
+    {
+      "dataset": "humaneval",
+      "index": 38,
+      "output_tokens": 452,
+      "replay_rounds": 82,
+      "real_rounds": 81,
+      "replay_committed": 452,
+      "real_committed": 453
+    },
+    {
+      "dataset": "humaneval",
+      "index": 39,
+      "output_tokens": 725,
+      "replay_rounds": 115,
+      "real_rounds": 116,
+      "replay_committed": 725,
+      "real_committed": 725
+    },
+    {
+      "dataset": "humaneval",
+      "index": 40,
+      "output_tokens": 611,
+      "replay_rounds": 90,
+      "real_rounds": 90,
+      "replay_committed": 611,
+      "real_committed": 612
+    },
+    {
+      "dataset": "humaneval",
+      "index": 41,
+      "output_tokens": 395,
+      "replay_rounds": 89,
+      "real_rounds": 87,
+      "replay_committed": 395,
+      "real_committed": 396
+    },
+    {
+      "dataset": "humaneval",
+      "index": 42,
+      "output_tokens": 216,
+      "replay_rounds": 31,
+      "real_rounds": 31,
+      "replay_committed": 216,
+      "real_committed": 217
+    },
+    {
+      "dataset": "humaneval",
+      "index": 43,
+      "output_tokens": 426,
+      "replay_rounds": 59,
+      "real_rounds": 58,
+      "replay_committed": 426,
+      "real_committed": 427
+    },
+    {
+      "dataset": "humaneval",
+      "index": 44,
+      "output_tokens": 350,
+      "replay_rounds": 52,
+      "real_rounds": 51,
+      "replay_committed": 350,
+      "real_committed": 351
+    },
+    {
+      "dataset": "humaneval",
+      "index": 45,
+      "output_tokens": 241,
+      "replay_rounds": 45,
+      "real_rounds": 45,
+      "replay_committed": 241,
+      "real_committed": 242
+    },
+    {
+      "dataset": "humaneval",
+      "index": 46,
+      "output_tokens": 561,
+      "replay_rounds": 67,
+      "real_rounds": 67,
+      "replay_committed": 561,
+      "real_committed": 562
+    },
+    {
+      "dataset": "humaneval",
+      "index": 47,
+      "output_tokens": 328,
+      "replay_rounds": 38,
+      "real_rounds": 39,
+      "replay_committed": 328,
+      "real_committed": 329
+    },
+    {
+      "dataset": "humaneval",
+      "index": 48,
+      "output_tokens": 280,
+      "replay_rounds": 46,
+      "real_rounds": 47,
+      "replay_committed": 280,
+      "real_committed": 281
+    },
+    {
+      "dataset": "humaneval",
+      "index": 49,
+      "output_tokens": 475,
+      "replay_rounds": 101,
+      "real_rounds": 101,
+      "replay_committed": 475,
+      "real_committed": 476
+    },
+    {
+      "dataset": "humaneval",
+      "index": 50,
+      "output_tokens": 383,
+      "replay_rounds": 76,
+      "real_rounds": 75,
+      "replay_committed": 383,
+      "real_committed": 384
+    },
+    {
+      "dataset": "humaneval",
+      "index": 51,
+      "output_tokens": 300,
+      "replay_rounds": 48,
+      "real_rounds": 50,
+      "replay_committed": 300,
+      "real_committed": 301
+    },
+    {
+      "dataset": "humaneval",
+      "index": 52,
+      "output_tokens": 362,
+      "replay_rounds": 54,
+      "real_rounds": 52,
+      "replay_committed": 362,
+      "real_committed": 363
+    },
+    {
+      "dataset": "humaneval",
+      "index": 53,
+      "output_tokens": 207,
+      "replay_rounds": 51,
+      "real_rounds": 51,
+      "replay_committed": 207,
+      "real_committed": 208
+    },
+    {
+      "dataset": "humaneval",
+      "index": 54,
+      "output_tokens": 317,
+      "replay_rounds": 51,
+      "real_rounds": 52,
+      "replay_committed": 317,
+      "real_committed": 318
+    },
+    {
+      "dataset": "humaneval",
+      "index": 55,
+      "output_tokens": 290,
+      "replay_rounds": 49,
+      "real_rounds": 49,
+      "replay_committed": 290,
+      "real_committed": 291
+    },
+    {
+      "dataset": "humaneval",
+      "index": 56,
+      "output_tokens": 361,
+      "replay_rounds": 55,
+      "real_rounds": 58,
+      "replay_committed": 361,
+      "real_committed": 362
+    },
+    {
+      "dataset": "humaneval",
+      "index": 57,
+      "output_tokens": 437,
+      "replay_rounds": 61,
+      "real_rounds": 59,
+      "replay_committed": 437,
+      "real_committed": 438
+    },
+    {
+      "dataset": "humaneval",
+      "index": 58,
+      "output_tokens": 273,
+      "replay_rounds": 37,
+      "real_rounds": 38,
+      "replay_committed": 273,
+      "real_committed": 273
+    },
+    {
+      "dataset": "humaneval",
+      "index": 59,
+      "output_tokens": 432,
+      "replay_rounds": 65,
+      "real_rounds": 65,
+      "replay_committed": 432,
+      "real_committed": 433
+    },
+    {
+      "dataset": "humaneval",
+      "index": 60,
+      "output_tokens": 289,
+      "replay_rounds": 54,
+      "real_rounds": 53,
+      "replay_committed": 289,
+      "real_committed": 290
+    },
+    {
+      "dataset": "humaneval",
+      "index": 61,
+      "output_tokens": 309,
+      "replay_rounds": 45,
+      "real_rounds": 43,
+      "replay_committed": 309,
+      "real_committed": 310
+    },
+    {
+      "dataset": "humaneval",
+      "index": 62,
+      "output_tokens": 446,
+      "replay_rounds": 60,
+      "real_rounds": 60,
+      "replay_committed": 446,
+      "real_committed": 447
+    },
+    {
+      "dataset": "humaneval",
+      "index": 63,
+      "output_tokens": 502,
+      "replay_rounds": 63,
+      "real_rounds": 63,
+      "replay_committed": 502,
+      "real_committed": 503
+    },
+    {
+      "dataset": "mbpp",
+      "index": 0,
+      "output_tokens": 408,
+      "replay_rounds": 79,
+      "real_rounds": 81,
+      "replay_committed": 408,
+      "real_committed": 409
+    },
+    {
+      "dataset": "mbpp",
+      "index": 1,
+      "output_tokens": 321,
+      "replay_rounds": 53,
+      "real_rounds": 52,
+      "replay_committed": 321,
+      "real_committed": 322
+    },
+    {
+      "dataset": "mbpp",
+      "index": 2,
+      "output_tokens": 405,
+      "replay_rounds": 67,
+      "real_rounds": 67,
+      "replay_committed": 405,
+      "real_committed": 406
+    },
+    {
+      "dataset": "mbpp",
+      "index": 3,
+      "output_tokens": 315,
+      "replay_rounds": 66,
+      "real_rounds": 67,
+      "replay_committed": 315,
+      "real_committed": 316
+    },
+    {
+      "dataset": "mbpp",
+      "index": 4,
+      "output_tokens": 121,
+      "replay_rounds": 26,
+      "real_rounds": 26,
+      "replay_committed": 121,
+      "real_committed": 122
+    },
+    {
+      "dataset": "mbpp",
+      "index": 5,
+      "output_tokens": 249,
+      "replay_rounds": 41,
+      "real_rounds": 41,
+      "replay_committed": 249,
+      "real_committed": 250
+    },
+    {
+      "dataset": "mbpp",
+      "index": 6,
+      "output_tokens": 229,
+      "replay_rounds": 32,
+      "real_rounds": 32,
+      "replay_committed": 229,
+      "real_committed": 230
+    },
+    {
+      "dataset": "mbpp",
+      "index": 7,
+      "output_tokens": 322,
+      "replay_rounds": 75,
+      "real_rounds": 76,
+      "replay_committed": 322,
+      "real_committed": 323
+    },
+    {
+      "dataset": "mbpp",
+      "index": 8,
+      "output_tokens": 782,
+      "replay_rounds": 118,
+      "real_rounds": 117,
+      "replay_committed": 782,
+      "real_committed": 783
+    },
+    {
+      "dataset": "mbpp",
+      "index": 9,
+      "output_tokens": 189,
+      "replay_rounds": 32,
+      "real_rounds": 32,
+      "replay_committed": 189,
+      "real_committed": 190
+    },
+    {
+      "dataset": "mbpp",
+      "index": 10,
+      "output_tokens": 237,
+      "replay_rounds": 42,
+      "real_rounds": 42,
+      "replay_committed": 237,
+      "real_committed": 238
+    },
+    {
+      "dataset": "mbpp",
+      "index": 11,
+      "output_tokens": 848,
+      "replay_rounds": 109,
+      "real_rounds": 111,
+      "replay_committed": 848,
+      "real_committed": 849
+    },
+    {
+      "dataset": "mbpp",
+      "index": 12,
+      "output_tokens": 638,
+      "replay_rounds": 111,
+      "real_rounds": 103,
+      "replay_committed": 638,
+      "real_committed": 639
+    },
+    {
+      "dataset": "mbpp",
+      "index": 13,
+      "output_tokens": 202,
+      "replay_rounds": 30,
+      "real_rounds": 30,
+      "replay_committed": 202,
+      "real_committed": 203
+    },
+    {
+      "dataset": "mbpp",
+      "index": 14,
+      "output_tokens": 515,
+      "replay_rounds": 114,
+      "real_rounds": 116,
+      "replay_committed": 515,
+      "real_committed": 516
+    },
+    {
+      "dataset": "mbpp",
+      "index": 15,
+      "output_tokens": 198,
+      "replay_rounds": 30,
+      "real_rounds": 30,
+      "replay_committed": 198,
+      "real_committed": 199
+    },
+    {
+      "dataset": "mbpp",
+      "index": 16,
+      "output_tokens": 217,
+      "replay_rounds": 38,
+      "real_rounds": 38,
+      "replay_committed": 217,
+      "real_committed": 218
+    },
+    {
+      "dataset": "mbpp",
+      "index": 17,
+      "output_tokens": 186,
+      "replay_rounds": 29,
+      "real_rounds": 27,
+      "replay_committed": 186,
+      "real_committed": 187
+    },
+    {
+      "dataset": "mbpp",
+      "index": 18,
+      "output_tokens": 671,
+      "replay_rounds": 125,
+      "real_rounds": 124,
+      "replay_committed": 671,
+      "real_committed": 672
+    },
+    {
+      "dataset": "mbpp",
+      "index": 19,
+      "output_tokens": 355,
+      "replay_rounds": 49,
+      "real_rounds": 48,
+      "replay_committed": 355,
+      "real_committed": 356
+    },
+    {
+      "dataset": "mbpp",
+      "index": 20,
+      "output_tokens": 336,
+      "replay_rounds": 57,
+      "real_rounds": 57,
+      "replay_committed": 336,
+      "real_committed": 337
+    },
+    {
+      "dataset": "mbpp",
+      "index": 21,
+      "output_tokens": 309,
+      "replay_rounds": 47,
+      "real_rounds": 49,
+      "replay_committed": 309,
+      "real_committed": 310
+    },
+    {
+      "dataset": "mbpp",
+      "index": 22,
+      "output_tokens": 229,
+      "replay_rounds": 28,
+      "real_rounds": 27,
+      "replay_committed": 229,
+      "real_committed": 230
+    },
+    {
+      "dataset": "mbpp",
+      "index": 23,
+      "output_tokens": 471,
+      "replay_rounds": 77,
+      "real_rounds": 75,
+      "replay_committed": 471,
+      "real_committed": 472
+    },
+    {
+      "dataset": "mbpp",
+      "index": 24,
+      "output_tokens": 607,
+      "replay_rounds": 155,
+      "real_rounds": 157,
+      "replay_committed": 607,
+      "real_committed": 608
+    },
+    {
+      "dataset": "mbpp",
+      "index": 25,
+      "output_tokens": 332,
+      "replay_rounds": 41,
+      "real_rounds": 45,
+      "replay_committed": 332,
+      "real_committed": 333
+    },
+    {
+      "dataset": "mbpp",
+      "index": 26,
+      "output_tokens": 209,
+      "replay_rounds": 35,
+      "real_rounds": 32,
+      "replay_committed": 209,
+      "real_committed": 210
+    },
+    {
+      "dataset": "mbpp",
+      "index": 27,
+      "output_tokens": 181,
+      "replay_rounds": 35,
+      "real_rounds": 35,
+      "replay_committed": 181,
+      "real_committed": 182
+    },
+    {
+      "dataset": "mbpp",
+      "index": 28,
+      "output_tokens": 357,
+      "replay_rounds": 50,
+      "real_rounds": 49,
+      "replay_committed": 357,
+      "real_committed": 358
+    },
+    {
+      "dataset": "mbpp",
+      "index": 29,
+      "output_tokens": 225,
+      "replay_rounds": 34,
+      "real_rounds": 35,
+      "replay_committed": 224,
+      "real_committed": 224
+    },
+    {
+      "dataset": "mbpp",
+      "index": 30,
+      "output_tokens": 300,
+      "replay_rounds": 65,
+      "real_rounds": 65,
+      "replay_committed": 300,
+      "real_committed": 301
+    },
+    {
+      "dataset": "mbpp",
+      "index": 31,
+      "output_tokens": 482,
+      "replay_rounds": 73,
+      "real_rounds": 74,
+      "replay_committed": 482,
+      "real_committed": 483
+    },
+    {
+      "dataset": "mbpp",
+      "index": 32,
+      "output_tokens": 189,
+      "replay_rounds": 29,
+      "real_rounds": 29,
+      "replay_committed": 189,
+      "real_committed": 190
+    },
+    {
+      "dataset": "mbpp",
+      "index": 33,
+      "output_tokens": 354,
+      "replay_rounds": 56,
+      "real_rounds": 55,
+      "replay_committed": 354,
+      "real_committed": 355
+    },
+    {
+      "dataset": "mbpp",
+      "index": 34,
+      "output_tokens": 289,
+      "replay_rounds": 50,
+      "real_rounds": 50,
+      "replay_committed": 289,
+      "real_committed": 290
+    },
+    {
+      "dataset": "mbpp",
+      "index": 35,
+      "output_tokens": 223,
+      "replay_rounds": 33,
+      "real_rounds": 33,
+      "replay_committed": 223,
+      "real_committed": 224
+    },
+    {
+      "dataset": "mbpp",
+      "index": 36,
+      "output_tokens": 466,
+      "replay_rounds": 80,
+      "real_rounds": 80,
+      "replay_committed": 466,
+      "real_committed": 467
+    },
+    {
+      "dataset": "mbpp",
+      "index": 37,
+      "output_tokens": 182,
+      "replay_rounds": 31,
+      "real_rounds": 31,
+      "replay_committed": 182,
+      "real_committed": 182
+    },
+    {
+      "dataset": "mbpp",
+      "index": 38,
+      "output_tokens": 260,
+      "replay_rounds": 51,
+      "real_rounds": 51,
+      "replay_committed": 260,
+      "real_committed": 261
+    },
+    {
+      "dataset": "mbpp",
+      "index": 39,
+      "output_tokens": 366,
+      "replay_rounds": 64,
+      "real_rounds": 63,
+      "replay_committed": 366,
+      "real_committed": 367
+    },
+    {
+      "dataset": "mbpp",
+      "index": 40,
+      "output_tokens": 173,
+      "replay_rounds": 33,
+      "real_rounds": 32,
+      "replay_committed": 172,
+      "real_committed": 172
+    },
+    {
+      "dataset": "mbpp",
+      "index": 41,
+      "output_tokens": 236,
+      "replay_rounds": 36,
+      "real_rounds": 36,
+      "replay_committed": 236,
+      "real_committed": 237
+    },
+    {
+      "dataset": "mbpp",
+      "index": 42,
+      "output_tokens": 210,
+      "replay_rounds": 33,
+      "real_rounds": 32,
+      "replay_committed": 210,
+      "real_committed": 211
+    },
+    {
+      "dataset": "mbpp",
+      "index": 43,
+      "output_tokens": 331,
+      "replay_rounds": 48,
+      "real_rounds": 48,
+      "replay_committed": 331,
+      "real_committed": 332
+    },
+    {
+      "dataset": "mbpp",
+      "index": 44,
+      "output_tokens": 257,
+      "replay_rounds": 41,
+      "real_rounds": 41,
+      "replay_committed": 257,
+      "real_committed": 258
+    },
+    {
+      "dataset": "mbpp",
+      "index": 45,
+      "output_tokens": 213,
+      "replay_rounds": 38,
+      "real_rounds": 37,
+      "replay_committed": 213,
+      "real_committed": 214
+    },
+    {
+      "dataset": "mbpp",
+      "index": 46,
+      "output_tokens": 248,
+      "replay_rounds": 34,
+      "real_rounds": 34,
+      "replay_committed": 248,
+      "real_committed": 249
+    },
+    {
+      "dataset": "mbpp",
+      "index": 47,
+      "output_tokens": 315,
+      "replay_rounds": 52,
+      "real_rounds": 52,
+      "replay_committed": 315,
+      "real_committed": 316
+    },
+    {
+      "dataset": "mbpp",
+      "index": 48,
+      "output_tokens": 218,
+      "replay_rounds": 32,
+      "real_rounds": 32,
+      "replay_committed": 218,
+      "real_committed": 219
+    },
+    {
+      "dataset": "mbpp",
+      "index": 49,
+      "output_tokens": 221,
+      "replay_rounds": 50,
+      "real_rounds": 49,
+      "replay_committed": 221,
+      "real_committed": 222
+    },
+    {
+      "dataset": "mbpp",
+      "index": 50,
+      "output_tokens": 743,
+      "replay_rounds": 128,
+      "real_rounds": 130,
+      "replay_committed": 743,
+      "real_committed": 744
+    },
+    {
+      "dataset": "mbpp",
+      "index": 51,
+      "output_tokens": 215,
+      "replay_rounds": 41,
+      "real_rounds": 40,
+      "replay_committed": 215,
+      "real_committed": 216
+    },
+    {
+      "dataset": "mbpp",
+      "index": 52,
+      "output_tokens": 148,
+      "replay_rounds": 30,
+      "real_rounds": 30,
+      "replay_committed": 148,
+      "real_committed": 149
+    },
+    {
+      "dataset": "mbpp",
+      "index": 53,
+      "output_tokens": 208,
+      "replay_rounds": 37,
+      "real_rounds": 37,
+      "replay_committed": 208,
+      "real_committed": 209
+    },
+    {
+      "dataset": "mbpp",
+      "index": 54,
+      "output_tokens": 239,
+      "replay_rounds": 39,
+      "real_rounds": 38,
+      "replay_committed": 239,
+      "real_committed": 240
+    },
+    {
+      "dataset": "mbpp",
+      "index": 55,
+      "output_tokens": 478,
+      "replay_rounds": 98,
+      "real_rounds": 99,
+      "replay_committed": 478,
+      "real_committed": 479
+    },
+    {
+      "dataset": "mbpp",
+      "index": 56,
+      "output_tokens": 341,
+      "replay_rounds": 84,
+      "real_rounds": 84,
+      "replay_committed": 341,
+      "real_committed": 342
+    },
+    {
+      "dataset": "mbpp",
+      "index": 57,
+      "output_tokens": 398,
+      "replay_rounds": 72,
+      "real_rounds": 72,
+      "replay_committed": 398,
+      "real_committed": 399
+    },
+    {
+      "dataset": "mbpp",
+      "index": 58,
+      "output_tokens": 222,
+      "replay_rounds": 45,
+      "real_rounds": 45,
+      "replay_committed": 222,
+      "real_committed": 223
+    },
+    {
+      "dataset": "mbpp",
+      "index": 59,
+      "output_tokens": 193,
+      "replay_rounds": 39,
+      "real_rounds": 37,
+      "replay_committed": 193,
+      "real_committed": 194
+    },
+    {
+      "dataset": "mbpp",
+      "index": 60,
+      "output_tokens": 358,
+      "replay_rounds": 74,
+      "real_rounds": 74,
+      "replay_committed": 358,
+      "real_committed": 359
+    },
+    {
+      "dataset": "mbpp",
+      "index": 61,
+      "output_tokens": 196,
+      "replay_rounds": 39,
+      "real_rounds": 39,
+      "replay_committed": 196,
+      "real_committed": 197
+    },
+    {
+      "dataset": "mbpp",
+      "index": 62,
+      "output_tokens": 403,
+      "replay_rounds": 69,
+      "real_rounds": 69,
+      "replay_committed": 403,
+      "real_committed": 404
+    },
+    {
+      "dataset": "mbpp",
+      "index": 63,
+      "output_tokens": 335,
+      "replay_rounds": 55,
+      "real_rounds": 56,
+      "replay_committed": 335,
+      "real_committed": 336
+    }
+  ],
+  "passed": true
+}

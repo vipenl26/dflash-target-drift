@@ -1,0 +1,9 @@
+{
+  "type": "linear",
+  "bias": 0.0,
+  "weights": {
+    "omega": 1.0,
+    "gap": -0.01
+  },
+  "note": "POST-HOC control of vd-v1 D3 (not pre-registered): rank by omega first, then by the lower gap. Chosen after D2, because ranking by omega gave a value_k8 ratio of x1.054 offline (judges A_v, B_v: x1.08 to x1.10). See scripts/vd_v1_d3_omega_rank.py."
+}

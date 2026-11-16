@@ -1,0 +1,119 @@
+{
+  "run_name": "mdpd-v1-full-s17-r01",
+  "selected_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r01/base-zero-adapter",
+  "jobs": [
+    {
+      "name": "gpu-smoke",
+      "status": "complete",
+      "started_utc": "2026-10-16T22:02:18.420923+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_training.py",
+        "--config",
+        "/home/vipen/Documents/viplol/target-drift/configs/mdpd-overnight.json",
+        "--smoke",
+        "--deadline-unix",
+        "1792188738.4209182"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r01/gpu-smoke.log",
+      "pid": 106379,
+      "returncode": 0,
+      "finished_utc": "2026-10-16T22:02:30.156351+00:00"
+    },
+    {
+      "name": "training",
+      "status": "failed",
+      "started_utc": "2026-10-16T22:02:30.156927+00:00",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_training.py",
+        "--config",
+        "/home/vipen/Documents/viplol/target-drift/configs/mdpd-overnight.json",
+        "--deadline-unix",
+        "1792211538.4123554"
+      ],
+      "log": "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r01/training.log",
+      "pid": 106407,
+      "returncode": -15,
+      "finished_utc": "2026-10-16T22:07:55.515837+00:00"
+    },
+    {
+      "name": "distribution-drift",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-speed-r0",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-speed-r0",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-speed-r1",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-speed-r1",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-speed-r2",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-speed-r2",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-functional",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-functional",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "base-quality",
+      "status": "skipped-deadline-or-stop"
+    },
+    {
+      "name": "adapted-quality",
+      "status": "skipped-deadline-or-stop"
+    }
+  ],
+  "training": {
+    "stage": "collecting",
+    "run_name": "mdpd-v1-full-s17-r01",
+    "pid": 106407,
+    "step": 0,
+    "cycle": 0,
+    "updated_utc": "2026-10-16T22:07:54.049511+00:00",
+    "elapsed_seconds": 318.67416977882385,
+    "counters": {
+      "censored_blocks_excluded": 174,
+      "rollout_output_tokens": 10919,
+      "rollout_draft_proposals": 34665,
+      "rollout_prompts": 49,
+      "development_output_tokens": 3911,
+      "candidate_blocks_scored": 24,
+      "continuation_output_tokens": 327,
+      "continuation_pairs_checked": 1,
+      "continuation_pairs_passed": 1
+    },
+    "output": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r01",
+    "data": "/home/vipen/Documents/viplol/data/target-drift/mdpd-v1-full-s17-r01",
+    "best_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r01/base-zero-adapter",
+    "prompt_id": "gsm8k:train:3760",
+    "partition": "train",
+    "full_blocks": 24,
+    "checked_selected": 1
+  },
+  "quality_budget_certified": false,
+  "comparisons": {
+    "speed": {}
+  },
+  "note": "An overnight pilot. Measured drift and small quality checks do not establish a one-percentage-point quality bound."
+}

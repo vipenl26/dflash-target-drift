@@ -1,0 +1,1473 @@
+{
+  "gate": "speed",
+  "plan": "docs/overnight-2026-10-29-plan.md section 4 (Speed) and vd-v1 D4 protocol",
+  "status": "FINAL",
+  "status_reasons": [],
+  "run": {
+    "start": "2026-10-29 03:52:32 UTC (2026-10-29 09:22:32 IST)",
+    "end": "2026-10-29 05:18:06 UTC (2026-10-29 10:48:06 IST)",
+    "hours": 1.4259408462047576,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "host": "prajna.iiit.ac.in",
+    "settings": {
+      "sets": [
+        "gsm8k",
+        "math500",
+        "humaneval",
+        "mbpp",
+        "mt-bench"
+      ],
+      "samples": 32,
+      "limit": null,
+      "passes": 3,
+      "ar_passes": 1,
+      "seed": 0,
+      "max_new_tokens": 2048,
+      "warmup_tokens": 2048,
+      "block_size": 16,
+      "temperature": 0.0,
+      "enable_thinking": false,
+      "stop_token_ids": [
+        151645
+      ],
+      "attention_implementation": "sdpa",
+      "dtype": "bfloat16",
+      "arms": [
+        "ar",
+        "strict",
+        "hook-strict",
+        "delta-4",
+        "auf-strict",
+        "auf-delta4"
+      ],
+      "ar_history_arm": "strict",
+      "order": "pass > shuffled prompts > turn > DFlash arms (latin_squares: Williams or Latin) > ar",
+      "selection": "random.seed(0) + official _limit_dataset, first --limit",
+      "warmup": [
+        {
+          "set": "gsm8k",
+          "line": 0,
+          "input_hash": "d232a94346cd3f16fe170c8d95919dd814b533d0971a5da963d2928f1d916c88"
+        },
+        {
+          "set": "mbpp",
+          "line": 0,
+          "input_hash": "c9b6804f5935d0cf030cfd78e0e88523888d2e6481416c815f6fde91137eb9ff"
+        },
+        {
+          "set": "mt-bench",
+          "line": 0,
+          "input_hash": "8af8008f66720cb0ef097241144136348593c7fe8611c5dc17d515b960b9ba47"
+        }
+      ],
+      "b2_spec": [
+        {
+          "name": "auf-strict",
+          "rule": "strict",
+          "reference": null,
+          "post_answer": false,
+          "target_adapter": null,
+          "target_checkpoint": null,
+          "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+          "gate": null,
+          "post_hoc": true,
+          "stack": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+          "compare_with": [
+            "strict",
+            "delta-4",
+            "hook-strict"
+          ],
+          "drafter_identity": {
+            "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+            "sha256": {
+              "model.safetensors": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+            }
+          }
+        },
+        {
+          "name": "auf-delta4",
+          "rule": "delta-4-k1-m2-ledger",
+          "reference": null,
+          "post_answer": false,
+          "target_adapter": null,
+          "target_checkpoint": null,
+          "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+          "gate": null,
+          "post_hoc": true,
+          "stack": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+          "compare_with": [
+            "strict",
+            "delta-4"
+          ],
+          "drafter_identity": {
+            "path": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+            "sha256": {
+              "model.safetensors": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+            }
+          }
+        }
+      ]
+    },
+    "calls": 3072,
+    "scheduled": 3072,
+    "complete_prompts": 160,
+    "prompts": 160
+  },
+  "arms": [
+    "strict",
+    "hook-strict",
+    "delta-4",
+    "auf-strict",
+    "auf-delta4"
+  ],
+  "candidates": {},
+  "spec": [
+    {
+      "name": "auf-strict",
+      "rule": "strict",
+      "reference": null,
+      "post_answer": false,
+      "target_adapter": null,
+      "target_checkpoint": null,
+      "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+      "gate": null,
+      "post_hoc": true,
+      "stack": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+      "compare_with": [
+        "strict",
+        "delta-4",
+        "hook-strict"
+      ]
+    },
+    {
+      "name": "auf-delta4",
+      "rule": "delta-4-k1-m2-ledger",
+      "reference": null,
+      "post_answer": false,
+      "target_adapter": null,
+      "target_checkpoint": null,
+      "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+      "gate": null,
+      "post_hoc": true,
+      "stack": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+      "compare_with": [
+        "strict",
+        "delta-4"
+      ]
+    }
+  ],
+  "primary_delta4_vs_strict": {
+    "num": "delta-4",
+    "den": "strict",
+    "kind": "throughput",
+    "prompts": 160,
+    "ratio": 1.0838427745426755,
+    "ci": [
+      1.0574744940357317,
+      1.1117304713513867
+    ],
+    "per_set": {
+      "gsm8k": {
+        "prompts": 32,
+        "ratio": 1.1138011413569244,
+        "ci": [
+          1.0746463986065264,
+          1.1579335220029208
+        ]
+      },
+      "math500": {
+        "prompts": 32,
+        "ratio": 1.1155452029133985,
+        "ci": [
+          1.0767635659097348,
+          1.1586149773856078
+        ]
+      },
+      "humaneval": {
+        "prompts": 32,
+        "ratio": 1.1397514034625928,
+        "ci": [
+          1.0888543583324315,
+          1.1993149434849937
+        ]
+      },
+      "mbpp": {
+        "prompts": 32,
+        "ratio": 1.13870044041016,
+        "ci": [
+          1.0931704733060703,
+          1.184355139247894
+        ]
+      },
+      "mt-bench": {
+        "prompts": 32,
+        "ratio": 1.0551963673539937,
+        "ci": [
+          1.0100274856521823,
+          1.0968056683715823
+        ]
+      }
+    }
+  },
+  "hook_overhead": {
+    "num": "hook-strict",
+    "den": "strict",
+    "kind": "throughput",
+    "prompts": 160,
+    "ratio": 0.9950095938796133,
+    "ci": [
+      0.9942145890381455,
+      0.9957703855460744
+    ],
+    "per_set": {
+      "gsm8k": {
+        "prompts": 32,
+        "ratio": 0.9935432672517082,
+        "ci": [
+          0.9923482005673167,
+          0.9947652843062864
+        ]
+      },
+      "math500": {
+        "prompts": 32,
+        "ratio": 0.9949843865601758,
+        "ci": [
+          0.9930603304844791,
+          0.9964451698675547
+        ]
+      },
+      "humaneval": {
+        "prompts": 32,
+        "ratio": 0.9947306413629184,
+        "ci": [
+          0.9939606718403279,
+          0.995646792300982
+        ]
+      },
+      "mbpp": {
+        "prompts": 32,
+        "ratio": 0.9938879669043993,
+        "ci": [
+          0.9923430750810539,
+          0.9951982715201321
+        ]
+      },
+      "mt-bench": {
+        "prompts": 32,
+        "ratio": 0.9955930495084048,
+        "ci": [
+          0.9942164373881945,
+          0.9968610879852947
+        ]
+      }
+    }
+  },
+  "vs_strict": {
+    "hook-strict": {
+      "num": "hook-strict",
+      "den": "strict",
+      "kind": "throughput",
+      "prompts": 160,
+      "ratio": 0.9950095938796133,
+      "ci": [
+        0.9942145890381455,
+        0.9957703855460744
+      ],
+      "per_set": {
+        "gsm8k": {
+          "prompts": 32,
+          "ratio": 0.9935432672517082,
+          "ci": [
+            0.9923482005673167,
+            0.9947652843062864
+          ]
+        },
+        "math500": {
+          "prompts": 32,
+          "ratio": 0.9949843865601758,
+          "ci": [
+            0.9930603304844791,
+            0.9964451698675547
+          ]
+        },
+        "humaneval": {
+          "prompts": 32,
+          "ratio": 0.9947306413629184,
+          "ci": [
+            0.9939606718403279,
+            0.995646792300982
+          ]
+        },
+        "mbpp": {
+          "prompts": 32,
+          "ratio": 0.9938879669043993,
+          "ci": [
+            0.9923430750810539,
+            0.9951982715201321
+          ]
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "ratio": 0.9955930495084048,
+          "ci": [
+            0.9942164373881945,
+            0.9968610879852947
+          ]
+        }
+      }
+    },
+    "delta-4": {
+      "num": "delta-4",
+      "den": "strict",
+      "kind": "throughput",
+      "prompts": 160,
+      "ratio": 1.0838427745426755,
+      "ci": [
+        1.0574744940357317,
+        1.1117304713513867
+      ],
+      "per_set": {
+        "gsm8k": {
+          "prompts": 32,
+          "ratio": 1.1138011413569244,
+          "ci": [
+            1.0746463986065264,
+            1.1579335220029208
+          ]
+        },
+        "math500": {
+          "prompts": 32,
+          "ratio": 1.1155452029133985,
+          "ci": [
+            1.0767635659097348,
+            1.1586149773856078
+          ]
+        },
+        "humaneval": {
+          "prompts": 32,
+          "ratio": 1.1397514034625928,
+          "ci": [
+            1.0888543583324315,
+            1.1993149434849937
+          ]
+        },
+        "mbpp": {
+          "prompts": 32,
+          "ratio": 1.13870044041016,
+          "ci": [
+            1.0931704733060703,
+            1.184355139247894
+          ]
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "ratio": 1.0551963673539937,
+          "ci": [
+            1.0100274856521823,
+            1.0968056683715823
+          ]
+        }
+      }
+    },
+    "auf-strict": {
+      "num": "auf-strict",
+      "den": "strict",
+      "kind": "throughput",
+      "prompts": 160,
+      "ratio": 1.0349669426900736,
+      "ci": [
+        1.0287823207094744,
+        1.0413076715487148
+      ],
+      "per_set": {
+        "gsm8k": {
+          "prompts": 32,
+          "ratio": 1.0870154759334736,
+          "ci": [
+            1.065030463240133,
+            1.1125920673278475
+          ]
+        },
+        "math500": {
+          "prompts": 32,
+          "ratio": 1.0357176917919853,
+          "ci": [
+            1.022320942746245,
+            1.048336076073081
+          ]
+        },
+        "humaneval": {
+          "prompts": 32,
+          "ratio": 1.0268101076826077,
+          "ci": [
+            1.0116083097519284,
+            1.0418768211833653
+          ]
+        },
+        "mbpp": {
+          "prompts": 32,
+          "ratio": 1.0405112484866141,
+          "ci": [
+            1.021879172203857,
+            1.0589350204162469
+          ]
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "ratio": 1.0266261278347766,
+          "ci": [
+            1.0180495894885926,
+            1.035550466023781
+          ]
+        }
+      }
+    },
+    "auf-delta4": {
+      "num": "auf-delta4",
+      "den": "strict",
+      "kind": "throughput",
+      "prompts": 160,
+      "ratio": 1.1411722929183945,
+      "ci": [
+        1.104917943089722,
+        1.1775425514043194
+      ],
+      "per_set": {
+        "gsm8k": {
+          "prompts": 32,
+          "ratio": 1.276811739465949,
+          "ci": [
+            1.2313951031112254,
+            1.3278630846003951
+          ]
+        },
+        "math500": {
+          "prompts": 32,
+          "ratio": 1.155931673084662,
+          "ci": [
+            1.1080687529726445,
+            1.20545514862372
+          ]
+        },
+        "humaneval": {
+          "prompts": 32,
+          "ratio": 1.2378104001063523,
+          "ci": [
+            1.1495952516316708,
+            1.3332082752477206
+          ]
+        },
+        "mbpp": {
+          "prompts": 32,
+          "ratio": 1.1821488411024297,
+          "ci": [
+            1.1301017115530747,
+            1.2399582439347223
+          ]
+        },
+        "mt-bench": {
+          "prompts": 32,
+          "ratio": 1.1230673293955755,
+          "ci": [
+            1.0902031976346658,
+            1.1621804219754963
+          ]
+        }
+      }
+    }
+  },
+  "contamination": {
+    "calls": 0,
+    "prompts": 0,
+    "reasons": {},
+    "examples": []
+  },
+  "checks": {
+    "identity": {
+      "compared": 576,
+      "equal": 576,
+      "mismatches": []
+    },
+    "fullset": {
+      "strict/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "strict/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "strict/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "strict/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "delta-4/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "delta-4/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "delta-4/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "delta-4/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-strict/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-strict/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-strict/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-strict/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-delta4/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-delta4/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-delta4/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      },
+      "auf-delta4/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96,
+        "first_difference_positions": []
+      }
+    }
+  },
+  "gpu_before_after": [
+    {
+      "time_utc": "2026-10-29 03:50:51 UTC",
+      "time_ist": "2026-10-29 09:20:51 IST",
+      "compute_processes": [],
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 %, 0 MiB, 97887 MiB",
+      "returncode": 0,
+      "label": "before"
+    },
+    {
+      "time_utc": "2026-10-29 05:18:07 UTC",
+      "time_ist": "2026-10-29 10:48:07 IST",
+      "compute_processes": [],
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 23 %, 0 MiB, 97887 MiB",
+      "returncode": 0,
+      "label": "after"
+    }
+  ],
+  "report_json": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/target-drift/results/overnight-1029/b2/speed-report.json",
+  "note": "Throughput = sum tokens / sum time over prompts (MT-Bench: both turns), median over passes. Only an uncontaminated (FINAL) run counts as a speed result.",
+  "time_utc": "2026-10-29 05:18:10 UTC",
+  "time_ist": "2026-10-29 10:48:10 IST",
+  "post_hoc": {
+    "arm": "STACK",
+    "plan": "docs/overnight-2026-10-29-plan.md section 8 (post-hoc addendum, no gate)",
+    "post_hoc": true,
+    "gate": null,
+    "rows": [
+      {
+        "candidate": "auf-strict",
+        "reference": "strict",
+        "post_hoc": true,
+        "gate": null,
+        "rule": "strict",
+        "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "throughput_vs_reference": {
+          "num": "auf-strict",
+          "den": "strict",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 1.0349669426900736,
+          "ci": [
+            1.0287823207094744,
+            1.0413076715487148
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0870154759334736,
+              "ci": [
+                1.065030463240133,
+                1.1125920673278475
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0357176917919853,
+              "ci": [
+                1.022320942746245,
+                1.048336076073081
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0268101076826077,
+              "ci": [
+                1.0116083097519284,
+                1.0418768211833653
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0405112484866141,
+              "ci": [
+                1.021879172203857,
+                1.0589350204162469
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0266261278347766,
+              "ci": [
+                1.0180495894885926,
+                1.035550466023781
+              ]
+            }
+          }
+        },
+        "wall_time_vs_reference": {
+          "num": "auf-strict",
+          "den": "strict",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.9662144352174303,
+          "ci": [
+            0.9603309639625746,
+            0.9720229244517218
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9199501038761669,
+              "ci": [
+                0.8988020222485539,
+                0.938940278720826
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9655140661639303,
+              "ci": [
+                0.9538925758864678,
+                0.9781664037066137
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9738899067295753,
+              "ci": [
+                0.9598063606657524,
+                0.9885248968014217
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9610660158210339,
+              "ci": [
+                0.9443450077064062,
+                0.9785892766999437
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9740644358127406,
+              "ci": [
+                0.9656699821107955,
+                0.9822704221146584
+              ]
+            }
+          }
+        },
+        "length_vs_reference": {
+          "num": "auf-strict",
+          "den": "strict",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "candidate": "auf-strict",
+        "reference": "delta-4",
+        "post_hoc": true,
+        "gate": null,
+        "rule": "strict",
+        "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "throughput_vs_reference": {
+          "num": "auf-strict",
+          "den": "delta-4",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 0.9549050535736376,
+          "ci": [
+            0.9303713532416337,
+            0.979066241723806
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9759511241020831,
+              "ci": [
+                0.932508983816983,
+                1.0195786816773151
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.928440810006683,
+              "ci": [
+                0.8943440289633406,
+                0.9654178776955848
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9009070790026081,
+              "ci": [
+                0.8554598612010887,
+                0.9441959231050063
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9137708316963695,
+              "ci": [
+                0.875900685971382,
+                0.9543709493829504
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9729242438629127,
+              "ci": [
+                0.9338099447991658,
+                1.0184008902252888
+              ]
+            }
+          }
+        },
+        "wall_time_vs_reference": {
+          "num": "auf-strict",
+          "den": "delta-4",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 1.0752103039259908,
+          "ci": [
+            1.0248023508238764,
+            1.1322243893073707
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9038111129895573,
+              "ci": [
+                0.7318872105736237,
+                1.0880147775653373
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.1214939948727582,
+              "ci": [
+                1.0402297556623092,
+                1.2351903436161566
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.2709916469060198,
+              "ci": [
+                1.0674054853227615,
+                1.5919628648925506
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1244478319129165,
+              "ci": [
+                1.048321083226512,
+                1.203369057133391
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0367114481038862,
+              "ci": [
+                0.978280960543342,
+                1.1053681758962308
+              ]
+            }
+          }
+        },
+        "length_vs_reference": {
+          "num": "auf-strict",
+          "den": "delta-4",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.0267237528733755,
+          "ci": [
+            0.9715367074042447,
+            1.0897272615707045
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.8820754716981132,
+              "ci": [
+                0.7167033338843734,
+                1.0396936660616172
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0412407930172944,
+              "ci": [
+                0.9642269239269494,
+                1.1339174574837207
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.1450453720508167,
+              "ci": [
+                0.9676669515699019,
+                1.4380818596511817
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0274876305662453,
+              "ci": [
+                0.9746246037711186,
+                1.084913002646233
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0086417017504985,
+              "ci": [
+                0.9425194513005977,
+                1.0912880055780156
+              ]
+            }
+          }
+        }
+      },
+      {
+        "candidate": "auf-strict",
+        "reference": "hook-strict",
+        "post_hoc": true,
+        "gate": null,
+        "rule": "strict",
+        "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "throughput_vs_reference": {
+          "num": "auf-strict",
+          "den": "hook-strict",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 1.0401577523033358,
+          "ci": [
+            1.0340360470993486,
+            1.0464286766524753
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0940796558768133,
+              "ci": [
+                1.0725893431858018,
+                1.1190569079889419
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0409386376128285,
+              "ci": [
+                1.0271174660886058,
+                1.0541640647155681
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0322493999739828,
+              "ci": [
+                1.0169373673329354,
+                1.0474028837864227
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0469099970366171,
+              "ci": [
+                1.0277369559448866,
+                1.0658064790061486
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.031170444933997,
+              "ci": [
+                1.0232871962890018,
+                1.0397185696999987
+              ]
+            }
+          }
+        },
+        "wall_time_vs_reference": {
+          "num": "auf-strict",
+          "den": "hook-strict",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.9613926327863153,
+          "ci": [
+            0.9556313032549156,
+            0.9670842740979023
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9140102319136751,
+              "ci": [
+                0.8936096036424972,
+                0.9323232664626147
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9606714208373391,
+              "ci": [
+                0.9486189422306136,
+                0.9735984763391076
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9687581315379831,
+              "ci": [
+                0.9547424543987225,
+                0.9833447291108538
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9551919485252787,
+              "ci": [
+                0.9382566344851558,
+                0.9730116197490029
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9697717820684901,
+              "ci": [
+                0.9617987301014368,
+                0.9772427561175341
+              ]
+            }
+          }
+        },
+        "length_vs_reference": {
+          "num": "auf-strict",
+          "den": "hook-strict",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "note": "same decoder path as the candidate (admission hook, strict rule): no hook overhead"
+      },
+      {
+        "candidate": "auf-delta4",
+        "reference": "strict",
+        "post_hoc": true,
+        "gate": null,
+        "rule": "delta-4-k1-m2-ledger",
+        "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "throughput_vs_reference": {
+          "num": "auf-delta4",
+          "den": "strict",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 1.1411722929183945,
+          "ci": [
+            1.104917943089722,
+            1.1775425514043194
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.276811739465949,
+              "ci": [
+                1.2313951031112254,
+                1.3278630846003951
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.155931673084662,
+              "ci": [
+                1.1080687529726445,
+                1.20545514862372
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.2378104001063523,
+              "ci": [
+                1.1495952516316708,
+                1.3332082752477206
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1821488411024297,
+              "ci": [
+                1.1301017115530747,
+                1.2399582439347223
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.1230673293955755,
+              "ci": [
+                1.0902031976346658,
+                1.1621804219754963
+              ]
+            }
+          }
+        },
+        "wall_time_vs_reference": {
+          "num": "auf-delta4",
+          "den": "strict",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.8433486343735908,
+          "ci": [
+            0.7972155277567002,
+            0.8890217053516904
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.7349555196376583,
+              "ci": [
+                0.6735039654791513,
+                0.796402741536189
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.8040147382666368,
+              "ci": [
+                0.6852567228685734,
+                0.9306405443631578
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.7568639896027209,
+              "ci": [
+                0.6803693675814654,
+                0.8429901818894291
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.8161358146668777,
+              "ci": [
+                0.7623127642687674,
+                0.8746209888477785
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.91151188718689,
+              "ci": [
+                0.8473224762868826,
+                0.9783361394793101
+              ]
+            }
+          }
+        },
+        "length_vs_reference": {
+          "num": "auf-delta4",
+          "den": "strict",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 0.9624060948177072,
+          "ci": [
+            0.908067544501429,
+            1.0140773833443144
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.938399835458659,
+              "ci": [
+                0.8687140195172334,
+                1.0051386769623443
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9293861015892801,
+              "ci": [
+                0.7968274040693863,
+                1.0683101516840565
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9368541177962341,
+              "ci": [
+                0.8636619084827122,
+                1.0023728918439203
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9647940074906367,
+              "ci": [
+                0.9058038675457102,
+                1.0308773523981896
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0236892208553017,
+              "ci": [
+                0.9655813744310769,
+                1.0833752358469968
+              ]
+            }
+          }
+        }
+      },
+      {
+        "candidate": "auf-delta4",
+        "reference": "delta-4",
+        "post_hoc": true,
+        "gate": null,
+        "rule": "delta-4-k1-m2-ledger",
+        "drafter": "/data/group_ravi/users/pratyush.jena/misc/flowdrift/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+        "throughput_vs_reference": {
+          "num": "auf-delta4",
+          "den": "delta-4",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 1.0528946815186446,
+          "ci": [
+            1.014016391291644,
+            1.0939421906867912
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.1463552083547262,
+              "ci": [
+                1.1005991967676851,
+                1.1918443356621315
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0362033470860605,
+              "ci": [
+                0.983016184036579,
+                1.0980254567496848
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0860354252215474,
+              "ci": [
+                1.0208855266788903,
+                1.1690935389842507
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0381561288205172,
+              "ci": [
+                0.9850138914668956,
+                1.0960006973495027
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0643206934191545,
+              "ci": [
+                1.0190170567549028,
+                1.1195740987544052
+              ]
+            }
+          }
+        },
+        "wall_time_vs_reference": {
+          "num": "auf-delta4",
+          "den": "delta-4",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.9384843658192117,
+          "ci": [
+            0.8792080641299633,
+            0.996643883610884
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.7220619503195855,
+              "ci": [
+                0.5651533727055142,
+                0.8783064289411396
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9339042613203425,
+              "ci": [
+                0.7756084094489091,
+                1.126475022709591
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9877582691655692,
+              "ci": [
+                0.8776097471235852,
+                1.1746884256910834
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.954879407076593,
+              "ci": [
+                0.8848873618941389,
+                1.0237111467396285
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9701358285819748,
+              "ci": [
+                0.903396154155501,
+                1.0364118791816208
+              ]
+            }
+          }
+        },
+        "length_vs_reference": {
+          "num": "auf-delta4",
+          "den": "delta-4",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 0.9881251974594459,
+          "ci": [
+            0.9137265687378231,
+            1.068163669543116
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.8277394775036284,
+              "ci": [
+                0.644957566644526,
+                0.9900189184172962
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9677147214380739,
+              "ci": [
+                0.8125383563878763,
+                1.1472713316727852
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0727404718693285,
+              "ci": [
+                0.9148946101638251,
+                1.3584589393701623
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9913139087410665,
+              "ci": [
+                0.9465689823775814,
+                1.0376817055184444
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0325356377871335,
+              "ci": [
+                0.9717339600945908,
+                1.102471087704005
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "note": "Post-hoc measurement (written after the G-R full sets). Not a gate. Status and contamination are those of the whole run (above)."
+  }
+}

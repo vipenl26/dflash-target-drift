@@ -1,0 +1,80 @@
+{
+  "rule": {
+    "regressions": 0,
+    "correct_at_least_reference": true,
+    "drift_limit": 0.0057,
+    "objective": "max tokens_per_round_ratio over all prompts"
+  },
+  "candidates": [
+    {
+      "path": "results/levers-v1/sld-v1-r1/paired-eval.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-r1/adapter",
+      "name": "sld-v1-r1",
+      "tokens_per_round_ratio": 1.0559731337316653,
+      "code": 1.1097222758726693,
+      "math": 1.036306097296243,
+      "general": 0.9920718274306737,
+      "correct": 24,
+      "ref_correct": 22,
+      "regressions": 0,
+      "drift_mean_kl": 0.0028641526590330573,
+      "eligible": true
+    },
+    {
+      "path": "results/levers-v1/sld-v1-pref-narrow/paired-eval.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-narrow/adapter",
+      "name": "sld-v1-pref-narrow",
+      "tokens_per_round_ratio": 1.0554260081602305,
+      "code": 1.0843001950766387,
+      "math": 1.030703096219779,
+      "general": 1.0469343975382301,
+      "correct": 24,
+      "ref_correct": 22,
+      "regressions": 0,
+      "drift_mean_kl": 0.004459189378842469,
+      "eligible": true
+    },
+    {
+      "path": "results/levers-v1/sld-v1-pref-mid/paired-eval.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-mid/adapter",
+      "name": "sld-v1-pref-mid",
+      "tokens_per_round_ratio": 1.0661677909028928,
+      "code": 1.1239412045190678,
+      "math": 1.05120463191572,
+      "general": 0.986210877618226,
+      "correct": 22,
+      "ref_correct": 22,
+      "regressions": 0,
+      "drift_mean_kl": 0.0035237818843511966,
+      "eligible": true
+    },
+    {
+      "path": "results/levers-v1/sld-v1-sft-mid/paired-eval.json",
+      "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-sft-mid/adapter",
+      "name": "sld-v1-sft-mid",
+      "tokens_per_round_ratio": 1.0282521812098797,
+      "code": 1.0439720340665766,
+      "math": 1.0144077718308397,
+      "general": 1.0243310157983898,
+      "correct": 24,
+      "ref_correct": 22,
+      "regressions": 0,
+      "drift_mean_kl": 0.0029957488314642637,
+      "eligible": true
+    }
+  ],
+  "selected": {
+    "path": "results/levers-v1/sld-v1-pref-mid/paired-eval.json",
+    "adapter": "/home/vipen/Documents/viplol/models/target-drift/levers-v1/sld-v1-pref-mid/adapter",
+    "name": "sld-v1-pref-mid",
+    "tokens_per_round_ratio": 1.0661677909028928,
+    "code": 1.1239412045190678,
+    "math": 1.05120463191572,
+    "general": 0.986210877618226,
+    "correct": 22,
+    "ref_correct": 22,
+    "regressions": 0,
+    "drift_mean_kl": 0.0035237818843511966,
+    "eligible": true
+  }
+}

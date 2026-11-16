@@ -1,0 +1,90 @@
+{
+  "name": "omega-rank-k1-m2-ledger",
+  "spec": {
+    "type": "linear",
+    "bias": 0.0,
+    "weights": {
+      "omega": 1.0,
+      "gap": -0.01
+    },
+    "note": "POST-HOC control of vd-v1 D3 (not pre-registered): rank by omega first, then by the lower gap. Chosen after D2, because ranking by omega gave a value_k8 ratio of x1.054 offline (judges A_v, B_v: x1.08 to x1.10). See scripts/vd_v1_d3_omega_rank.py."
+  },
+  "dev_counts": {
+    "records": 48,
+    "candidates": 732,
+    "joined": 732,
+    "no_file": 0,
+    "no_cid": 0
+  },
+  "theta": 0.9837499988079071,
+  "n_dev": 732,
+  "n_gap4": 609,
+  "n_at_theta": 609,
+  "admitted_by_omega": {
+    "1": [
+      131,
+      254
+    ],
+    "2": [
+      163,
+      163
+    ],
+    "3": [
+      81,
+      81
+    ],
+    "4": [
+      58,
+      58
+    ],
+    "5": [
+      45,
+      45
+    ],
+    "6": [
+      36,
+      36
+    ],
+    "7": [
+      23,
+      23
+    ],
+    "8": [
+      17,
+      17
+    ],
+    "9": [
+      12,
+      12
+    ],
+    "10": [
+      12,
+      12
+    ],
+    "11": [
+      12,
+      12
+    ],
+    "12": [
+      8,
+      8
+    ],
+    "13": [
+      4,
+      4
+    ],
+    "14": [
+      7,
+      7
+    ]
+  },
+  "gap_cut_at_lowest_omega": {
+    "omega": 1,
+    "max_admitted_gap": 1.6250001192092896
+  },
+  "overlap": {
+    "gap<=4": 542,
+    "judge-A_v": 523,
+    "judge-B_v": 517
+  }
+}

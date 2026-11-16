@@ -1,0 +1,14 @@
+{
+  "python": "/home/vipen/.conda/envs/viplol/bin/python",
+  "models": "/home/vipen/Documents/viplol/models",
+  "data": "/home/vipen/Documents/viplol/data/target-drift",
+  "cuda_available": true,
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "datasets": "5.0.1",
+    "lm_eval": "0.4.13"
+  },
+  "errors": []
+}

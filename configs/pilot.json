@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "train_prompts_per_domain": 32,
+  "rollout_max_new_tokens": 256,
+  "max_prefix_tokens": 1024,
+  "near_miss_top_k": 5,
+  "near_miss_max_logit_gap": 1.0,
+  "margin": 0.1,
+  "kl_weight": 10.0,
+  "learning_rate": 0.00001,
+  "optimizer_steps": 32,
+  "gradient_accumulation": 4,
+  "anchor_positions_per_context": 16,
+  "max_grad_norm": 1.0,
+  "note": "Initial margin+KL pilot only. KL weight is provisional. A pilot checkpoint is not quality-approved until the held-out benchmark budget is evaluated."
+}

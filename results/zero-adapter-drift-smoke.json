@@ -1,0 +1,91 @@
+{
+  "adapter": "checkpoints/zero-adapter",
+  "settings": {
+    "adapter": "checkpoints/zero-adapter",
+    "limit": 4,
+    "max_tokens": 256,
+    "generation_limit": 2,
+    "max_new_tokens": 64,
+    "output": "results/zero-adapter-drift-smoke.json"
+  },
+  "summary": {
+    "all": {
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.315413181870072,
+      "adapted_nll": 3.315413181870072,
+      "tokens": 810,
+      "base_perplexity": 27.533768088408777,
+      "adapted_perplexity": 27.533768088408777
+    },
+    "language": {
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.315413181870072,
+      "adapted_nll": 3.315413181870072,
+      "tokens": 810,
+      "base_perplexity": 27.533768088408777,
+      "adapted_perplexity": 27.533768088408777
+    }
+  },
+  "contexts": [
+    {
+      "id": "wikitext:3",
+      "domain": "language",
+      "tokens": 200,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.3270232677459717,
+      "adapted_nll": 3.3270232677459717
+    },
+    {
+      "id": "wikitext:4",
+      "domain": "language",
+      "tokens": 220,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.0927364826202393,
+      "adapted_nll": 3.0927364826202393
+    },
+    {
+      "id": "wikitext:11",
+      "domain": "language",
+      "tokens": 161,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.379521131515503,
+      "adapted_nll": 3.379521131515503
+    },
+    {
+      "id": "wikitext:12",
+      "domain": "language",
+      "tokens": 229,
+      "forward_kl_nats": 0.0,
+      "reverse_kl_nats": 0.0,
+      "argmax_flip_rate": 0.0,
+      "base_nll": 3.4741270542144775,
+      "adapted_nll": 3.4741270542144775
+    }
+  ],
+  "generations": [
+    {
+      "id": "gsm8k:0",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Total eggs laid per day**\nJanet’s ducks lay **16 eggs per day**.\n\n---\n\n### **Step 2: Eggs eaten for breakfast**\nShe eats **3 eggs for breakfast every morning**.\n\nSo, **3 eggs",
+      "adapted_text": "Let's break down the problem step by step.\n\n---\n\n### **Step 1: Total eggs laid per day**\nJanet’s ducks lay **16 eggs per day**.\n\n---\n\n### **Step 2: Eggs eaten for breakfast**\nShe eats **3 eggs for breakfast every morning**.\n\nSo, **3 eggs"
+    },
+    {
+      "id": "gsm8k:1",
+      "common_prefix_tokens": 64,
+      "identical": true,
+      "base_text": "We are told:\n\n- A robe takes **2 bolts of blue fiber**.\n- It also takes **half that much white fiber**, which is **1 bolt of white fiber** (since half of 2 is 1).\n\nSo, the total number of bolts is:\n\n$$\n2 \\text{ (blue)}",
+      "adapted_text": "We are told:\n\n- A robe takes **2 bolts of blue fiber**.\n- It also takes **half that much white fiber**, which is **1 bolt of white fiber** (since half of 2 is 1).\n\nSo, the total number of bolts is:\n\n$$\n2 \\text{ (blue)}"
+    }
+  ]
+}

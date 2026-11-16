@@ -1,0 +1,1623 @@
+{
+ "generated": "2026-10-28 21:56 UTC / 2026-10-29 03:26 IST",
+ "gpus": [
+  "praj",
+  "3090"
+ ],
+ "results": {
+  "praj": {
+   "strict": {
+    "primary": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1317,
+      "with_post_rejection": 764,
+      "rounds": 63834,
+      "rejections": 56953,
+      "eos_rejections": 34,
+      "post_rounds": 2570,
+      "post_rejections": 2319,
+      "post_tokens_median": 12.0,
+      "post_round_share": {
+       "point": 0.04026067612870884,
+       "ci": [
+        0.03807021623956358,
+        0.04238594242197831
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.04071778484013134,
+       "ci": [
+        0.0383240115110608,
+        0.04312437843767936
+       ]
+      },
+      "cut_upper": {
+       "point": 0.025566312623366838,
+       "ci": [
+        0.023880216141404294,
+        0.027197615627955352
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.02516058840116553,
+       "ci": [
+        0.023466922877601996,
+        0.026786190800047557
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 445,
+      "with_post_rejection": 86,
+      "rounds": 50463,
+      "rejections": 40114,
+      "eos_rejections": 8,
+      "post_rounds": 448,
+      "post_rejections": 373,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.00887779164932723,
+       "ci": [
+        0.005816635922888059,
+        0.013531621316785846
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.009298499277060378,
+       "ci": [
+        0.005681339169963231,
+        0.014793029525089976
+       ]
+      },
+      "cut_upper": {
+       "point": 0.005013574301963808,
+       "ci": [
+        0.003001330178321662,
+        0.00812986189792858
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.00498089689475445,
+       "ci": [
+        0.002961053614221046,
+        0.008101646384714868
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 164,
+      "rounds": 11104,
+      "rejections": 9465,
+      "eos_rejections": 11,
+      "post_rounds": 1885,
+      "post_rejections": 1701,
+      "post_tokens_median": 18.0,
+      "post_round_share": {
+       "point": 0.1697586455331412,
+       "ci": [
+        0.13706734375603852,
+        0.2067273426441612
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.17971473851030112,
+       "ci": [
+        0.1509801525280689,
+        0.2111050770515414
+       ]
+      },
+      "cut_upper": {
+       "point": 0.11140129682997113,
+       "ci": [
+        0.09469135320774316,
+        0.12882201896414172
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.11050153097982729,
+       "ci": [
+        0.09370909697660366,
+        0.12808533619784573
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 255,
+      "with_post_rejection": 255,
+      "rounds": 14507,
+      "rejections": 13103,
+      "eos_rejections": 8,
+      "post_rounds": 3498,
+      "post_rejections": 3391,
+      "post_tokens_median": 62.0,
+      "post_round_share": {
+       "point": 0.24112497415041015,
+       "ci": [
+        0.2207012585491199,
+        0.26103306142370347
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.2587956956422193,
+       "ci": [
+        0.23743098074191135,
+        0.27916360562846
+       ]
+      },
+      "cut_upper": {
+       "point": 0.1765354656372785,
+       "ci": [
+        0.16130375205252687,
+        0.19120307419363655
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.17626132212035572,
+       "ci": [
+        0.16104689460264995,
+        0.19090320853993464
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2181,
+      "with_post_rejection": 1269,
+      "rounds": 139908,
+      "rejections": 119635,
+      "eos_rejections": 61,
+      "post_rounds": 8401,
+      "post_rejections": 7784,
+      "post_tokens_median": 12.0,
+      "post_round_share": {
+       "point": 0.06004660205277754,
+       "ci": [
+        0.05481948109590141,
+        0.06542940557851269
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.06506457140468927,
+       "ci": [
+        0.0596086179327355,
+        0.07064630342320395
+       ]
+      },
+      "cut_upper": {
+       "point": 0.0406195499899934,
+       "ci": [
+        0.03718703753248899,
+        0.044179674596661056
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.040322812133687824,
+       "ci": [
+        0.03688501001673493,
+        0.04390111891748432
+       ]
+      }
+     }
+    },
+    "variant": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1317,
+      "with_post_rejection": 876,
+      "rounds": 63834,
+      "rejections": 56953,
+      "eos_rejections": 34,
+      "post_rounds": 3174,
+      "post_rejections": 2659,
+      "post_tokens_median": 17.0,
+      "post_round_share": {
+       "point": 0.04972271830059216,
+       "ci": [
+        0.04703725963684405,
+        0.05254403462960357
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.04668761961617474,
+       "ci": [
+        0.04386161649076701,
+        0.049744820501328196
+       ]
+      },
+      "cut_upper": {
+       "point": 0.028542782842999048,
+       "ci": [
+        0.026547600127496258,
+        0.030668099619072804
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.028124902089795345,
+       "ci": [
+        0.02613834609699903,
+        0.030233376449692834
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 446,
+      "with_post_rejection": 132,
+      "rounds": 50463,
+      "rejections": 40114,
+      "eos_rejections": 8,
+      "post_rounds": 1202,
+      "post_rejections": 947,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.023819432059132433,
+       "ci": [
+        0.01340519130500816,
+        0.038330280557520024
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.023607718003689486,
+       "ci": [
+        0.01278210543373393,
+        0.0390902695375668
+       ]
+      },
+      "cut_upper": {
+       "point": 0.01242494500921465,
+       "ci": [
+        0.006498229794355212,
+        0.021112432531825175
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.012374967798188807,
+       "ci": [
+        0.006464339032494657,
+        0.021074597474426984
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 164,
+      "rounds": 11104,
+      "rejections": 9465,
+      "eos_rejections": 11,
+      "post_rounds": 4692,
+      "post_rejections": 4032,
+      "post_tokens_median": 167.0,
+      "post_round_share": {
+       "point": 0.42255043227665706,
+       "ci": [
+        0.388088249279048,
+        0.458083282906212
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.4259904912836767,
+       "ci": [
+        0.39283186363131234,
+        0.4618581580397283
+       ]
+      },
+      "cut_upper": {
+       "point": 0.25297190201729103,
+       "ci": [
+        0.23411791209937682,
+        0.2734286695600394
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.25297190201729103,
+       "ci": [
+        0.23411791209937682,
+        0.2734286695600394
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 255,
+      "with_post_rejection": 255,
+      "rounds": 14507,
+      "rejections": 13103,
+      "eos_rejections": 8,
+      "post_rounds": 6638,
+      "post_rejections": 6113,
+      "post_tokens_median": 141.0,
+      "post_round_share": {
+       "point": 0.45757220652098984,
+       "ci": [
+        0.424979894665466,
+        0.4894563190165571
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.46653438143936504,
+       "ci": [
+        0.4362137793251281,
+        0.49827128598276105
+       ]
+      },
+      "cut_upper": {
+       "point": 0.29620183359757357,
+       "ci": [
+        0.2750148993053598,
+        0.3177119927541045
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.29620183359757357,
+       "ci": [
+        0.2750148993053598,
+        0.3177119927541045
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2182,
+      "with_post_rejection": 1427,
+      "rounds": 139908,
+      "rejections": 119635,
+      "eos_rejections": 61,
+      "post_rounds": 15706,
+      "post_rejections": 13751,
+      "post_tokens_median": 18.0,
+      "post_round_share": {
+       "point": 0.11225948480429997,
+       "ci": [
+        0.10318974119263262,
+        0.12192785963279716
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.11494127972583273,
+       "ci": [
+        0.10569868070748785,
+        0.12473165142998707
+       ]
+      },
+      "cut_upper": {
+       "point": 0.06829487949223778,
+       "ci": [
+        0.06285656209743301,
+        0.07423784377766786
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.06808619235497615,
+       "ci": [
+        0.06264367399804344,
+        0.07403716903274643
+       ]
+      }
+     }
+    }
+   },
+   "delta-4-k1-m2-ledger": {
+    "primary": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1315,
+      "with_post_rejection": 549,
+      "rounds": 55929,
+      "rejections": 48396,
+      "eos_rejections": 31,
+      "post_rounds": 1709,
+      "post_rejections": 1487,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.03055659854458331,
+       "ci": [
+        0.028467655478376208,
+        0.03276320632914936
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.030725679808248616,
+       "ci": [
+        0.028429668954109925,
+        0.033144720660027625
+       ]
+      },
+      "cut_upper": {
+       "point": 0.01814800908294445,
+       "ci": [
+        0.01667089871977397,
+        0.019732540332088953
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.017769922580414432,
+       "ci": [
+        0.016299680420635204,
+        0.01934119969143979
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 448,
+      "with_post_rejection": 55,
+      "rounds": 43673,
+      "rejections": 32808,
+      "eos_rejections": 4,
+      "post_rounds": 202,
+      "post_rejections": 135,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.004625283355849151,
+       "ci": [
+        0.003557479977157413,
+        0.005823954831250761
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.004114850036576445,
+       "ci": [
+        0.002887501757891793,
+        0.005510187874878093
+       ]
+      },
+      "cut_upper": {
+       "point": 0.0019233851578778216,
+       "ci": [
+        0.0013320241631203601,
+        0.002605062011224531
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.0018767430677993913,
+       "ci": [
+        0.0012814503633892139,
+        0.002550181091268777
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 160,
+      "rounds": 9323,
+      "rejections": 7697,
+      "eos_rejections": 10,
+      "post_rounds": 1459,
+      "post_rejections": 1385,
+      "post_tokens_median": 22.0,
+      "post_round_share": {
+       "point": 0.15649469055025206,
+       "ci": [
+        0.1319444016303084,
+        0.18116554428781506
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.179940236455762,
+       "ci": [
+        0.15161376444047786,
+        0.20893838473736695
+       ]
+      },
+      "cut_upper": {
+       "point": 0.10340019307089987,
+       "ci": [
+        0.08721889005328108,
+        0.11971994343726387
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.10290078300976091,
+       "ci": [
+        0.08679368915939117,
+        0.11944326534311044
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 257,
+      "with_post_rejection": 257,
+      "rounds": 12205,
+      "rejections": 10924,
+      "eos_rejections": 21,
+      "post_rounds": 2986,
+      "post_rejections": 2878,
+      "post_tokens_median": 62.0,
+      "post_round_share": {
+       "point": 0.24465383039737812,
+       "ci": [
+        0.22845815246830953,
+        0.2626069830745659
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.2634566093006225,
+       "ci": [
+        0.24564666824655448,
+        0.28364599894531106
+       ]
+      },
+      "cut_upper": {
+       "point": 0.16698074559606724,
+       "ci": [
+        0.15518827735213417,
+        0.1798669104584301
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.16675821384678413,
+       "ci": [
+        0.1549762987843727,
+        0.17965806251150931
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2184,
+      "with_post_rejection": 1021,
+      "rounds": 121130,
+      "rejections": 99825,
+      "eos_rejections": 66,
+      "post_rounds": 6356,
+      "post_rejections": 5885,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.052472550152728475,
+       "ci": [
+        0.048142756850987636,
+        0.056796151041840846
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.05895316804407714,
+       "ci": [
+        0.053830179507914334,
+        0.06393787035222394
+       ]
+      },
+      "cut_upper": {
+       "point": 0.033856187567076645,
+       "ci": [
+        0.030886514333621693,
+        0.03686002658638715
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.033603937917939475,
+       "ci": [
+        0.030637139526084968,
+        0.03662788650952859
+       ]
+      }
+     }
+    },
+    "variant": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1315,
+      "with_post_rejection": 629,
+      "rounds": 55929,
+      "rejections": 48396,
+      "eos_rejections": 31,
+      "post_rounds": 2231,
+      "post_rejections": 1680,
+      "post_tokens_median": 16.0,
+      "post_round_share": {
+       "point": 0.039889860358669024,
+       "ci": [
+        0.03753109225629516,
+        0.04234095576335174
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.03471361269526407,
+       "ci": [
+        0.03217606002732972,
+        0.03723473448260943
+       ]
+      },
+      "cut_upper": {
+       "point": 0.019846591213860454,
+       "ci": [
+        0.018244107684856778,
+        0.021481541470801998
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.01945289563553787,
+       "ci": [
+        0.017875415451214877,
+        0.021046946268653777
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 450,
+      "with_post_rejection": 82,
+      "rounds": 43673,
+      "rejections": 32808,
+      "eos_rejections": 4,
+      "post_rounds": 642,
+      "post_rejections": 419,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.014700157992352254,
+       "ci": [
+        0.00814519806647806,
+        0.026069968709460888
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.012771275298707632,
+       "ci": [
+        0.005967129718071614,
+        0.024499069435419574
+       ]
+      },
+      "cut_upper": {
+       "point": 0.005541181050076727,
+       "ci": [
+        0.002543748031637319,
+        0.01090617119262695
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.005494538959998296,
+       "ci": [
+        0.0024889261246557963,
+        0.010865184525782223
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 164,
+      "rounds": 9323,
+      "rejections": 7697,
+      "eos_rejections": 10,
+      "post_rounds": 3653,
+      "post_rejections": 3063,
+      "post_tokens_median": 157.5,
+      "post_round_share": {
+       "point": 0.39182666523651183,
+       "ci": [
+        0.36648504986213454,
+        0.4197660933695018
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.39794725217617255,
+       "ci": [
+        0.3681074744524983,
+        0.4313679024796306
+       ]
+      },
+      "cut_upper": {
+       "point": 0.21516679180521292,
+       "ci": [
+        0.19802581627878932,
+        0.2338116153634096
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.21516679180521292,
+       "ci": [
+        0.19802581627878932,
+        0.2338116153634096
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 257,
+      "with_post_rejection": 257,
+      "rounds": 12205,
+      "rejections": 10924,
+      "eos_rejections": 21,
+      "post_rounds": 5853,
+      "post_rejections": 5291,
+      "post_tokens_median": 136.0,
+      "post_round_share": {
+       "point": 0.4795575583777141,
+       "ci": [
+        0.45405966658463015,
+        0.5057376624819839
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.4843463932625412,
+       "ci": [
+        0.4564609115977095,
+        0.5134406565880899
+       ]
+      },
+      "cut_upper": {
+       "point": 0.2900450634985662,
+       "ci": [
+        0.2721987970194776,
+        0.3075392105886492
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.2900450634985662,
+       "ci": [
+        0.2721987970194776,
+        0.3075392105886492
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2186,
+      "with_post_rejection": 1132,
+      "rounds": 121130,
+      "rejections": 99825,
+      "eos_rejections": 66,
+      "post_rounds": 12379,
+      "post_rejections": 10453,
+      "post_tokens_median": 18.0,
+      "post_round_share": {
+       "point": 0.10219598778172212,
+       "ci": [
+        0.09403499489476473,
+        0.11042367224061204
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.10471324818432257,
+       "ci": [
+        0.09606931220537364,
+        0.11347640225757846
+       ]
+      },
+      "cut_upper": {
+       "point": 0.05694708164781637,
+       "ci": [
+        0.052088462432269826,
+        0.06189442267986874
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.05674848509865438,
+       "ci": [
+        0.051891901529999326,
+        0.06166806425897249
+       ]
+      }
+     }
+    }
+   }
+  },
+  "3090": {
+   "strict": {
+    "primary": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1317,
+      "with_post_rejection": 770,
+      "rounds": 64061,
+      "rejections": 57136,
+      "eos_rejections": 40,
+      "post_rounds": 2600,
+      "post_rejections": 2334,
+      "post_tokens_median": 12.0,
+      "post_round_share": {
+       "point": 0.04058631616740294,
+       "ci": [
+        0.03845407198942228,
+        0.04270787070407225
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.04084990198823859,
+       "ci": [
+        0.0384613886917845,
+        0.04318087015482155
+       ]
+      },
+      "cut_upper": {
+       "point": 0.025944022103932207,
+       "ci": [
+        0.024333569784756908,
+        0.02755753203449507
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.025533678837358242,
+       "ci": [
+        0.023921043415609418,
+        0.02714067026919876
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 440,
+      "with_post_rejection": 82,
+      "rounds": 50930,
+      "rejections": 40718,
+      "eos_rejections": 3,
+      "post_rounds": 387,
+      "post_rejections": 316,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.0075986648340860006,
+       "ci": [
+        0.005291801789815588,
+        0.010959137929924227
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.007760695515496832,
+       "ci": [
+        0.0051117385577927575,
+        0.0114333859017818
+       ]
+      },
+      "cut_upper": {
+       "point": 0.004221480463381111,
+       "ci": [
+        0.0027307857885067372,
+        0.00627880808446705
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.004177675240526257,
+       "ci": [
+        0.00269472811694117,
+        0.006236064884059194
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 160,
+      "rounds": 11211,
+      "rejections": 9616,
+      "eos_rejections": 8,
+      "post_rounds": 1524,
+      "post_rejections": 1436,
+      "post_tokens_median": 16.5,
+      "post_round_share": {
+       "point": 0.13593791811613593,
+       "ci": [
+        0.11433450416723114,
+        0.16181054652042418
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.14933444259567388,
+       "ci": [
+        0.12631578947368421,
+        0.17610572956861906
+       ]
+      },
+      "cut_upper": {
+       "point": 0.09579876906609575,
+       "ci": [
+        0.08153604608467328,
+        0.11266044259803025
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.09489893854250298,
+       "ci": [
+        0.08051342783682618,
+        0.11184710792967366
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 254,
+      "with_post_rejection": 254,
+      "rounds": 14815,
+      "rejections": 13336,
+      "eos_rejections": 16,
+      "post_rounds": 3326,
+      "post_rejections": 3228,
+      "post_tokens_median": 61.0,
+      "post_round_share": {
+       "point": 0.22450219372257846,
+       "ci": [
+        0.2036831678441377,
+        0.2461893005165283
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.24205158968206358,
+       "ci": [
+        0.22085072077580464,
+        0.26454248272818964
+       ]
+      },
+      "cut_upper": {
+       "point": 0.16449544380695247,
+       "ci": [
+        0.1491332201943232,
+        0.18031353948442314
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.16417664529193388,
+       "ci": [
+        0.148776317433229,
+        0.18008487742406887
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2175,
+      "with_post_rejection": 1266,
+      "rounds": 141017,
+      "rejections": 120806,
+      "eos_rejections": 67,
+      "post_rounds": 7837,
+      "post_rejections": 7314,
+      "post_tokens_median": 12.0,
+      "post_round_share": {
+       "point": 0.055574859768680374,
+       "ci": [
+        0.05108909078246635,
+        0.06003097131466992
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.0605433504958363,
+       "ci": [
+        0.05568433515855431,
+        0.06537161158401043
+       ]
+      },
+      "cut_upper": {
+       "point": 0.03820815929994259,
+       "ci": [
+        0.03500375822807566,
+        0.041341246864241746
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.037900898473233746,
+       "ci": [
+        0.034716037976840794,
+        0.04100969094142018
+       ]
+      }
+     }
+    },
+    "variant": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1317,
+      "with_post_rejection": 879,
+      "rounds": 64061,
+      "rejections": 57136,
+      "eos_rejections": 40,
+      "post_rounds": 3214,
+      "post_rejections": 2677,
+      "post_tokens_median": 17.0,
+      "post_round_share": {
+       "point": 0.05017093083155118,
+       "ci": [
+        0.04753137731157513,
+        0.05317827874495067
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.04685312237468496,
+       "ci": [
+        0.044014910656529474,
+        0.050083921996491185
+       ]
+      },
+      "cut_upper": {
+       "point": 0.028987995816487366,
+       "ci": [
+        0.02704235187288502,
+        0.03114336134693101
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.02856251073195859,
+       "ci": [
+        0.026639563432936796,
+        0.03070690128413595
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 441,
+      "with_post_rejection": 126,
+      "rounds": 50930,
+      "rejections": 40718,
+      "eos_rejections": 3,
+      "post_rounds": 973,
+      "post_rejections": 745,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.019104653445906145,
+       "ci": [
+        0.011957996323567638,
+        0.03094607371151961
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.018296576452674494,
+       "ci": [
+        0.01082265417267378,
+        0.030021748407885223
+       ]
+      },
+      "cut_upper": {
+       "point": 0.009640683290791263,
+       "ci": [
+        0.005618533047053981,
+        0.015799921678992808
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.009579736893775892,
+       "ci": [
+        0.0055670807634794735,
+        0.01574674287101395
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 164,
+      "rounds": 11211,
+      "rejections": 9616,
+      "eos_rejections": 8,
+      "post_rounds": 4569,
+      "post_rejections": 3959,
+      "post_tokens_median": 167.5,
+      "post_round_share": {
+       "point": 0.40754616002140753,
+       "ci": [
+        0.37773289548812644,
+        0.43790948117539025
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.41170965058236275,
+       "ci": [
+        0.3786526636475292,
+        0.4462579933230037
+       ]
+      },
+      "cut_upper": {
+       "point": 0.24761395058424762,
+       "ci": [
+        0.227506820695067,
+        0.2681752466394896
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.24761395058424762,
+       "ci": [
+        0.227506820695067,
+        0.2681752466394896
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 254,
+      "with_post_rejection": 254,
+      "rounds": 14815,
+      "rejections": 13336,
+      "eos_rejections": 16,
+      "post_rounds": 6602,
+      "post_rejections": 6081,
+      "post_tokens_median": 139.0,
+      "post_round_share": {
+       "point": 0.4456294296321296,
+       "ci": [
+        0.40817075834888167,
+        0.48183236630113335
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.4559838032393521,
+       "ci": [
+        0.4200023638757895,
+        0.49096146621539155
+       ]
+      },
+      "cut_upper": {
+       "point": 0.2893013837327033,
+       "ci": [
+        0.26442674697736707,
+        0.3127565177346203
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.289268646641917,
+       "ci": [
+        0.264394969830921,
+        0.31273843721270284
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2176,
+      "with_post_rejection": 1423,
+      "rounds": 141017,
+      "rejections": 120806,
+      "eos_rejections": 67,
+      "post_rounds": 15358,
+      "post_rejections": 13462,
+      "post_tokens_median": 18.0,
+      "post_round_share": {
+       "point": 0.10890885496074941,
+       "ci": [
+        0.10021200071777975,
+        0.11748634455716829
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.11143486250682913,
+       "ci": [
+        0.10237752910606197,
+        0.1202370727013618
+       ]
+      },
+      "cut_upper": {
+       "point": 0.06672954324655889,
+       "ci": [
+        0.06120977197110729,
+        0.07221693164858205
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.06651080366196993,
+       "ci": [
+        0.06098114577714451,
+        0.07198580687529524
+       ]
+      }
+     }
+    }
+   },
+   "delta-4-k1-m2-ledger": {
+    "primary": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1318,
+      "with_post_rejection": 561,
+      "rounds": 56319,
+      "rejections": 48970,
+      "eos_rejections": 24,
+      "post_rounds": 1782,
+      "post_rejections": 1561,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.031641186810845365,
+       "ci": [
+        0.02956281596594661,
+        0.03369449108837771
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.03187665917908924,
+       "ci": [
+        0.029645389595548296,
+        0.0342154505445034
+       ]
+      },
+      "cut_upper": {
+       "point": 0.018750332924945434,
+       "ci": [
+        0.017267693023836673,
+        0.020224094600175754
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.018429979225483395,
+       "ci": [
+        0.016960878298192535,
+        0.019886711450909245
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 444,
+      "with_post_rejection": 60,
+      "rounds": 44197,
+      "rejections": 33253,
+      "eos_rejections": 2,
+      "post_rounds": 303,
+      "post_rejections": 227,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.006855668936805666,
+       "ci": [
+        0.004604728371705024,
+        0.010067910468527699
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.006826451748714402,
+       "ci": [
+        0.004002845179705826,
+        0.010974288024736316
+       ]
+      },
+      "cut_upper": {
+       "point": 0.0032128877525623434,
+       "ci": [
+        0.00175424763606577,
+        0.005405207059819395
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.003171188089689303,
+       "ci": [
+        0.0017115297428297455,
+        0.005351700211077967
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 157,
+      "rounds": 9314,
+      "rejections": 7667,
+      "eos_rejections": 10,
+      "post_rounds": 1379,
+      "post_rejections": 1316,
+      "post_tokens_median": 20.0,
+      "post_round_share": {
+       "point": 0.14805668885548637,
+       "ci": [
+        0.12794533173668235,
+        0.16883855235905437
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.1716447110995174,
+       "ci": [
+        0.1486774904341934,
+        0.19613724801374213
+       ]
+      },
+      "cut_upper": {
+       "point": 0.09834657504831434,
+       "ci": [
+        0.0851037082603406,
+        0.11233568537613717
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.09779461026411862,
+       "ci": [
+        0.08448294123191233,
+        0.11175876505954384
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 257,
+      "with_post_rejection": 255,
+      "rounds": 12411,
+      "rejections": 11061,
+      "eos_rejections": 24,
+      "post_rounds": 3093,
+      "post_rejections": 2985,
+      "post_tokens_median": 65.0,
+      "post_round_share": {
+       "point": 0.24921440657481267,
+       "ci": [
+        0.2326648332122736,
+        0.2675496075964054
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.2698671006238134,
+       "ci": [
+        0.2523240799739694,
+        0.2896106036919354
+       ]
+      },
+      "cut_upper": {
+       "point": 0.17113850616388693,
+       "ci": [
+        0.15927019952728763,
+        0.18403093137281745
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.1708805897993716,
+       "ci": [
+        0.1589927320098901,
+        0.18381498639919694
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2183,
+      "with_post_rejection": 1033,
+      "rounds": 122241,
+      "rejections": 100951,
+      "eos_rejections": 60,
+      "post_rounds": 6557,
+      "post_rejections": 6089,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.053639940772735824,
+       "ci": [
+        0.049457934148892206,
+        0.05787756742805579
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.060316391120444575,
+       "ci": [
+        0.05551010120889861,
+        0.06519674899941102
+       ]
+      },
+      "cut_upper": {
+       "point": 0.03466921900180786,
+       "ci": [
+        0.031797890931905895,
+        0.037624690731017846
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.03443830629657796,
+       "ci": [
+        0.03157884766680908,
+        0.03738561084195059
+       ]
+      }
+     }
+    },
+    "variant": {
+     "gsm8k": {
+      "n": 1319,
+      "with_answer": 1318,
+      "with_post_rejection": 639,
+      "rounds": 56319,
+      "rejections": 48970,
+      "eos_rejections": 24,
+      "post_rounds": 2299,
+      "post_rejections": 1752,
+      "post_tokens_median": 16.0,
+      "post_round_share": {
+       "point": 0.04082103730534988,
+       "ci": [
+        0.038464109939255635,
+        0.043267717180317904
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.03577700633040637,
+       "ci": [
+        0.03331866018972442,
+        0.038395490069374455
+       ]
+      },
+      "cut_upper": {
+       "point": 0.020330616665778845,
+       "ci": [
+        0.01872848349578004,
+        0.02192407969844111
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.020010262966316805,
+       "ci": [
+        0.01842384177854574,
+        0.021619846885792472
+       ]
+      }
+     },
+     "math500": {
+      "n": 500,
+      "with_answer": 444,
+      "with_post_rejection": 97,
+      "rounds": 44197,
+      "rejections": 33253,
+      "eos_rejections": 2,
+      "post_rounds": 807,
+      "post_rejections": 565,
+      "post_tokens_median": 2.0,
+      "post_round_share": {
+       "point": 0.01825915786139331,
+       "ci": [
+        0.01179201339992879,
+        0.02672300766604935
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.016990948185126153,
+       "ci": [
+        0.009963988093663096,
+        0.026269809301588336
+       ]
+      },
+      "cut_upper": {
+       "point": 0.007783333710432827,
+       "ci": [
+        0.004488022833947186,
+        0.012196416451246868
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.007721881575672551,
+       "ci": [
+        0.004434711538472258,
+        0.012138070126507298
+       ]
+      }
+     },
+     "humaneval": {
+      "n": 164,
+      "with_answer": 164,
+      "with_post_rejection": 164,
+      "rounds": 9314,
+      "rejections": 7667,
+      "eos_rejections": 10,
+      "post_rounds": 3592,
+      "post_rejections": 2992,
+      "post_tokens_median": 157.0,
+      "post_round_share": {
+       "point": 0.3856560017178441,
+       "ci": [
+        0.3603904794943173,
+        0.41312819030210335
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.3902439024390244,
+       "ci": [
+        0.36135987532662855,
+        0.42055978891379886
+       ]
+      },
+      "cut_upper": {
+       "point": 0.20989907665879326,
+       "ci": [
+        0.19364665624594943,
+        0.2273874114638632
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.20989907665879326,
+       "ci": [
+        0.19364665624594943,
+        0.2273874114638632
+       ]
+      }
+     },
+     "mbpp": {
+      "n": 257,
+      "with_answer": 257,
+      "with_post_rejection": 257,
+      "rounds": 12411,
+      "rejections": 11061,
+      "eos_rejections": 24,
+      "post_rounds": 6051,
+      "post_rejections": 5413,
+      "post_tokens_median": 139.0,
+      "post_round_share": {
+       "point": 0.4875513657239546,
+       "ci": [
+        0.45902791472754956,
+        0.5157639783105287
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.4893770906789621,
+       "ci": [
+        0.4599134376364625,
+        0.5183080673035205
+       ]
+      },
+      "cut_upper": {
+       "point": 0.29070985416163087,
+       "ci": [
+        0.27271625819343537,
+        0.30837389698699
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.29070985416163087,
+       "ci": [
+        0.27271625819343537,
+        0.30837389698699
+       ]
+      }
+     },
+     "pooled": {
+      "n": 2240,
+      "with_answer": 2183,
+      "with_post_rejection": 1157,
+      "rounds": 122241,
+      "rejections": 100951,
+      "eos_rejections": 60,
+      "post_rounds": 12749,
+      "post_rejections": 10722,
+      "post_tokens_median": 18.0,
+      "post_round_share": {
+       "point": 0.10429397665267791,
+       "ci": [
+        0.09593171717104346,
+        0.11290754378546165
+       ]
+      },
+      "post_rejection_share": {
+       "point": 0.10620994343790552,
+       "ci": [
+        0.09767592268977178,
+        0.11509163921040741
+       ]
+      },
+      "cut_upper": {
+       "point": 0.057689318641045095,
+       "ci": [
+        0.052747168272839165,
+        0.06267403586096199
+       ]
+      },
+      "cut_estimate": {
+       "point": 0.05751950654853932,
+       "ci": [
+        0.052567125720515966,
+        0.06250146670048455
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": {
+  "praj/strict outputs": 2240,
+  "praj/strict rounds equal len(acceptance_lengths)": 2240,
+  "praj/strict math: first box != last box": 439,
+  "praj/strict code: graded block != final block": 390,
+  "praj/delta-4-k1-m2-ledger outputs": 2240,
+  "praj/delta-4-k1-m2-ledger rounds equal len(acceptance_lengths)": 2240,
+  "praj/delta-4-k1-m2-ledger math: first box != last box": 460,
+  "praj/delta-4-k1-m2-ledger code: graded block != final block": 388,
+  "3090/strict outputs": 2240,
+  "3090/strict rounds equal len(acceptance_lengths)": 2240,
+  "3090/strict math: first box != last box": 440,
+  "3090/strict code: graded block != final block": 394,
+  "3090/delta-4-k1-m2-ledger outputs": 2240,
+  "3090/delta-4-k1-m2-ledger rounds equal len(acceptance_lengths)": 2240,
+  "3090/delta-4-k1-m2-ledger math: first box != last box": 470,
+  "3090/delta-4-k1-m2-ledger code: graded block != final block": 392
+ },
+ "decision": {
+  "max_upper": 0.17113850616388693,
+  "max_where": "3090, mbpp",
+  "max_estimate": 0.1708805897993716,
+  "max_estimate_where": "3090, mbpp",
+  "verdict": "RECOMMEND an online free-acceptance arm",
+  "note": "The threshold is met on the code sets only. GSM8K and MATH-500 stay below 2% (after the last box there are usually only 1 to 2 tokens). Limits of this estimate: (1) the primary code definition (the final block) is not known online; the grade-safe variant (the closing fence of the first block that defines the tested function, which the grader reads) is known online and gives the larger cut in the variant tables; before that point the output is token-identical to delta-4, so the grade cannot change. (2) For math, the online-feasible first box is not safe: in about one quarter of the math outputs a later box follows, sometimes after more reasoning. (3) The text after the answer (explanation, example usage) becomes unverified drafter text that the user sees. Its quality is not graded, and these admissions are not counted by the ledger. (4) Same-length assumption: the real output changes after the first free admission. An online arm must report the length and a quality check of the post-answer text."
+ }
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "started": "2026-10-28 21:43 UTC / 2026-10-29 03:13 IST",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu124",
+  "parts": {
+   "fullset-praj": {
+    "stopped": null,
+    "new": 2240,
+    "hash_bad": 0,
+    "minutes": 1.44
+   },
+   "fullset-3090": {
+    "stopped": null,
+    "new": 2240,
+    "hash_bad": 0,
+    "minutes": 1.46
+   },
+   "d1": {
+    "stopped": null,
+    "prompts": 1302,
+    "branches": 10212,
+    "prefix_differs": 0,
+    "ids_differ": 0,
+    "minutes": 7.29
+   }
+  },
+  "finished": "2026-10-28 21:53 UTC / 2026-10-29 03:23 IST",
+  "gpu_minutes": 10.19,
+  "peak_gib": 8.08
+ }
+]

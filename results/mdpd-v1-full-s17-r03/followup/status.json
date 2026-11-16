@@ -1,0 +1,87 @@
+{
+  "started_utc": "2026-10-17T08:48:43.877839+00:00",
+  "scope": "Post-window completion checks; no further training",
+  "jobs": [
+    {
+      "name": "adapted-functional-complete",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/mdpd_functional_eval.py",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--limit",
+        "64",
+        "--max-new-tokens",
+        "2048",
+        "--resume-from",
+        "results/mdpd-v1-full-s17-r03/adapted-functional.json",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/followup/adapted-functional-complete.json"
+      ],
+      "status": "complete",
+      "started_utc": "2026-10-17T08:48:43.919971+00:00",
+      "pid": 136960,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T08:49:29.104304+00:00"
+    },
+    {
+      "name": "base-full-winogrande",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_quality.py",
+        "--tasks",
+        "winogrande",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/followup/base-full-winogrande.json"
+      ],
+      "status": "complete",
+      "started_utc": "2026-10-17T08:49:29.142918+00:00",
+      "pid": 137279,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T08:51:47.623214+00:00"
+    },
+    {
+      "name": "adapted-full-winogrande",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_quality.py",
+        "--tasks",
+        "winogrande",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--merge-adapter",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/followup/adapted-full-winogrande.json"
+      ],
+      "status": "complete",
+      "started_utc": "2026-10-17T08:51:47.655910+00:00",
+      "pid": 138243,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T08:54:07.417845+00:00"
+    },
+    {
+      "name": "adapted-merged-quality-64",
+      "command": [
+        "/home/vipen/.conda/envs/viplol/bin/python",
+        "-u",
+        "scripts/evaluate_quality.py",
+        "--limit",
+        "64",
+        "--adapter",
+        "/home/vipen/Documents/viplol/models/target-drift/mdpd-v1-full-s17-r03/cycle-01",
+        "--merge-adapter",
+        "--output",
+        "/home/vipen/Documents/viplol/target-drift/results/mdpd-v1-full-s17-r03/followup/adapted-merged-quality-64.json"
+      ],
+      "status": "complete",
+      "started_utc": "2026-10-17T08:54:07.447913+00:00",
+      "pid": 138675,
+      "returncode": 0,
+      "finished_utc": "2026-10-17T09:01:47.696646+00:00"
+    }
+  ],
+  "finished_utc": "2026-10-17T09:01:47.697108+00:00"
+}

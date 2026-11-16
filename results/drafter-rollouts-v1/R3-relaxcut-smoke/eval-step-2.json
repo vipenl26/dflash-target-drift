@@ -1,0 +1,61 @@
+{
+  "label": "step-2",
+  "code": {
+    "replay_tokens_per_round": 4.526315789473684,
+    "decode_tokens_per_round": 4.363636363636363,
+    "identical_outputs": 0,
+    "mean_common_prefix": 0.5581395348837209,
+    "correct": 0,
+    "decoded": 1
+  },
+  "general": {
+    "replay_tokens_per_round": 2.680628272251309,
+    "decode_tokens_per_round": 2.4,
+    "identical_outputs": 0,
+    "mean_common_prefix": 0.09375,
+    "correct": null,
+    "decoded": 1
+  },
+  "math": {
+    "replay_tokens_per_round": 9.825,
+    "decode_tokens_per_round": 9.6,
+    "identical_outputs": 0,
+    "mean_common_prefix": 0.12213740458015267,
+    "correct": 0,
+    "decoded": 1
+  },
+  "all": {
+    "replay_tokens_per_round": 5.677314687241664,
+    "decode_tokens_per_round": 5.454545454545454,
+    "identical_outputs": 0,
+    "decoded": 3,
+    "correct": 0,
+    "checked": 2
+  },
+  "details": [
+    {
+      "prompt_id": "mbpp:train:63",
+      "domain": "code",
+      "tokens_per_round": 4.363636363636363,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 48
+    },
+    {
+      "prompt_id": "alpaca:train:7305",
+      "domain": "general",
+      "tokens_per_round": 2.4,
+      "identical": false,
+      "correct": null,
+      "output_tokens": 48
+    },
+    {
+      "prompt_id": "math:train:prealgebra:440",
+      "domain": "math",
+      "tokens_per_round": 9.6,
+      "identical": false,
+      "correct": false,
+      "output_tokens": 48
+    }
+  ]
+}
