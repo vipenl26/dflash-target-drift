@@ -1,0 +1,28 @@
+[
+  {
+    "name": "f1-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/overnight-1029/F1-oldfull",
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-20: F1-oldfull (full finetune of Qwen3-4B, 29 Oct, praj), pinned DFlash drafter, strict rule (lossless)",
+    "compare_with": ["strict", "hook-strict"]
+  },
+  {
+    "name": "f1-delta4",
+    "rule": "delta-4-k1-m2-ledger",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": "/home/vipen/Documents/viplol/models/target-drift/overnight-1029/F1-oldfull",
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-20: F1-oldfull (full finetune of Qwen3-4B, 29 Oct, praj), pinned DFlash drafter, delta-4 rule",
+    "compare_with": ["strict", "delta-4", "f1-strict"]
+  }
+]
