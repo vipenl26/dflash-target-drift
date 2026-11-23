@@ -1,6 +1,6 @@
 # Target Drift
 
-**Catalog of every experiment, 10 to 29 October 2026: [docs/experiment-catalog-2026-11-10.md](docs/experiment-catalog-2026-11-10.md)** (10 November 2026). One entry per run with dates, method, numbers confirmed against the result files, verdict and files. Best result: AUF-trained drafter + delta-4 verifier rule, throughput x1.141 over strict DFlash on praj, -0.58 points accuracy (not significant), post hoc.
+**Catalog of every experiment, 10 October to 20 November 2026: [docs/experiment-catalog-2026-11-10.md](docs/experiment-catalog-2026-11-10.md)** (started 10 November 2026, updated 21 November 2026). One entry per run with dates, method, numbers confirmed against the result files, verdict and files. Best result: AUF-trained drafter + delta-4 verifier rule, throughput x1.163 over strict DFlash on the RTX 3090 (13 Nov, 3 passes), -0.22 points accuracy (not significant). Target finetunes give more speed only with larger accuracy loss (LoRA + delta-4 x1.185, -2.90 points; full finetune + delta-4 x1.194, -5.36 points).
 
 **Latest handoff: [complete report, 22-25 October 2026](docs/target-drift-report-2026-10-25.md)**
 (25 October 2026). Result: a layer-34/35 LoRA learns near-tie flips, but on

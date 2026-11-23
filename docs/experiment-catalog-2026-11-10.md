@@ -1,4 +1,4 @@
-# Target Drift: catalog of all experiments, 10 to 29 October 2026
+# Target Drift: catalog of all experiments, 10 October to 20 November 2026
 
 Written on 10 November 2026 (09:20 UTC / 14:50 IST). This catalog lists every experiment of
 the project in the order it was run. It takes its numbers from the result files
@@ -31,6 +31,15 @@ Line 11 relaxes the verifier. Line 12 combines the two levers that worked.
 16. Known inconsistencies in the record
 17. Ideas not run
 18. File index
+19. Line 11: drafter-rollouts-v1 (12 Nov)
+20. Line 12: final 3090 evaluation of the stack (13 Nov)
+21. Failure-case analysis (17 Nov)
+22. Line 13: target finetune on 10 % drafter-only rollouts (18 to 20 Nov)
+23. Line 9b again: F1-oldfull on the 3090 (20 Nov)
+24. Line 14: drafter-led delta-4 rollouts and drafter D5 (14 to 18 Nov)
+25. Line 13 preliminary runs (18 Nov)
+26. Line 15: DSpark pair smoke (20 Nov)
+27. File index, November lines
 
 ## 1. How to read an entry
 
@@ -758,6 +767,8 @@ in a sandbox through a polling bridge.
 
 ### 12.2 F1-oldfull: full fine-tune of the target
 
+(3090 re-evaluation with strict and delta-4 on 20 Nov: section 23.)
+
 - **Dates.** Train 29 Oct 02:34 to 02:41 UTC (08:04 to 08:11 IST, 382 s); full
   set to 03:13 UTC; gate 03:14 UTC (08:44 IST).
 - **Method.** All 36 decoder layers, LR 1e-5, 2 epochs on the sd-v1-p100 data
@@ -875,6 +886,12 @@ in a sandbox through a polling bridge.
 | 9d PA | 29 | free acceptance after the answer | code rounds x1.616, length x3.02 | FAIL |
 | 9e STACK | 29 | AUF drafter + delta-4 | rounds x0.802; throughput x1.141 (1.104 to 1.177); -0.58 points | best result, post hoc |
 | 10 3090 check | 29 | stack on the 3090 | throughput x1.162 (1.127 to 1.202), 1 pass, no accuracy | consistent |
+| 11 drafter-rollouts-v1 (Nov) | 12 Nov | drafter trained on other rollout data | best R3 rounds x0.996 | NULL |
+| 12 final 3090 stack (Nov) | 13 Nov | AUF + delta-4, 3 passes | throughput x1.163 (1.126 to 1.200), -0.22 points, lossless 2240/2240 | best result |
+| 13 target LoRA g8k0 (Nov) | 18 to 20 Nov | target LoRA on 10 % drafter-only rollouts | strict x1.107, -1.34 points; + delta-4 x1.185, -2.90 points | small gain, costs accuracy |
+| 9b F1 on 3090 (Nov) | 20 Nov | full fine-tune, strict and delta-4 | strict x1.054, -3.35 points; + delta-4 x1.194, -5.36 points | FAIL |
+| 14 D5 drafter (Nov) | 14 to 18 Nov | drafter on 40K DFlash-mix delta-4 rollouts | x1.010 vs AUF + delta-4 (n.s.); no accuracy | no gain |
+| 15 DSpark smoke (Nov) | 20 Nov | other drafter (DSpark block 7) | 5.04 vs 4.51 tokens per round, 12 prompts | smoke only |
 
 ## 15. What is established and what is not
 
@@ -1058,3 +1075,268 @@ Timing note: nvidia-smi listed a stale GPU context (pid 3331875, no process, 638
 (scripts/vd_v1_speed.py, only while nameless and <= 1024 MiB); it stayed at 638 MiB
 in all 922 watcher samples; no other GPU process; host load <= 3.0.
 Numbers checked again from records.jsonl and the grade records (same values).
+
+## 21. Failure-case analysis of the trained models (17 Nov)
+
+No new run. CPU analysis of the saved full-set outputs (friday). Report: docs/failure-analysis-2026-11-17.md.
+Script: scripts/failure_analysis.py. Files: results/failure-analysis (summary.json, cases.json, index.html).
+
+| Item | Result |
+|---|---|
+| Target adapters, benchmark blocks | 0 of 11 above x1.004; lost blocks grow faster than gained blocks (325 to 1,102 lost) |
+| Full fine-tune (F1) | 184 prompts lost, 91 gained; 87 % of the lost prompts have a wrong result in the correct form |
+| Trained drafter, strict, 3090 | misses 120,873 to 110,032; 44,322 repaired, 33,792 new; 60 % of the misses are the first token of a word |
+| Trained drafter, prompts with more checks | 246 of 2,240 (GSM8K 5 %, MATH-500 16 %, HumanEval 23 %, MBPP 25 %) |
+| Relaxed rule, 8 systems | 85 to 95 lost, 71 to 83 gained; GPU change alone: 56 lost, 44 gained |
+| Fragile prompts, 6 systems on praj | 53 prompts lost by 4 or more systems (0.1 expected if random); 18 lost by all 6 |
+| Fix checks (report section 7, scripts/failure_fix_checks.py) | HumanEval lost > gained in 8 of 8 relaxed runs (final 14 / 6); first let-through token before the code: 150 lost / 96 gained, inside the code: 15 / 27 (8 runs together); strict on HumanEval only (post hoc): +0.13 pt, checks x0.820; 16 of 53 fragile prompts also flip with the GPU alone |
+| Proposals, not run | strict rule until the code block opens (code prompts); drafter training on the 40K dflash5 rollouts (later run: section 24); probe of the drafter's second choice at word starts |
+
+## 22. Line 13: target finetune on drafter-led rollouts, 10 % drafter-only tokens (18 to 20 Nov)
+
+- **Rollouts (praj).** Original DFlash drafter (Qwen3-4B-DFlash-b16) leads, the target checks with rule
+  relax-g8-k0-open (gap 8 nats, no next-token check, open budget). Rule sweep on 256 pilot prompts first
+  (results/dflash5-free/rule-sweep.md): with the next-token check (k_min 1) the drafter-only share stays at
+  2.3 to 3.9 %; g8-k0 gives 10.3 % with clean text (loops 7.8 %); g16-k0 breaks (67 % loops).
+  Full run dflash5-g8k0: 40,000 dflash5-v1 prompts, cap 2048, 18 Nov 23:57 to 19 Nov 23:19 IST, failed 0;
+  35.6M output + 9.2M prompt = 44.8M tokens; drafter-only 10.3 %; 86.1 % completed.
+- **Finetune (friday).** LoRA narrow64 (r64, layers 34-35), plain SFT, LR 1e-4, 2 epochs, rows cut at the cap
+  left out (34,106 rows), 8,527 steps, 19 Nov 13:13 to 20 Nov 01:47 IST. Adapter
+  models/target-drift/d5-target-sft/g8k0; wandb d5-target-sft-g8k0. Held-out eval: CE 0.501 -> 0.397,
+  token match 87.05 % -> 87.05 %, KL 0.093.
+- **3090 evaluation** (results/d5g8k0-3090/report.md; 20 Nov 02:14 to 05:58 IST, failed 0). Strict DFlash,
+  pinned drafter, finetuned target vs original target (28 Oct strict records, identity re-checked 8/8):
+  - tokens per round x1.035 [1.024, 1.046] on 2,240 prompts (x1.016 [1.010, 1.022] on 1,371 prompts with
+    length within 10 %); rounds x0.973; length x1.006 (not a length effect).
+  - throughput x1.110 [1.046, 1.183] vs hook-strict on 160 prompts, 3 passes, 0 contaminated calls; but the
+    speed set length is x1.073 and wall time x0.966 [0.917, 1.026] (n.s.); per set gsm8k x1.039, math500 x0.998,
+    mt-bench x1.252.
+  - accuracy -1.34 points [-2.41, -0.31], McNemar p 0.018 (83.84 % vs 85.18 %); HumanEval -5.49 (131 vs 140).
+- **Verdict.** First target-side acceptance gain that is clearly above noise (earlier target lines: x1.004,
+  x1.008), but small and it costs accuracy. Weaker than the drafter-side stack (x1.163, -0.22 pt).
+- **Relaxed rule (delta-4) on the finetuned target, 3090 (20 Nov 12:39-16:32 IST, failed 0).** Folder
+  `results/d5g8k0-relax-3090` (report.md, summary.json). Pinned (frozen) DFlash drafter; LoRA target + delta-4-k1-m2-ledger,
+  2240 prompts; baselines reused (28 Oct base strict and base delta-4; smoke identity 8/8 for base delta-4); speed
+  arms strict, hook-strict, delta-4, d5g8k0-strict, d5g8k0-delta4, 3 passes, 160 prompts, 0 contaminated calls.
+  - finetuned + delta-4 vs original + delta-4: tokens/round x1.026 [1.016, 1.035] (length-matched x1.012); drafter-only
+    share 2.29 % vs 2.22 %; accuracy -2.05 points [-3.21, -0.89], p 0.00075 (82.28 % vs 84.33 %; math500 -4.40);
+    throughput x1.080 [1.027, 1.142], wall time x0.922, length x0.997 (gain mostly mt-bench x1.18; graded sets ~x1.00).
+  - finetuned + delta-4 vs original strict (full stack): throughput x1.185 [1.129, 1.245], wall time x0.861;
+    tokens/round x1.161; accuracy -2.90 points [-4.15, -1.65], p 6e-6.
+  - same window: original delta-4 vs strict x1.097 (equal to 13 Nov). Drafter-side stack (AUF + delta-4) stays better:
+    x1.163 for -0.22 points.
+  - **Verdict.** The relaxed rule stacks on the finetuned target (x1.185), but the accuracy costs add up (-2.9 pt).
+    Not a useful trade against the drafter-side stack.
+- **praj repeat of E8 (20 Nov 12:10-13:28 IST, failed 0).** Folder `results/e8-g8k0` (e8-fullset-correctness.md,
+  praj-rounds.md, block-replay/summary.md). Both targets run again on the praj Blackwell GPU (paired, same GPU).
+  - block replay: benchmark cache x1.017 [1.011, 1.022], dev cache x1.011 [1.003, 1.019]; zero-adapter control x1.001
+    and x1.002 (the GPU change alone is small). mt-bench x1.046 is the largest set.
+  - full set, strict, pinned drafter: tokens per round x1.034 [1.023, 1.045], rounds x0.972, length x1.005;
+    accuracy -1.8 points [-2.9, -0.8], McNemar p 0.001 (83.9 % vs 85.7 %); humaneval -6.1, math500 -3.2.
+  - Agrees with the 3090 result (x1.035, -1.34 points). Same verdict.
+- **gp2 opening probe (praj, 20 Nov 13:28-15:44 IST, failed 0).** Folder `results/gp2-opening-probe` (summary.md).
+  600 prompts x 9 arms (greedy opening + 8 sampled 32-token openings, then greedy strict continuation).
+  Chat+stem, guarded: held-out x1.007 [0.991, 1.023]; oracle x1.099 (upper bound, selection noise); persistence
+  r 0.03 (the best opening of a prompt does not stay best). All sets: held-out x1.001. **Decision NO-GO**: the
+  start of the answer does not make the rest easier to draft. Confirms G-P (28 Oct, x1.013).
+
+## 23. Line 9b again: F1-oldfull (full finetune) on the 3090, strict and delta-4 (20 Nov)
+
+- **What.** The 29 Oct full finetune of the target (section 12.2; all 36 layers, trained on praj) evaluated again
+  on the friday 3090 with the pinned (frozen) DFlash drafter, with the strict rule and with delta-4-k1-m2-ledger.
+  Checkpoint copied from praj flowdrift (sha256 match; shard1 9e0deb47..., shard2 2dc2dbd8...) to
+  models/target-drift/overnight-1029/F1-oldfull. Baselines reused: 28 Oct 3090 strict and delta-4 records
+  (smoke identity 8/8 for each). Folder `results/f1-3090` (report.md, summary.json, f1-fullset-correctness.md);
+  outputs `results/f1-3090-fullset`, `results/f1-3090-speed`.
+- **Dates.** 20 Nov 17:23 to 22:20 IST, failed 0. Full set 17:25 to 19:47 IST; speed 19:55 to 22:19 IST
+  (exclusive, 3 passes, 160 prompts, 2,880 calls, 0 contaminated; hook-strict identity 576/576).
+- **Finetuned + strict vs original + strict** (2,240 prompts):
+  - accuracy -3.35 points [-4.78, -1.92], McNemar p 5e-6 (81.83 % vs 85.18 %); humaneval -14.0 (117 vs 140),
+    gsm8k -3.1, math500 -2.2, mbpp 0.0. (praj 29 Oct: -4.15 points.)
+  - tokens per round x1.034 [1.024, 1.044] (length-matched x1.031); rounds x0.900; length x0.931.
+  - throughput x1.054 [1.010, 1.101], wall time x0.902, length x0.951.
+- **Finetuned + delta-4 vs original + delta-4:**
+  - accuracy -4.51 points [-5.98, -3.08], p 1e-9 (79.82 % vs 84.33 %); gsm8k -4.8, math500 -3.8, humaneval -7.9.
+  - tokens per round x1.021 [1.011, 1.031] (length-matched x1.016); drafter-only share 2.21 % vs 2.22 %;
+    rounds x0.938; length x0.958.
+  - throughput x1.088 [1.038, 1.138], wall time x0.864.
+- **Full stack (finetuned + delta-4) vs original strict:** throughput x1.194 [1.147, 1.239], wall time x0.807;
+  tokens per round x1.155; accuracy -5.36 points [-6.88, -3.84], p 3e-12.
+- **Same window:** original delta-4 vs strict x1.097 (equal to 13 Nov and to the LoRA run).
+- **Checked in the main thread** from the raw records: pass counts, tokens per round (7.825 / 7.665 / 7.001 /
+  6.773), drafter-only shares and the four throughput ratios (per call, median over passes) agree with report.md.
+- **Verdict.** FAIL, same as 29 Oct. The full finetune gives the highest stack speed so far (x1.194), but most of
+  the gain is shorter answers (length x0.93 to x0.96), and the accuracy cost is the largest of all target lines
+  (-3.4 pt strict, -5.4 pt stacked). The drafter-side stack (AUF + delta-4: x1.163, -0.22 pt) stays the best trade.
+  Target-side lines compared: LoRA g8k0 + delta-4 x1.185 for -2.90 pt; F1 + delta-4 x1.194 for -5.36 pt.
+
+## 24. Line 14: drafter-led delta-4 rollouts on the DFlash data mix and drafter D5 (14 to 18 Nov)
+
+- **Question.** Does the drafter keep more tokens per round when it trains on a larger, DFlash-style prompt mix
+  (drafter leads, the target checks with delta-4)?
+- **Prompt sets (CPU, friday).** Nemotron Post-Training V2 English (chat, code, math, stem) + CodeAlpaca-20k,
+  downloaded 14 Nov (data/target-drift/hf/raw, manifest-2026-11-14.json). The DFlash paper gives no per-subset
+  ratio, so the mix is proportional to the source sizes. dflash10-v1 = 80,000 train prompts (chat 35,434, stem
+  20,039, math 13,518, code 9,879, CodeAlpaca 1,130) + the 48 co-align-v1 dev rows; prompt cap 1,024 tokens,
+  dedup, 13-gram decontamination against GSM8K, MATH-500, HumanEval, MBPP and MT-Bench
+  (scripts/dflash10_prompts.py; results/dflash10-rollouts/README.md). dflash5-v1 = the first 40,000 train rows
+  of dflash10-v1 (user, 15 Nov: "5 % of the dflash rollouts"; scripts/dflash_prefix_subset.py).
+- **Rollouts dflash5-delta4 (15 to 17 Nov).** Pinned DFlash-b16 drafter, rule delta-4-k1-m2-ledger, cap 512.
+  The run moved between harshajarvis and friday five times because other users stopped the jobs (resumed each
+  time from the saved shards; checksums matched at each copy). The 80K run (dflash10-delta4) was stopped at 685
+  rows. Done 17 Nov 21:04 IST on friday: 40,048 rows (40,000 train + 48 dev), 17.63M output tokens (mean
+  440.7), tokens per round 4.74, 2.68 admissions per 100 tokens; 25,578 rows (64 %) at the 512 cap.
+- **Cap fix (17 Nov).** Sample of 64 cut prompts at cap 2048: 59/64 complete, mean 1,114 tokens, first 512 tokens
+  equal to the old rows 64/64. Regeneration of the 25,539 cut rows at cap 2048 started on friday, then on praj
+  (flowday, 6 and then 8 workers; 8 workers were not faster: 333 against 353 tok/s, the GPU compute is the
+  limit). Stopped 18 Nov about 16:20 IST at the user's request. At least 8,775 regenerated rows existed at
+  08:04 IST (used for D5-new; friday 1,840, praj rest 458, the rest from rest2); the final count was not recorded
+  before the deletion.
+  Code: scripts/dflash_replace_capped.py, tests/test_dflash_capfix.py.
+- **Drafter training on harshajarvis.** Same recipe as drafter-auf (AUF loss, LR 1e-4, seed 17, pinned init,
+  labels = target argmax), configs/dflash5-v1.json, results/dflash5-train/run-harshajarvis.sh.
+  - D5-drafterled: dflash5-delta4 at cap 512, 39,947 rows, 3 epochs, 29,960 steps, 18 Nov 01:00 to 07:58
+    IST. Dev decode tokens per round (18 dev prompts): 5.81 at the start, best 5.90 at step 7,500, 5.86 at
+    the end. Log /home/vipen/Documents/viplol/logs/dflash5-train-harshajarvis.
+  - D5-new: snapshot with 8,775 cut rows replaced by the cap-2048 rows; ended 18 Nov 16:05 IST; dev best 5.94 at
+    step 12,500, late steps 5.77 to 5.81 (D5-drafterled 5.83 to 5.90). No sign of a gain; not evaluated on the 3090.
+  - Checkpoints on friday: models/target-drift/dflash5-v1/{D5-drafterled, D5-new}.
+- **3090 speed of D5-drafterled checkpoint 7,500 (18 Nov, results/d5-3090).** Exclusive, 160 prompts, 3 passes,
+  2,880 calls, 0 contaminated; speed run 13:15 to 15:40 IST. Recomputed in the main thread from records.jsonl
+  (per call, median over passes):
+
+  | Pair | Throughput | Tokens per round (pass 0) |
+  |---|---:|---|
+  | d5old-delta4 / strict | x1.175 | 6.166 / 5.221 |
+  | auf-delta4 / strict | x1.163 (same as 13 Nov) | 6.107 / 5.221 |
+  | d5old-delta4 / auf-delta4 | x1.010 [0.986, 1.034], n.s. | |
+  | d5old-strict / strict | x1.028 | 5.388 / 5.221 |
+  | d5old-strict / auf-strict | x0.991 (gsm8k x0.949) | 5.388 / 5.438 |
+
+  The full set of d5old-delta4 was stopped at the user's request (18 Nov 16:20 IST) at gsm8k 1,319/1,319 and
+  math500 176/500; it is not graded, so there is no accuracy result for D5.
+- **Data deleted (18 Nov ~16:20 IST, user request).** User: "delete all the target rollout data, we need rollouts
+  from drafter". The delta-4 rows are 97.3 % target top-1 tokens, so they count as target rollouts. All
+  *-delta4 answer sets were deleted on friday, praj and harshajarvis. Kept: prompt sets, capfix id lists, the D5
+  checkpoints.
+- **Verdict.** NO GAIN. A 5x larger and more varied prompt set did not beat drafter-auf (x1.010, n.s.). The
+  drafter-side stack AUF + delta-4 (x1.163, -0.22 pt) stays the best result.
+
+## 25. Line 13 preliminary runs: drafter free run, short delta-4 rollouts and stream SFT (18 Nov)
+
+These runs came before the 10 % drafter-only line (section 22).
+
+- **Free-run pilot (praj, 18 Nov 16:38 to 16:49 IST, failed 0).** Run dflash5-free-pilot: 256 dflash5-v1 prompts,
+  pinned drafter, free mode (all draft tokens accepted; the target gives only features and the bonus token),
+  cap 2048. 237/256 (93 %) at the cap; every capped row loops; median loop start at token 83; only 26K of 488K
+  output tokens come before the first repeated 16-gram, and that text is broken. Target agreement 89 %.
+  Sizing: 42M tokens (5 % of the estimated DFlash token count) would need about 20,658 prompts
+  (results/dflash5-free/size.json). Verdict: the text is not usable for SFT; full run not launched.
+- **dflash5-pinned-delta4 (praj, 18 Nov 17:05 to 19:06 IST).** Pinned drafter, delta-4, cap 2048. Stopped at
+  2,774 rows because the drafter-only share was only 2.3 % (user: "only 3% is drafter token, very low").
+- **Rule sweep (praj, 18 Nov 19:11 to 22:34 IST).** Section 22 and results/dflash5-free/rule-sweep.md: with
+  k_min 1 the drafter-only share stays at 3.2 to 3.9 %; g8-k0 gives 10.3 % with clean text; g16-k0 loops (67 %).
+  Loop-guard rules (configs/vd-v1/relax-*-lg8.json; admission.py loop_guard, tests/test_loop_guard.py) were
+  prepared but not run.
+- **Stream SFT d5-target-sft-stream (friday, 18 Nov 18:58 to 19:36 IST).** LoRA narrow64 (layers 34-35), LR 1e-4,
+  trained while the rows arrived, on the 2,774 dflash5-pinned-delta4 rows only (686 steps); eval KL 0.085.
+  Stopped when the rollout run changed; not evaluated. Code scripts/d5_target_stream_sft.py,
+  results/d5-target-sft/run-friday.sh; wandb run 1f5686d898be.
+- **Stopped chain lora-target-3090 (20 Nov 12:47 to 12:48 IST).** A second eval chain for the g8k0 LoRA (block
+  replay, full set, speed) from another session. Stopped by hand after 11 of 160 block-replay prompts because the
+  d5g8k0-relax-3090 chain used the GPU. No result; the d5g8k0-3090 and d5g8k0-relax-3090 runs (section 22) cover it.
+
+## 26. Line 15: DSpark drafter pair, GPU smoke test (20 Nov)
+
+- **What.** Official DeepSeek DSpark drafter for Qwen3-4B (deepseek-ai/dspark_qwen3_4b_block7, rev 3457dff1;
+  models/dspark_qwen3_4b_block7, 1.39B parameters, block 7). Official code github.com/deepseek-ai/DeepSpec
+  (rev 005e03b8, MIT; third_party/deepspec, configs/deepspec-source.json) ported to transformers 4.57
+  (scripts/dspark_model.py, scripts/dspark_speculation.py; tests/test_dspark.py pass on the CPU, including
+  parity with the upstream code). No official block-16 DSpark exists.
+- **Smoke (friday 3090, 20 Nov 16:41 to 16:44 IST, exit 0).** results/dspark-smoke (smoke.json, smoke.log).
+  12 prompts (3 each of gsm8k, math500, humaneval, mt-bench), cap 512, greedy strict, no timing.
+  - Committed tokens per target round: DSpark 5.04, DFlash-b16 4.51 (same 12 prompts).
+  - Output identical to the plain target output: DSpark 5/12, DFlash 6/12 (similar rate for both drafters; not
+    checked further).
+  - DSpark per-position acceptance 0.85 to 0.88; confidence head mean 0.93 on accepted tokens, 0.68 on the first
+    rejected token.
+- **Verdict.** The port runs on the GPU. 12 prompts are too few to rank the drafters. Not done: full set, speed,
+  and the fair pair deepseek-ai/dflash_qwen3_4b_block7 (same training data as DSpark).
+
+## 26b. Line 15: DSpark vs DFlash free rollouts, 6 prompts (21 Nov)
+
+- **What.** User request 21 Nov: show that the DSpark drafter writes better free rollouts. Each drafter writes
+  alone (free mode as dr_v1_collect --mode free: all drafts kept, no check; the target reads each block and adds
+  1 bonus token). Greedy, cap 2,048. Script scripts/free_rollout_compare.py. Folder results/dspark-free-compare
+  (dspark-free.json, dflash-free.json, run logs).
+- **Prompts.** 6 rows of dflash5-free-pilot-v1 (same input_ids as the 18 Nov DFlash free pilot): coal/acid rain,
+  haunted mansion, quaternion C#, cell wall, log limit (the deck examples of slides 4-5) and mbpp:train:102.
+- **Arms.** dspark-k7 (official deepseek-ai/dspark_qwen3_4b_block7, 7 drafts per round); dflash-k15 (pinned
+  DFlash-b16, 15 drafts); dflash-k7 (DFlash-b16, first 7 drafts only: the same target share as DSpark).
+- **Dates.** friday 3090, 21 Nov 01:11 to 01:15 IST, GPU shared with another user's job (11.8 GB, not ours). The
+  first DSpark attempt ran out of memory at load (target + DSpark did not fit in 11.4 GB). Fix: DSpark
+  embed_tokens and lm_head are bit-identical to the Qwen3-4B tied embedding (checked in the script before
+  sharing), so the DSpark arm uses the target tensors and reads its state on the CPU. Numbers are unchanged.
+- **Result** (loop = distinct 32-gram ratio of the last 512 tokens < 0.5; stop = a stop token within the cap):
+
+| Arm | Stop on their own | Loop | Mean output tokens |
+|---|---:|---:|---:|
+| dflash-k15 | 1 / 6 | 5 / 6 | 1,709.5 |
+| dflash-k7 | 2 / 6 | 5 / 6 | 1,590.7 |
+| dspark-k7 | 4 / 6 | 2 / 6 | 924.2 |
+
+  DSpark loops on cell wall and log limit; its other answers are readable with small slips ("acid rainwater
+  vapor"). The share of drafts equal to the target argmax is high for looping text (the target also follows a
+  loop), so it is not used as a quality measure. dflash-k15 is not token-identical to the 18 Nov pilot (first
+  differences at tokens 1 to 42; that run used the batched collector), but the text is of the same kind.
+- **Verdict.** Supports the DSpark proposal (fewer loops in free runs, also at an equal block size). 6 prompts
+  only: the 256-prompt pilot is the real test. Deck slide 17 (dspark-free).
+
+## 26c. Line 15: DSpark vs DFlash free rollouts, 256 pilot prompts on praj (21 Nov)
+
+- **What.** User 21 Nov: "run the rollout on praj, and copy the data". Same script and arms as section 26b
+  (scripts/free_rollout_compare.py: dspark-k7, dflash-k15, dflash-k7; free mode, greedy, cap 2,048) on the 256 train
+  prompts of dflash5-free-pilot-v1 (the slide-4 pilot set; prompts.jsonl sha256 fb6fa483..., same on praj).
+- **Run.** praj RTX PRO 6000 (Slurm job 1526, GPU shared: about 71 GB in use by other work), flowday only, env specrnn
+  with pylibs (transformers 4.57.6, torch 2.13). Two processes under the overnight GPU lock: A = dflash shard 0/2;
+  B = dspark (all), then dflash shard 1/2. 21 Nov 01:38 to 02:22 IST, all exits 0. Files:
+  results/dspark-free-compare/run-praj.sh, push-to-praj.sh, pull-from-praj.sh, praj-logs/.
+- **Copied back to friday (master).** Records data/target-drift/dspark-free-compare/{dspark.shard0of1,
+  dflash.shard0of2,dflash.shard1of2}.jsonl (+ .meta; sha256 equal to praj). Merged here (CPU):
+  results/dspark-free-compare/dspark-free-256.json and dflash-free-256.json.
+- **Check.** dflash-k15 is token-identical to the 18 Nov praj pilot (dflash5-free-pilot) on 256 of 256 prompts.
+  The friday 6-prompt run (26b) differed from it, and friday vs praj DSpark outputs differ after 16 to 111 tokens:
+  free runs follow small GPU numeric differences (quaternion: no loop on friday, loop on praj).
+- **Result** (256 prompts; clean = a stop token within the cap and no loop):
+
+| Arm | Clean | Loop | At cap | Mean output tokens | Median loop start (16-gram) |
+|---|---:|---:|---:|---:|---:|
+| dflash-k15 | 19 (7.4 %) | 237 (92.6 %) | 237 | 1,906.8 | 83 |
+| dflash-k7 | 80 (31.3 %) | 172 (67.2 %) | 176 | 1,559.4 | - |
+| dspark-k7 | 139 (54.3 %) | 105 (41.0 %) | 116 | 1,273.7 | 159 |
+
+  Per domain, clean / prompts: dspark chat 51/112, code 15/32, math 19/51, stem 54/61; dflash-k7 chat 23/112,
+  code 12/32, math 19/51, stem 26/61; dflash-k15 chat 14/112, code 2/32, math 0/51, stem 3/61.
+  Paired with dflash-k7: dspark clean and dflash-k7 not on 77 prompts, the reverse on 18.
+- **Verdict.** DSpark free runs loop much less than DFlash, also at the same block size (41 % vs 67 %), and loops
+  start later. But 4 in 10 DSpark answers still loop, so a loop guard is still needed for drafter-written data.
+  The 6-prompt test (26b, 2/6 loops) was optimistic. Deck slide 17 updated to these numbers.
+
+## 27. File index, November lines
+
+| Line (section) | Documents | Result directories |
+|---|---|---|
+| 11 (19) | docs/drafter-rollouts-v1-plan-2026-11-11.md | results/drafter-rollouts-v1*, results/drafter-rollouts-v1-smoke |
+| 12 (20) | results/stack-3090/final-report.json | results/stack-3090, results/stack-3090-fullset, results/stack-3090-fullset-smoke, results/stack-3090-speed, results/stack-3090-speed-smoke |
+| failure analysis (21) | docs/failure-analysis-2026-11-17.md | results/failure-analysis |
+| 13 (22, 25) | docs/e8-praj-and-opening-probe-2026-11-20.md | results/dflash5-free, results/d5-target-sft, results/d5g8k0-3090, results/d5g8k0-3090-fullset, results/d5g8k0-3090-fullset-smoke, results/d5g8k0-3090-speed, results/d5g8k0-3090-speed-smoke, results/d5g8k0-relax-3090, results/d5g8k0-relax-3090-fullset, results/d5g8k0-relax-3090-fullset-smoke, results/d5g8k0-relax-3090-speed, results/d5g8k0-relax-3090-speed-smoke, results/e8-g8k0, results/gp2-opening-probe, results/lora-target-3090 (stopped) |
+| 9b again (23) | results/f1-3090/report.md | results/f1-3090, results/f1-3090-fullset, results/f1-3090-fullset-smoke, results/f1-3090-speed, results/f1-3090-speed-smoke |
+| 14 (24) | results/dflash10-rollouts/README.md | results/dflash10-rollouts, results/dflash5-train, results/d5-3090, results/d5-3090-fullset (partial), results/d5-3090-speed, results/d5-3090-speed-smoke |
+| 15 (26, 26b, 26c) | configs/deepspec-source.json | results/dspark-smoke, results/dspark-free-compare |
+| mid-eval | docs/mid-eval-material-2026-11-20.md | none |
+
+Older output folders not named elsewhere: results/dflash-vd-v1-delta-1-k0, results/dflash-vd-v1-delta-2-k1-m2-ledger, results/dflash-vd-v1-delta-4-k1-m2-ledger
+(line 8 DFlash eval logs), results/vd-v1-d1-smoke, results/vd-v1-d3-fullset, results/vd-v1-d3-parity,
+results/vd-v1-d3-smoke, results/vd-v1-d3-speed, results/vd-v1-d3-speed-smoke, results/vd-v1-speed-smoke,
+results/vd-v1-3090-fullset-smoke, results/vd-v1-3090-speed-smoke (line 8); results/mdpd-v1-full-s17-r01-smoke, results/mdpd-v1-full-s17-r02-smoke, results/mdpd-v1-full-s17-r03-smoke
+(line 3).
