@@ -17,3 +17,6 @@ results/**/*.log
 results/**/*.out
 results/**/*.lock
 results/**/DONE
+
+# grade-input/: local symlinks to the full-set output folders (absolute paths on friday)
+results/**/grade-input/

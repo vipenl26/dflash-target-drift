@@ -1,0 +1,214 @@
+{
+  "time": "2026-11-20 02:14:31 IST",
+  "adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+  "adapter_sha256": "e9201eb985b54814703838b30621c49a8844bb75aac853676f5ed8bb601212a5",
+  "load_path": "vd_v1_fullset.load_models(target_adapter=...): PeftModel.from_pretrained, merge_and_unload(safe_merge=True)",
+  "r": 64,
+  "lora_alpha": 128,
+  "scale": 2.0,
+  "layers_to_transform": [
+    34,
+    35
+  ],
+  "target_modules": [
+    "down_proj",
+    "gate_proj",
+    "k_proj",
+    "o_proj",
+    "q_proj",
+    "up_proj",
+    "v_proj"
+  ],
+  "lora_tensors": 28,
+  "lora_modules": 14,
+  "lora_parameters": 7340032,
+  "trainable_parameters_in_record": 7340032,
+  "unpaired": [],
+  "weights_compared": 398,
+  "weights_changed": 14,
+  "unexpected_changes": [],
+  "unchanged_adapted": [],
+  "missing_in_model": [],
+  "layers_changed": [
+    34,
+    35
+  ],
+  "min_cosine": 0.9995162948778675,
+  "mean_relative_change": 0.1081203648022243,
+  "lora_layers_left": [],
+  "load_seconds": 4.652470827102661,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "peak_allocated_gib": 8.640096187591553,
+  "modules": {
+    "model.layers.34.mlp.down_proj": {
+      "shape": [
+        2560,
+        9728
+      ],
+      "changed": true,
+      "changed_fraction": 0.974755585193634,
+      "cosine": 0.9998115668649782,
+      "change_norm": 10.243950843811035,
+      "expected_norm": 10.242095947265625,
+      "relative_change": 0.08644979447126389
+    },
+    "model.layers.34.mlp.gate_proj": {
+      "shape": [
+        9728,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9808812737464905,
+      "cosine": 0.999887149240216,
+      "change_norm": 13.506608009338379,
+      "expected_norm": 13.505119323730469,
+      "relative_change": 0.11261438578367233
+    },
+    "model.layers.34.mlp.up_proj": {
+      "shape": [
+        9728,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9782071113586426,
+      "cosine": 0.9998537933285301,
+      "change_norm": 12.545492172241211,
+      "expected_norm": 12.54369831085205,
+      "relative_change": 0.09852442145347595
+    },
+    "model.layers.34.self_attn.k_proj": {
+      "shape": [
+        1024,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9844650626182556,
+      "cosine": 0.9999201541357385,
+      "change_norm": 4.44750452041626,
+      "expected_norm": 4.447163105010986,
+      "relative_change": 0.1349058896303177
+    },
+    "model.layers.34.self_attn.o_proj": {
+      "shape": [
+        2560,
+        4096
+      ],
+      "changed": true,
+      "changed_fraction": 0.9779025912284851,
+      "cosine": 0.9998574167071984,
+      "change_norm": 7.792614459991455,
+      "expected_norm": 7.791477680206299,
+      "relative_change": 0.09979584068059921
+    },
+    "model.layers.34.self_attn.q_proj": {
+      "shape": [
+        4096,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9856418967247009,
+      "cosine": 0.9999609619791092,
+      "change_norm": 14.334474563598633,
+      "expected_norm": 14.334097862243652,
+      "relative_change": 0.19801491498947144
+    },
+    "model.layers.34.self_attn.v_proj": {
+      "shape": [
+        1024,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9769001007080078,
+      "cosine": 0.9998381776055391,
+      "change_norm": 4.271642684936523,
+      "expected_norm": 4.270991802215576,
+      "relative_change": 0.09371387958526611
+    },
+    "model.layers.35.mlp.down_proj": {
+      "shape": [
+        2560,
+        9728
+      ],
+      "changed": true,
+      "changed_fraction": 0.9650306701660156,
+      "cosine": 0.9995162948778675,
+      "change_norm": 6.082277774810791,
+      "expected_norm": 6.079390525817871,
+      "relative_change": 0.053571559488773346
+    },
+    "model.layers.35.mlp.gate_proj": {
+      "shape": [
+        9728,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.977496862411499,
+      "cosine": 0.9998122490294321,
+      "change_norm": 10.941471099853516,
+      "expected_norm": 10.93945026397705,
+      "relative_change": 0.08665293455123901
+    },
+    "model.layers.35.mlp.up_proj": {
+      "shape": [
+        9728,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9739891290664673,
+      "cosine": 0.9997358687737958,
+      "change_norm": 9.424211502075195,
+      "expected_norm": 9.421730041503906,
+      "relative_change": 0.07279618084430695
+    },
+    "model.layers.35.self_attn.k_proj": {
+      "shape": [
+        1024,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9841667413711548,
+      "cosine": 0.999917746859152,
+      "change_norm": 4.667637348175049,
+      "expected_norm": 4.667267322540283,
+      "relative_change": 0.1328270435333252
+    },
+    "model.layers.35.self_attn.o_proj": {
+      "shape": [
+        2560,
+        4096
+      ],
+      "changed": true,
+      "changed_fraction": 0.9786737561225891,
+      "cosine": 0.9998269126458832,
+      "change_norm": 6.817890167236328,
+      "expected_norm": 6.81674337387085,
+      "relative_change": 0.09035366028547287
+    },
+    "model.layers.35.self_attn.q_proj": {
+      "shape": [
+        4096,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9831121563911438,
+      "cosine": 0.9999437307076638,
+      "change_norm": 11.878908157348633,
+      "expected_norm": 11.878318786621094,
+      "relative_change": 0.16218231618404388
+    },
+    "model.layers.35.self_attn.v_proj": {
+      "shape": [
+        1024,
+        2560
+      ],
+      "changed": true,
+      "changed_fraction": 0.9778614044189453,
+      "cosine": 0.9998301672063765,
+      "change_norm": 3.9112279415130615,
+      "expected_norm": 3.9105889797210693,
+      "relative_change": 0.09128228574991226
+    }
+  },
+  "problems": [],
+  "ok": true
+}

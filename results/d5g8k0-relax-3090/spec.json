@@ -1,0 +1,28 @@
+[
+  {
+    "name": "d5g8k0-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+    "target_checkpoint": null,
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-20: Qwen3-4B + d5-target-sft g8k0 LoRA (safe_merge), pinned DFlash drafter, strict rule (lossless)",
+    "compare_with": ["strict", "hook-strict"]
+  },
+  {
+    "name": "d5g8k0-delta4",
+    "rule": "delta-4-k1-m2-ledger",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+    "target_checkpoint": null,
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 relaxed evaluation 2026-11-20: Qwen3-4B + d5-target-sft g8k0 LoRA (safe_merge), pinned DFlash drafter, delta-4 rule",
+    "compare_with": ["strict", "delta-4", "d5g8k0-strict"]
+  }
+]

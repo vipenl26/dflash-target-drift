@@ -1,0 +1,1830 @@
+{
+  "generated": "2026-11-20 05:58:02 IST",
+  "title": "Finetuned target on the RTX 3090: d5g8k0-strict against the pinned target (strict DFlash)",
+  "label": "d5g8k0-strict",
+  "adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+  "inputs": {
+    "fullset_dir": "/home/vipen/Documents/viplol/target-drift/results/d5g8k0-3090-fullset",
+    "base_fullset_dir": "/home/vipen/Documents/viplol/target-drift/results/vd-v1-3090-fullset",
+    "grades_json": "/home/vipen/Documents/viplol/target-drift/results/d5g8k0-3090/d5g8k0-fullset-correctness.json",
+    "speed_dir": "/home/vipen/Documents/viplol/target-drift/results/d5g8k0-3090-speed",
+    "adapter_check": "/home/vipen/Documents/viplol/target-drift/results/d5g8k0-3090/adapter-check.json",
+    "smoke_dir": "/home/vipen/Documents/viplol/target-drift/results/d5g8k0-3090-fullset-smoke"
+  },
+  "fullset_missing": [],
+  "efficiency": {
+    "all": {
+      "gsm8k": {
+        "n": 1319,
+        "tokens_per_round": 6.420851519657218,
+        "tokens_per_round_strict": 6.246499430230561,
+        "tokens_per_round_ratio": 1.0279119675546373,
+        "tokens_per_round_ci": [
+          1.016166319133905,
+          1.0408023318973003
+        ],
+        "rounds_ratio": 0.9763662758932892,
+        "rounds_ci": [
+          0.9597424371348032,
+          0.9936901254285048
+        ],
+        "length_ratio": 1.0034088203225846,
+        "length_ci": [
+          0.9818155903021087,
+          1.0270362424847632
+        ],
+        "committed_ratio": 1.0036185797074648,
+        "acceptance_factor": 0.9728459552610923
+      },
+      "math500": {
+        "n": 500,
+        "tokens_per_round": 8.10001429650961,
+        "tokens_per_round_strict": 7.77765560573336,
+        "tokens_per_round_ratio": 1.0414467684244877,
+        "tokens_per_round_ci": [
+          1.024420255716134,
+          1.059688677622863
+        ],
+        "rounds_ratio": 0.961378362458276,
+        "rounds_ci": [
+          0.9324518640459835,
+          0.9911589232910684
+        ],
+        "length_ratio": 1.0009307383942234,
+        "length_ci": [
+          0.9691008639009224,
+          1.033906012247881
+        ],
+        "committed_ratio": 1.0012243888153975,
+        "acceptance_factor": 0.9602027010106442
+      },
+      "humaneval": {
+        "n": 164,
+        "tokens_per_round": 6.7336377473363775,
+        "tokens_per_round_strict": 6.4375167246454374,
+        "tokens_per_round_ratio": 1.0459992626593524,
+        "tokens_per_round_ci": [
+          0.9975523871664869,
+          1.1011150835292884
+        ],
+        "rounds_ratio": 0.9962536794219963,
+        "rounds_ci": [
+          0.9418881688871692,
+          1.0551039735679624
+        ],
+        "length_ratio": 1.041676500395663,
+        "length_ci": [
+          0.9632602108454923,
+          1.1345207221047284
+        ],
+        "committed_ratio": 1.042080614097075,
+        "acceptance_factor": 0.9560236184656539
+      },
+      "mbpp": {
+        "n": 257,
+        "tokens_per_round": 6.074258109040718,
+        "tokens_per_round_strict": 5.852716841039487,
+        "tokens_per_round_ratio": 1.0378527227641998,
+        "tokens_per_round_ci": [
+          0.9875637479816326,
+          1.096980361582168
+        ],
+        "rounds_ratio": 0.9780627742153223,
+        "rounds_ci": [
+          0.9270824524194625,
+          1.0283886353276643
+        ],
+        "length_ratio": 1.0149195040710586,
+        "length_ci": [
+          0.9321942152617835,
+          1.108523222743999
+        ],
+        "committed_ratio": 1.0150851132536791,
+        "acceptance_factor": 0.9635278475125223
+      },
+      "pooled": {
+        "n": 2240,
+        "tokens_per_round": 7.0090909753661546,
+        "tokens_per_round_strict": 6.7733110192388155,
+        "tokens_per_round_ratio": 1.0348101475714955,
+        "tokens_per_round_ci": [
+          1.0243983367251082,
+          1.04599008734627
+        ],
+        "rounds_ratio": 0.9727125098392393,
+        "rounds_ci": [
+          0.957646696241833,
+          0.9874601442641775
+        ],
+        "length_ratio": 1.006317921592704,
+        "length_ci": [
+          0.9871945071328876,
+          1.0260718937121645
+        ],
+        "committed_ratio": 1.0065727758513827,
+        "acceptance_factor": 0.9663608366682639
+      }
+    },
+    "both_completed": {
+      "gsm8k": {
+        "n": 1312,
+        "tokens_per_round": 6.3697307698579655,
+        "tokens_per_round_strict": 6.23645304568528,
+        "tokens_per_round_ratio": 1.021370757255183,
+        "tokens_per_round_ci": [
+          1.0137912134495264,
+          1.029039848056328
+        ],
+        "rounds_ratio": 0.9727633248730965,
+        "rounds_ci": [
+          0.9591751700872524,
+          0.9862697536511471
+        ],
+        "length_ratio": 0.9933771117472078,
+        "length_ci": [
+          0.9828537592130927,
+          1.0035703315947335
+        ],
+        "committed_ratio": 0.993552013755704,
+        "acceptance_factor": 0.9790763960066623
+      },
+      "math500": {
+        "n": 418,
+        "tokens_per_round": 7.871093877285021,
+        "tokens_per_round_strict": 7.729079996189145,
+        "tokens_per_round_ratio": 1.0183739696271608,
+        "tokens_per_round_ci": [
+          1.0062639880865019,
+          1.0314729005261856
+        ],
+        "rounds_ratio": 0.9745943027723967,
+        "rounds_ci": [
+          0.9495831361533997,
+          0.9998391208267987
+        ],
+        "length_ratio": 0.9924823167796171,
+        "length_ci": [
+          0.96644801904555,
+          1.0188996014771063
+        ],
+        "committed_ratio": 0.9925014688903406,
+        "acceptance_factor": 0.9819575419490664
+      },
+      "humaneval": {
+        "n": 160,
+        "tokens_per_round": 6.458682865683155,
+        "tokens_per_round_strict": 6.485323079808684,
+        "tokens_per_round_ratio": 0.9958922302254346,
+        "tokens_per_round_ci": [
+          0.9734599336505847,
+          1.0194355047503931
+        ],
+        "rounds_ratio": 0.9726155866078965,
+        "rounds_ci": [
+          0.9265962305962986,
+          1.019140470872466
+        ],
+        "length_ratio": 0.9684715359983772,
+        "length_ci": [
+          0.925727805088972,
+          1.0111389258567192
+        ],
+        "committed_ratio": 0.9686203056989574,
+        "acceptance_factor": 1.0041247131465576
+      },
+      "mbpp": {
+        "n": 250,
+        "tokens_per_round": 5.747284033865288,
+        "tokens_per_round_strict": 5.770303164416906,
+        "tokens_per_round_ratio": 0.9960107588984981,
+        "tokens_per_round_ci": [
+          0.9773287560731386,
+          1.0145957476286278
+        ],
+        "rounds_ratio": 0.984509847311352,
+        "rounds_ci": [
+          0.9503124664606963,
+          1.020079864547321
+        ],
+        "length_ratio": 0.9805680885972108,
+        "length_ci": [
+          0.9479994325095752,
+          1.0133475186515368
+        ],
+        "committed_ratio": 0.9805824001636243,
+        "acceptance_factor": 1.0040052188852997
+      },
+      "pooled": {
+        "n": 2140,
+        "tokens_per_round": 6.7040438952734815,
+        "tokens_per_round_strict": 6.601386116935721,
+        "tokens_per_round_ratio": 1.0155509428655285,
+        "tokens_per_round_ci": [
+          1.0091658523745821,
+          1.0220452205723913
+        ],
+        "rounds_ratio": 0.9745766280137096,
+        "rounds_ci": [
+          0.9632930523101255,
+          0.9860727610670191
+        ],
+        "length_ratio": 0.9896232133129762,
+        "length_ci": [
+          0.9786553774027955,
+          1.0006179044193826
+        ],
+        "committed_ratio": 0.9897322134740301,
+        "acceptance_factor": 0.9846871858326977
+      }
+    },
+    "similar_length": {
+      "gsm8k": {
+        "n": 876,
+        "tokens_per_round": 6.538386030171523,
+        "tokens_per_round_strict": 6.433861762840837,
+        "tokens_per_round_ratio": 1.0162459610081107,
+        "tokens_per_round_ci": [
+          1.0091349158439489,
+          1.0233431816261334
+        ],
+        "rounds_ratio": 0.9819150285351934,
+        "rounds_ci": [
+          0.9741403499992844,
+          0.989549750325174
+        ],
+        "length_ratio": 0.9977378607756132,
+        "length_ci": [
+          0.994326179468127,
+          1.001093844566238
+        ],
+        "committed_ratio": 0.997867181802054,
+        "acceptance_factor": 0.9840137509702919
+      },
+      "math500": {
+        "n": 244,
+        "tokens_per_round": 8.147767857142858,
+        "tokens_per_round_strict": 7.9143191044408905,
+        "tokens_per_round_ratio": 1.0294970103708574,
+        "tokens_per_round_ci": [
+          1.0156868619347807,
+          1.0426636871858457
+        ],
+        "rounds_ratio": 0.9644482716201255,
+        "rounds_ci": [
+          0.9501266286175177,
+          0.979355961910662
+        ],
+        "length_ratio": 0.9927843076204561,
+        "length_ci": [
+          0.9859838432229954,
+          0.9998112733112452
+        ],
+        "committed_ratio": 0.9928966122902596,
+        "acceptance_factor": 0.9713481340171822
+      },
+      "humaneval": {
+        "n": 98,
+        "tokens_per_round": 6.681878970244066,
+        "tokens_per_round_strict": 6.7385390428211585,
+        "tokens_per_round_ratio": 0.9915916384520388,
+        "tokens_per_round_ci": [
+          0.9706083397797849,
+          1.0137383381589626
+        ],
+        "rounds_ratio": 1.0045340050377833,
+        "rounds_ci": [
+          0.9806168642172541,
+          1.0281594685057576
+        ],
+        "length_ratio": 0.9959793222286043,
+        "length_ci": [
+          0.9854580333721906,
+          1.0067276047901055
+        ],
+        "committed_ratio": 0.9960875199362041,
+        "acceptance_factor": 1.0084796616085705
+      },
+      "mbpp": {
+        "n": 153,
+        "tokens_per_round": 5.979007092198581,
+        "tokens_per_round_strict": 5.915213723284589,
+        "tokens_per_round_ratio": 1.0107846262025795,
+        "tokens_per_round_ci": [
+          0.994608336485766,
+          1.0261400652370338
+        ],
+        "rounds_ratio": 0.9912823397075365,
+        "rounds_ci": [
+          0.9738404387788384,
+          1.00985510981332
+        ],
+        "length_ratio": 1.001979159215013,
+        "length_ci": [
+          0.9924368094513629,
+          1.0113241641738682
+        ],
+        "committed_ratio": 1.0019729492025007,
+        "acceptance_factor": 0.9893304410029501
+      },
+      "pooled": {
+        "n": 1371,
+        "tokens_per_round": 6.866901993355482,
+        "tokens_per_round_strict": 6.756698181818182,
+        "tokens_per_round_ratio": 1.0163103055030416,
+        "tokens_per_round_ci": [
+          1.010495741850261,
+          1.0221373536384917
+        ],
+        "rounds_ratio": 0.9807127272727273,
+        "rounds_ci": [
+          0.9744588387681195,
+          0.9869901563169154
+        ],
+        "length_ratio": 0.9965962167715645,
+        "length_ci": [
+          0.99364222970802,
+          0.9995382022761645
+        ],
+        "committed_ratio": 0.9967084514652665,
+        "acceptance_factor": 0.9839514512302732
+      }
+    },
+    "identical_outputs": {
+      "gsm8k": {
+        "n": 11,
+        "tokens_per_round": 7.4447852760736195,
+        "tokens_per_round_strict": 7.441717791411043,
+        "tokens_per_round_ratio": 1.0004122011541632,
+        "tokens_per_round_ci": [
+          1.0,
+          1.00117556010981
+        ],
+        "rounds_ratio": 1.0,
+        "rounds_ci": [
+          1.0,
+          1.0
+        ],
+        "length_ratio": 1.0,
+        "length_ci": [
+          1.0,
+          1.0
+        ],
+        "committed_ratio": 1.0004122011541632,
+        "acceptance_factor": 0.9995879686856202
+      },
+      "math500": {
+        "n": 3,
+        "tokens_per_round": 11.815384615384616,
+        "tokens_per_round_strict": 11.815384615384616,
+        "tokens_per_round_ratio": 1.0,
+        "tokens_per_round_ci": [
+          1.0,
+          1.0
+        ],
+        "rounds_ratio": 1.0,
+        "rounds_ci": [
+          1.0,
+          1.0
+        ],
+        "length_ratio": 1.0,
+        "length_ci": [
+          1.0,
+          1.0
+        ],
+        "committed_ratio": 1.0,
+        "acceptance_factor": 1.0
+      },
+      "humaneval": {
+        "n": 0,
+        "tokens_per_round": null,
+        "tokens_per_round_strict": null,
+        "tokens_per_round_ratio": null,
+        "tokens_per_round_ci": [
+          null,
+          null
+        ],
+        "rounds_ratio": null,
+        "rounds_ci": [
+          null,
+          null
+        ],
+        "length_ratio": null,
+        "length_ci": [
+          null,
+          null
+        ],
+        "committed_ratio": null,
+        "acceptance_factor": null
+      },
+      "mbpp": {
+        "n": 4,
+        "tokens_per_round": 6.988235294117647,
+        "tokens_per_round_strict": 6.988235294117647,
+        "tokens_per_round_ratio": 1.0,
+        "tokens_per_round_ci": [
+          1.0,
+          1.0
+        ],
+        "rounds_ratio": 1.0,
+        "rounds_ci": [
+          1.0,
+          1.0
+        ],
+        "length_ratio": 1.0,
+        "length_ci": [
+          1.0,
+          1.0
+        ],
+        "committed_ratio": 1.0,
+        "acceptance_factor": 1.0
+      },
+      "pooled": {
+        "n": 18,
+        "tokens_per_round": 7.9600840336134455,
+        "tokens_per_round_strict": 7.957983193277311,
+        "tokens_per_round_ratio": 1.0002639915522704,
+        "tokens_per_round_ci": [
+          1.0,
+          1.0007824777169847
+        ],
+        "rounds_ratio": 1.0,
+        "rounds_ci": [
+          1.0,
+          1.0
+        ],
+        "length_ratio": 1.0,
+        "length_ci": [
+          1.0,
+          1.0
+        ],
+        "committed_ratio": 1.0002639915522704,
+        "acceptance_factor": 0.9997360781208762
+      }
+    }
+  },
+  "identical_outputs": {
+    "gsm8k": {
+      "paired": 1319,
+      "identical": 11
+    },
+    "math500": {
+      "paired": 500,
+      "identical": 3
+    },
+    "humaneval": {
+      "paired": 164,
+      "identical": 0
+    },
+    "mbpp": {
+      "paired": 257,
+      "identical": 4
+    },
+    "pooled": {
+      "paired": 2240,
+      "identical": 18
+    }
+  },
+  "lengths": {
+    "strict": {
+      "gsm8k": {
+        "prompts": 1319,
+        "mean_output_tokens": 302.475360121304,
+        "cap_hits": 2
+      },
+      "math500": {
+        "prompts": 500,
+        "mean_output_tokens": 790.77,
+        "cap_hits": 62
+      },
+      "humaneval": {
+        "prompts": 164,
+        "mean_output_tokens": 439.2134146341463,
+        "cap_hits": 0
+      },
+      "mbpp": {
+        "prompts": 257,
+        "mean_output_tokens": 336.43579766536965,
+        "cap_hits": 3
+      },
+      "pooled": {
+        "prompts": 2240,
+        "mean_output_tokens": 425.37723214285717,
+        "cap_hits": 67
+      }
+    },
+    "d5g8k0-strict": {
+      "gsm8k": {
+        "prompts": 1319,
+        "mean_output_tokens": 303.50644427596666,
+        "cap_hits": 5
+      },
+      "math500": {
+        "prompts": 500,
+        "mean_output_tokens": 791.506,
+        "cap_hits": 63
+      },
+      "humaneval": {
+        "prompts": 164,
+        "mean_output_tokens": 457.5182926829268,
+        "cap_hits": 4
+      },
+      "mbpp": {
+        "prompts": 257,
+        "mean_output_tokens": 341.45525291828795,
+        "cap_hits": 5
+      },
+      "pooled": {
+        "prompts": 2240,
+        "mean_output_tokens": 428.06473214285717,
+        "cap_hits": 77
+      }
+    }
+  },
+  "fullset_complete": true,
+  "accuracy": {
+    "accuracy": {
+      "strict": {
+        "gsm8k": {
+          "passed": 1214,
+          "n": 1319,
+          "accuracy": 0.9203942380591357
+        },
+        "math500": {
+          "passed": 394,
+          "n": 500,
+          "accuracy": 0.788
+        },
+        "humaneval": {
+          "passed": 140,
+          "n": 164,
+          "accuracy": 0.8536585365853658
+        },
+        "mbpp": {
+          "passed": 160,
+          "n": 257,
+          "accuracy": 0.622568093385214
+        },
+        "pooled": {
+          "passed": 1908,
+          "n": 2240,
+          "accuracy": 0.8517857142857143
+        }
+      },
+      "d5g8k0-strict": {
+        "gsm8k": {
+          "passed": 1201,
+          "n": 1319,
+          "accuracy": 0.910538286580743
+        },
+        "math500": {
+          "passed": 387,
+          "n": 500,
+          "accuracy": 0.774
+        },
+        "humaneval": {
+          "passed": 131,
+          "n": 164,
+          "accuracy": 0.7987804878048781
+        },
+        "mbpp": {
+          "passed": 159,
+          "n": 257,
+          "accuracy": 0.6186770428015564
+        },
+        "pooled": {
+          "passed": 1878,
+          "n": 2240,
+          "accuracy": 0.8383928571428572
+        }
+      }
+    },
+    "vs_strict": {
+      "gsm8k": {
+        "n": 1319,
+        "diff_points": -0.9855951478392722,
+        "ci_points": [
+          -2.2744503411675514,
+          0.22744503411675512
+        ],
+        "arm_only": 28,
+        "reference_only": 41,
+        "mcnemar_p": 0.14803218069275836,
+        "arm_accuracy": 0.910538286580743,
+        "reference_accuracy": 0.9203942380591357
+      },
+      "math500": {
+        "n": 500,
+        "diff_points": -1.4000000000000001,
+        "ci_points": [
+          -4.3999999999999995,
+          1.4000000000000001
+        ],
+        "arm_only": 23,
+        "reference_only": 30,
+        "mcnemar_p": 0.4101027163746913,
+        "arm_accuracy": 0.774,
+        "reference_accuracy": 0.788
+      },
+      "humaneval": {
+        "n": 164,
+        "diff_points": -5.487804878048781,
+        "ci_points": [
+          -10.365853658536585,
+          -0.6097560975609756
+        ],
+        "arm_only": 4,
+        "reference_only": 13,
+        "mcnemar_p": 0.049041748046875,
+        "arm_accuracy": 0.7987804878048781,
+        "reference_accuracy": 0.8536585365853658
+      },
+      "mbpp": {
+        "n": 257,
+        "diff_points": -0.38910505836575876,
+        "ci_points": [
+          -3.11284046692607,
+          2.3346303501945527
+        ],
+        "arm_only": 6,
+        "reference_only": 7,
+        "mcnemar_p": 1.0,
+        "arm_accuracy": 0.6186770428015564,
+        "reference_accuracy": 0.622568093385214
+      },
+      "pooled": {
+        "n": 2240,
+        "diff_points": -1.3392857142857142,
+        "ci_points": [
+          -2.410714285714286,
+          -0.3113839285714448
+        ],
+        "arm_only": 61,
+        "reference_only": 91,
+        "mcnemar_p": 0.018367392110610604,
+        "arm_accuracy": 0.8383928571428572,
+        "reference_accuracy": 0.8517857142857143
+      }
+    },
+    "vs_strict_both_completed": {
+      "gsm8k": {
+        "n": 1312,
+        "diff_points": -0.8384146341463415,
+        "ci_points": [
+          -2.057926829268293,
+          0.38109756097560976
+        ],
+        "arm_only": 27,
+        "reference_only": 38,
+        "mcnemar_p": 0.21453919400817845,
+        "arm_accuracy": 0.9146341463414634,
+        "reference_accuracy": 0.9230182926829268
+      },
+      "math500": {
+        "n": 418,
+        "diff_points": -1.4354066985645932,
+        "ci_points": [
+          -4.0669856459330145,
+          0.9569377990430622
+        ],
+        "arm_only": 12,
+        "reference_only": 18,
+        "mcnemar_p": 0.361594608053565,
+        "arm_accuracy": 0.8947368421052632,
+        "reference_accuracy": 0.9090909090909091
+      },
+      "humaneval": {
+        "n": 160,
+        "diff_points": -5.0,
+        "ci_points": [
+          -10.0,
+          -0.625
+        ],
+        "arm_only": 4,
+        "reference_only": 12,
+        "mcnemar_p": 0.076812744140625,
+        "arm_accuracy": 0.80625,
+        "reference_accuracy": 0.85625
+      },
+      "mbpp": {
+        "n": 250,
+        "diff_points": -0.4,
+        "ci_points": [
+          -2.8000000000000003,
+          2.0
+        ],
+        "arm_only": 5,
+        "reference_only": 6,
+        "mcnemar_p": 1.0,
+        "arm_accuracy": 0.632,
+        "reference_accuracy": 0.636
+      },
+      "pooled": {
+        "n": 2140,
+        "diff_points": -1.2149532710280373,
+        "ci_points": [
+          -2.2429906542056073,
+          -0.23364485981308408
+        ],
+        "arm_only": 48,
+        "reference_only": 74,
+        "mcnemar_p": 0.023216360221353732,
+        "arm_accuracy": 0.8696261682242991,
+        "reference_accuracy": 0.8817757009345795
+      }
+    },
+    "coverage": {
+      "strict": 2240,
+      "d5g8k0-strict": 2240
+    },
+    "missing": [],
+    "grader_errors": 0,
+    "generated": "2026-11-20 00:27 UTC / 2026-11-20 05:57 IST"
+  },
+  "speed": {
+    "input_dir": "/home/vipen/Documents/viplol/target-drift/results/d5g8k0-3090-speed",
+    "status": "FINAL",
+    "status_reasons": [],
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "host": "friday",
+    "passes": 3,
+    "ar_passes": 1,
+    "limit": null,
+    "arms": [
+      "strict",
+      "hook-strict",
+      "d5g8k0-strict"
+    ],
+    "calls": 1920,
+    "scheduled": 1920,
+    "complete_prompts": 160,
+    "clean_prompts": 160,
+    "contaminated_calls": 0,
+    "contaminated_prompts": 0,
+    "start": "2026-11-20 03:45:25 IST",
+    "end": "2026-11-20 05:57:48 IST",
+    "hours": 2.206405699584219,
+    "hook_strict_identity": {
+      "compared": 576,
+      "equal": 576,
+      "mismatches": []
+    },
+    "pairs": {
+      "d5g8k0-strict / hook-strict": {
+        "num": "d5g8k0-strict",
+        "den": "hook-strict",
+        "available": true,
+        "prompts": 160,
+        "throughput": {
+          "num": "d5g8k0-strict",
+          "den": "hook-strict",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 1.1103203621774747,
+          "ci": [
+            1.0463521862421186,
+            1.1826065954572194
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0386080896719805,
+              "ci": [
+                1.0039893434111153,
+                1.0733959528223924
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9978432981887313,
+              "ci": [
+                0.9389532537368729,
+                1.0622640064792954
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0548436235141447,
+              "ci": [
+                0.9609077895176956,
+                1.1798333612105538
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1555186562749566,
+              "ci": [
+                1.0023273346257326,
+                1.382329763474641
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.2516179637368965,
+              "ci": [
+                1.076857994996746,
+                1.4783760233719627
+              ]
+            }
+          }
+        },
+        "wall_time": {
+          "num": "d5g8k0-strict",
+          "den": "hook-strict",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.9664898276074316,
+          "ci": [
+            0.9165025702348077,
+            1.0256198071637006
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9511197541042884,
+              "ci": [
+                0.8837813390320911,
+                1.0174660096628876
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9882501838376492,
+              "ci": [
+                0.8199073275573293,
+                1.2084533229654142
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9996926964995951,
+              "ci": [
+                0.8786446092912954,
+                1.1527669470832609
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9875608594702221,
+              "ci": [
+                0.9096078420713293,
+                1.0620622936128046
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9461895343291208,
+              "ci": [
+                0.8972770026394045,
+                1.0116737247053584
+              ]
+            }
+          }
+        },
+        "length": {
+          "num": "d5g8k0-strict",
+          "den": "hook-strict",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.0731133354299285,
+          "ci": [
+            0.9837324037322639,
+            1.1792138789058118
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9878406708595387,
+              "ci": [
+                0.9353799546660463,
+                1.0400599750377384
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9861188228761799,
+              "ci": [
+                0.841732389146754,
+                1.162001832033467
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0545194663762592,
+              "ci": [
+                0.864945490460002,
+                1.3517319606139444
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1411449973247727,
+              "ci": [
+                0.9633337226300228,
+                1.3988166070357744
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.1842678182661766,
+              "ci": [
+                0.9981145174548243,
+                1.4463215860958725
+              ]
+            }
+          }
+        },
+        "tokens_per_round": {
+          "ratio": 1.1125742325672692,
+          "ci": [
+            1.0489438112536784,
+            1.1849509519438304
+          ],
+          "prompts": 160
+        }
+      },
+      "d5g8k0-strict / strict": {
+        "num": "d5g8k0-strict",
+        "den": "strict",
+        "available": true,
+        "prompts": 160,
+        "throughput": {
+          "num": "d5g8k0-strict",
+          "den": "strict",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 1.106783565011589,
+          "ci": [
+            1.0427672357031696,
+            1.1796598644924237
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0378405783974718,
+              "ci": [
+                1.0038328277044533,
+                1.0718980348705935
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9937289705718184,
+              "ci": [
+                0.9361893065982835,
+                1.0561261888630487
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0506969380828246,
+              "ci": [
+                0.9578640785302458,
+                1.1745320077709247
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1523031723284012,
+              "ci": [
+                0.9986373157775683,
+                1.3805323018295257
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.247735553507504,
+              "ci": [
+                1.07343074207068,
+                1.4754171114362509
+              ]
+            }
+          }
+        },
+        "wall_time": {
+          "num": "d5g8k0-strict",
+          "den": "strict",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.9695783072263928,
+          "ci": [
+            0.9195502808086581,
+            1.0287903583582065
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9518231329756465,
+              "ci": [
+                0.88523372582909,
+                1.0172057404437973
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.992341827680379,
+              "ci": [
+                0.8242491273752737,
+                1.21309554253652
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0036380883534404,
+              "ci": [
+                0.8819492590386173,
+                1.1580554023705947
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9903166325741497,
+              "ci": [
+                0.9124483221390788,
+                1.0649385943154606
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9491336645309867,
+              "ci": [
+                0.9001526757859614,
+                1.014444396487405
+              ]
+            }
+          }
+        },
+        "length": {
+          "num": "d5g8k0-strict",
+          "den": "strict",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.0731133354299285,
+          "ci": [
+            0.9837324037322639,
+            1.1792138789058118
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9878406708595387,
+              "ci": [
+                0.9353799546660463,
+                1.0400599750377384
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9861188228761799,
+              "ci": [
+                0.841732389146754,
+                1.162001832033467
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0545194663762592,
+              "ci": [
+                0.864945490460002,
+                1.3517319606139444
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1411449973247727,
+              "ci": [
+                0.9633337226300228,
+                1.3988166070357744
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.1842678182661766,
+              "ci": [
+                0.9981145174548243,
+                1.4463215860958725
+              ]
+            }
+          }
+        },
+        "tokens_per_round": {
+          "ratio": 1.1125742325672692,
+          "ci": [
+            1.0489438112536784,
+            1.1849509519438304
+          ],
+          "prompts": 160
+        }
+      },
+      "d5g8k0-strict / ar": {
+        "num": "d5g8k0-strict",
+        "den": "ar",
+        "available": true,
+        "prompts": 160,
+        "throughput": {
+          "num": "d5g8k0-strict",
+          "den": "ar",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 4.404002014597172,
+          "ci": [
+            4.059219278386352,
+            4.79145857596135
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 4.740329270957419,
+              "ci": [
+                4.488909129124284,
+                5.013316281959722
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 6.062943811191577,
+              "ci": [
+                5.537618088449378,
+                6.646333579818656
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 5.300680499496607,
+              "ci": [
+                4.706947403809051,
+                5.971088302309638
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 4.778208255869199,
+              "ci": [
+                4.1057478118732496,
+                5.69050019973263
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 3.210150742149402,
+              "ci": [
+                2.7774395327646295,
+                3.788863970122814
+              ]
+            }
+          }
+        },
+        "wall_time": {
+          "num": "d5g8k0-strict",
+          "den": "ar",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.24185281492398794,
+          "ci": [
+            0.22066969838395672,
+            0.26393577602574353
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.21026415139176588,
+              "ci": [
+                0.19801804648050922,
+                0.22373586914165403
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.15878321418409436,
+              "ci": [
+                0.13889603981115337,
+                0.18285219635538366
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.18679825313567575,
+              "ci": [
+                0.15468559501889376,
+                0.22624273026458636
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.23077230015213213,
+              "ci": [
+                0.20973007925398968,
+                0.25055617361096905
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.3861257468521188,
+              "ci": [
+                0.33929076556158105,
+                0.43282949177516505
+              ]
+            }
+          }
+        },
+        "length": {
+          "num": "d5g8k0-strict",
+          "den": "ar",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.06512028416124,
+          "ci": [
+            0.983445333116961,
+            1.1586095706460853
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9967213114754099,
+              "ci": [
+                0.9552621784355301,
+                1.0420088832681438
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.9626937057585613,
+              "ci": [
+                0.8579895902564739,
+                1.069586591109775
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9901578577363073,
+              "ci": [
+                0.7786899581362338,
+                1.2938684160884621
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.1026781098128424,
+              "ci": [
+                0.9279121780049944,
+                1.3574350366396777
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.2395218528203213,
+              "ci": [
+                1.0524893221898703,
+                1.4965133619474733
+              ]
+            }
+          }
+        }
+      },
+      "strict / ar": {
+        "num": "strict",
+        "den": "ar",
+        "available": true,
+        "prompts": 160,
+        "throughput": {
+          "num": "strict",
+          "den": "ar",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 3.9790995763033927,
+          "ci": [
+            3.6402077773893238,
+            4.365458692437964
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 4.567492705167641,
+              "ci": [
+                4.361385180047769,
+                4.809559185694187
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 6.101204645068157,
+              "ci": [
+                5.591896450052962,
+                6.662009633313102
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 5.04491857487336,
+              "ci": [
+                4.700472474816352,
+                5.4048554315083335
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 4.146658944116342,
+              "ci": [
+                3.9477738764325148,
+                4.378497557899748
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 2.57278133425417,
+              "ci": [
+                2.2531743152044648,
+                3.026660537517274
+              ]
+            }
+          }
+        },
+        "wall_time": {
+          "num": "strict",
+          "den": "ar",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 0.24944123968268223,
+          "ci": [
+            0.2256760392647237,
+            0.27427201336919643
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.22090674633471608,
+              "ci": [
+                0.2091620035205234,
+                0.23405838660548978
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.1600085875199412,
+              "ci": [
+                0.13762057231765437,
+                0.1834885094977016
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.18612112802746983,
+              "ci": [
+                0.16756006822892408,
+                0.2060357676605431
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.23302880367896184,
+              "ci": [
+                0.21504492452583185,
+                0.24899827068838587
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.40681914600818886,
+              "ci": [
+                0.35168551969685485,
+                0.45777927460671514
+              ]
+            }
+          }
+        },
+        "length": {
+          "num": "strict",
+          "den": "ar",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 0.992551531133954,
+          "ci": [
+            0.9415793864455193,
+            1.0393627595444406
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0089899524061343,
+              "ci": [
+                0.9805145859430129,
+                1.0395930134760283
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.97624513742746,
+              "ci": [
+                0.8455510166314806,
+                1.0886384554056545
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9389659359621653,
+              "ci": [
+                0.8699966093678645,
+                1.0068855917039286
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.966290973012098,
+              "ci": [
+                0.8990958709065021,
+                1.0167471285963459
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.04665670526709,
+              "ci": [
+                0.990163438454522,
+                1.1284650450155236
+              ]
+            }
+          }
+        }
+      },
+      "hook-strict / strict": {
+        "num": "hook-strict",
+        "den": "strict",
+        "available": true,
+        "prompts": 160,
+        "throughput": {
+          "num": "hook-strict",
+          "den": "strict",
+          "kind": "throughput",
+          "prompts": 160,
+          "ratio": 0.9968146155953137,
+          "ci": [
+            0.9956535547596684,
+            0.9979684688752081
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 0.9992610193564436,
+              "ci": [
+                0.9960813054656241,
+                1.0024839641144583
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 0.995876779826671,
+              "ci": [
+                0.9932716151902995,
+                0.998773356258253
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 0.9960689097996293,
+              "ci": [
+                0.9932656530249842,
+                0.998771938578227
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 0.9972172808036512,
+              "ci": [
+                0.9935199324654337,
+                1.0006394088720865
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 0.9968980868428887,
+              "ci": [
+                0.9950948156426874,
+                0.9985466196048942
+              ]
+            }
+          }
+        },
+        "wall_time": {
+          "num": "hook-strict",
+          "den": "strict",
+          "kind": "time",
+          "prompts": 160,
+          "ratio": 1.0031955635028325,
+          "ci": [
+            1.00203566664495,
+            1.0043654192963156
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.000739527139798,
+              "ci": [
+                0.9975221906767008,
+                1.0039341111142361
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0041402915067932,
+              "ci": [
+                1.0012281502445586,
+                1.0067739626375205
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0039466046592718,
+              "ci": [
+                1.0012295714112074,
+                1.0067800058873448
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0027904843306628,
+              "ci": [
+                0.9993609997103686,
+                1.0065223326936363
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0031115649614042,
+              "ci": [
+                1.0014554957841575,
+                1.0049293637955172
+              ]
+            }
+          }
+        },
+        "length": {
+          "num": "hook-strict",
+          "den": "strict",
+          "kind": "tokens",
+          "prompts": 160,
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "per_set": {
+            "gsm8k": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "math500": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "humaneval": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "mbpp": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            },
+            "mt-bench": {
+              "prompts": 32,
+              "ratio": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "tokens_per_round": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "prompts": 160
+        }
+      }
+    },
+    "arm_tables": {
+      "strict": {
+        "prompts": 160,
+        "turns": 192,
+        "tokens": 92213.0,
+        "seconds": 614.3128685855772,
+        "tokens_per_second": 150.10755059114345,
+        "rounds": 17662.0,
+        "tokens_per_round": 5.220982901143699,
+        "committed_per_round": 5.231400747367229,
+        "ms_per_round": 34.781614119894535,
+        "mean_ttft_ms": 40.574398090636045,
+        "official_decode_tokens_per_second": 143.00880076598912
+      },
+      "hook-strict": {
+        "prompts": 160,
+        "turns": 192,
+        "tokens": 92213.0,
+        "seconds": 616.2759443677496,
+        "tokens_per_second": 149.62940034046477,
+        "rounds": 17662.0,
+        "tokens_per_round": 5.220982901143699,
+        "committed_per_round": 5.231400747367229,
+        "ms_per_round": 34.89276097654567,
+        "mean_ttft_ms": 40.589716742639816,
+        "official_decode_tokens_per_second": 142.54135961037557,
+        "admissions_per_100": 0.0
+      },
+      "d5g8k0-strict": {
+        "prompts": 160,
+        "turns": 192,
+        "tokens": 98955.0,
+        "seconds": 595.6244312305935,
+        "tokens_per_second": 166.13656997842318,
+        "rounds": 17036.0,
+        "tokens_per_round": 5.808581826719887,
+        "committed_per_round": 5.820321671753933,
+        "ms_per_round": 34.96269260569344,
+        "mean_ttft_ms": 39.925406862797296,
+        "official_decode_tokens_per_second": 152.6929241385686,
+        "admissions_per_100": 0.0
+      },
+      "ar": {
+        "prompts": 160,
+        "turns": 192,
+        "tokens": 92905.0,
+        "seconds": 2462.7558352702763,
+        "tokens_per_second": 37.72399954127166,
+        "rounds": 92717.0,
+        "tokens_per_round": 1.0020276756150437,
+        "committed_per_round": 1.0,
+        "ms_per_round": 26.56207421799968,
+        "mean_ttft_ms": 39.98290717087608,
+        "official_decode_tokens_per_second": 38.007345252292346
+      }
+    },
+    "fullset_agreement": {
+      "strict/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "strict/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "strict/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "strict/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "hook-strict/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "hook-strict/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "hook-strict/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "hook-strict/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "d5g8k0-strict/gsm8k": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "d5g8k0-strict/math500": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "d5g8k0-strict/humaneval": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      },
+      "d5g8k0-strict/mbpp": {
+        "calls": 96,
+        "found": 96,
+        "prefix_agree": 96,
+        "exact": 96
+      }
+    },
+    "adapter_identity": [
+      {
+        "path": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+        "sha256": {
+          "adapter_model.safetensors": "e9201eb985b54814703838b30621c49a8844bb75aac853676f5ed8bb601212a5"
+        }
+      }
+    ],
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 0
+    }
+  },
+  "adapter_check": {
+    "time": "2026-11-20 02:14:31 IST",
+    "adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+    "adapter_sha256": "e9201eb985b54814703838b30621c49a8844bb75aac853676f5ed8bb601212a5",
+    "load_path": "vd_v1_fullset.load_models(target_adapter=...): PeftModel.from_pretrained, merge_and_unload(safe_merge=True)",
+    "r": 64,
+    "lora_alpha": 128,
+    "scale": 2.0,
+    "layers_to_transform": [
+      34,
+      35
+    ],
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "lora_tensors": 28,
+    "lora_modules": 14,
+    "lora_parameters": 7340032,
+    "trainable_parameters_in_record": 7340032,
+    "unpaired": [],
+    "weights_compared": 398,
+    "weights_changed": 14,
+    "unexpected_changes": [],
+    "unchanged_adapted": [],
+    "missing_in_model": [],
+    "layers_changed": [
+      34,
+      35
+    ],
+    "min_cosine": 0.9995162948778675,
+    "mean_relative_change": 0.1081203648022243,
+    "lora_layers_left": [],
+    "load_seconds": 4.652470827102661,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "peak_allocated_gib": 8.640096187591553,
+    "problems": [],
+    "ok": true
+  },
+  "smoke_identity": {
+    "available": true,
+    "compared": 8,
+    "equal": 8
+  },
+  "earlier": {
+    "available": true,
+    "file": "/home/vipen/Documents/viplol/target-drift/results/stack-3090/final-report.json",
+    "lossless": {
+      "paired": 2240,
+      "identical": 2240,
+      "differ": 0,
+      "hash_differs": 0,
+      "identical_fraction": 1.0
+    },
+    "strict_accuracy": {
+      "passed": 1908,
+      "n": 2240,
+      "accuracy": 0.8517857142857143
+    }
+  }
+}

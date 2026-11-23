@@ -1,0 +1,15 @@
+[
+  {
+    "name": "d5g8k0-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+    "target_checkpoint": null,
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-20: Qwen3-4B + d5-target-sft g8k0 LoRA (merged with safe_merge), pinned DFlash drafter, strict rule (lossless)",
+    "compare_with": ["strict", "hook-strict"]
+  }
+]

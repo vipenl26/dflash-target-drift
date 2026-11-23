@@ -1,0 +1,15 @@
+[
+  {
+    "name": "lora-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": "/home/vipen/Documents/viplol/models/target-drift/d5-target-sft/g8k0",
+    "target_checkpoint": null,
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "target LoRA d5-target-sft-g8k0 (layers 34-35, r64, 10% drafter-only rollouts, 2026-11-20) + original DFlash-b16 drafter (frozen) + strict rule",
+    "compare_with": ["strict"]
+  }
+]
