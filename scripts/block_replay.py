@@ -284,6 +284,17 @@ def replay_cache(target, cache, label=None, started=None):
     return records
 
 
+def limit_per_group(prompts, limit):
+    """The first `limit` prompts of each group, in the given order (--limit in pass 1 and pass 2)."""
+    per = defaultdict(int)
+    kept = []
+    for pr in prompts:
+        if per[pr['group']] < limit:
+            kept.append(pr)
+            per[pr['group']] += 1
+    return kept
+
+
 def compact(records):
     """Per-prompt records without the per-position tallies (the JSON stays small)."""
     out = []
@@ -352,7 +363,7 @@ def main():
     p.add_argument('--no-merge', action='store_true', help='Keep the adapter unmerged (exact LoRA forward instead of merged BF16 weights)')
     p.add_argument('--skip-missing', action='store_true', help='Skip adapters whose directory does not exist')
     p.add_argument('--skip-existing', action='store_true', help='Skip adapters whose output file already exists')
-    p.add_argument('--limit', type=int, help='Prompts per group (quick checks)')
+    p.add_argument('--limit', type=int, help='Prompts per group (quick checks; pass 1: prompts built, pass 2: cached prompts replayed)')
     p.add_argument('--summarize', nargs='*', help='Collect outputs (JSON files or directories) into a markdown table and exit')
     p.add_argument('--summary-output', help='With --summarize: also write the table to this file')
     p.add_argument('--draft', help='Trained drafter directory (co-align stages); cache and replay must use the same one')
@@ -383,13 +394,7 @@ def main():
         else:
             prompts, source = prompts_from_dflash(a.dflash_dir, a.datasets, tok)
         if a.limit:
-            per = defaultdict(int)
-            kept = []
-            for pr in prompts:
-                if per[pr['group']] < a.limit:
-                    kept.append(pr)
-                    per[pr['group']] += 1
-            prompts = kept
+            prompts = limit_per_group(prompts, a.limit)
         cache = dict(source=source, settings=vars(a), meta=meta, target_source=common.model_source('Qwen3-4B'),
                      draft_source=common.model_source('Qwen3-4B-DFlash-b16'), prompts=[])
         agree = total = 0
@@ -417,6 +422,8 @@ def main():
 
     cache = json.loads(cache_path.read_text())
     cache_name = cache_path.stem
+    if a.limit:  # pass 2 quick check (2026-11-20): the first L cached prompts of each group
+        cache['prompts'] = limit_per_group(cache['prompts'], a.limit)
     out_dir = common.ROOT / a.output_dir
     for adapter in a.adapter:
         adir = Path(adapter)

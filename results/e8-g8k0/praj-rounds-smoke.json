@@ -1,0 +1,67 @@
+{
+  "gsm8k": {
+    "prompts": 2,
+    "base_tpr": 5.294871794871795,
+    "g8k0_tpr": 5.27906976744186,
+    "ratio": 0.9970155977250971,
+    "base_tokens": 413,
+    "g8k0_tokens": 454,
+    "base_rounds": 78,
+    "g8k0_rounds": 86,
+    "identical_outputs": 0,
+    "base_completed": 2,
+    "g8k0_completed": 2
+  },
+  "math500": {
+    "prompts": 2,
+    "base_tpr": 8.56060606060606,
+    "g8k0_tpr": 8.928571428571429,
+    "ratio": 1.042983565107459,
+    "base_tokens": 1130,
+    "g8k0_tokens": 1125,
+    "base_rounds": 132,
+    "g8k0_rounds": 126,
+    "identical_outputs": 0,
+    "base_completed": 2,
+    "g8k0_completed": 2
+  },
+  "humaneval": {
+    "prompts": 2,
+    "base_tpr": 5.867549668874172,
+    "g8k0_tpr": 5.944099378881988,
+    "ratio": 1.0130462824053952,
+    "base_tokens": 886,
+    "g8k0_tokens": 957,
+    "base_rounds": 151,
+    "g8k0_rounds": 161,
+    "identical_outputs": 0,
+    "base_completed": 2,
+    "g8k0_completed": 2
+  },
+  "mbpp": {
+    "prompts": 2,
+    "base_tpr": 5.481203007518797,
+    "g8k0_tpr": 5.451327433628318,
+    "ratio": 0.9945494494822583,
+    "base_tokens": 729,
+    "g8k0_tokens": 616,
+    "base_rounds": 133,
+    "g8k0_rounds": 113,
+    "identical_outputs": 0,
+    "base_completed": 2,
+    "g8k0_completed": 2
+  },
+  "all": {
+    "prompts": 8,
+    "base_tpr": 6.392712550607287,
+    "g8k0_tpr": 6.48559670781893,
+    "ratio": 1.0145296940033413,
+    "base_tokens": 3158,
+    "g8k0_tokens": 3152,
+    "base_rounds": 494,
+    "g8k0_rounds": 486,
+    "identical_outputs": 0,
+    "base_completed": 8,
+    "g8k0_completed": 8
+  }
+}

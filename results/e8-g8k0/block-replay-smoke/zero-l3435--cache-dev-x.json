@@ -1,0 +1,3879 @@
+{
+  "adapter": "/data/group_ravi/users/pratyush.jena/misc/flowday/models/target-drift/e8-g8k0/zero-l3435",
+  "adapter_name": "zero-l3435",
+  "cache": "/data/group_ravi/users/pratyush.jena/misc/flowday/target-drift/results/levers-v1/block-replay/cache-dev-x.json",
+  "cache_name": "cache-dev-x",
+  "merged": true,
+  "settings": {
+    "config": "configs/levers-v1.json",
+    "source": "levers",
+    "reference_file": "results/levers-v1/reference-dev-x.json",
+    "extra_dev": null,
+    "dflash_dir": "results/dflash-baseline-vipen-3090",
+    "datasets": [
+      "gsm8k",
+      "math500",
+      "humaneval",
+      "mbpp",
+      "mt-bench"
+    ],
+    "cache": "results/levers-v1/block-replay/cache-dev-x.json",
+    "reference": false,
+    "adapter": [
+      "/data/group_ravi/users/pratyush.jena/misc/flowday/models/target-drift/d5-target-sft/g8k0",
+      "/data/group_ravi/users/pratyush.jena/misc/flowday/models/target-drift/e8-g8k0/zero-l3435"
+    ],
+    "output_dir": "results/e8-g8k0/block-replay-smoke",
+    "no_merge": false,
+    "skip_missing": false,
+    "skip_existing": false,
+    "limit": 2,
+    "summarize": null,
+    "summary_output": null,
+    "draft": null
+  },
+  "summary": {
+    "code": {
+      "prompts": 2,
+      "blocks": 9,
+      "positions": 91,
+      "tokens_per_round_orig": 4.888888888888889,
+      "tokens_per_round_new": 4.888888888888889,
+      "ratio": 1.0,
+      "ratio_ci": [
+        1.0,
+        1.0
+      ],
+      "hazard_orig": 0.16666666666666666,
+      "hazard_new": 0.16666666666666666,
+      "hazard_ratio": 1.0,
+      "implied_tau_orig": 5.675472642405627,
+      "implied_tau_new": 5.675472642405627,
+      "blocks_gained": 0,
+      "tokens_gained": 0,
+      "blocks_lost": 0,
+      "tokens_lost": 0,
+      "gained_by_tier": {
+        "<=0.5": 0,
+        "<=1": 0,
+        "<=2": 0,
+        "<=4": 0,
+        ">4": 0
+      },
+      "mismatch_recall_by_tier": {
+        "<=0.5": {
+          "hit": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "<=1": {
+          "hit": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "<=2": {
+          "hit": 0,
+          "total": 0,
+          "rate": null
+        },
+        "<=4": {
+          "hit": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        ">4": {
+          "hit": 0,
+          "total": 42,
+          "rate": 0.0
+        }
+      },
+      "matches_kept": {
+        "kept": 42,
+        "total": 42,
+        "rate": 1.0
+      }
+    },
+    "code-official": {
+      "prompts": 2,
+      "blocks": 105,
+      "positions": 1485,
+      "tokens_per_round_orig": 5.695238095238095,
+      "tokens_per_round_new": 5.609523809523809,
+      "ratio": 0.9849498327759197,
+      "ratio_ci": [
+        0.9686411149825784,
+        1.0
+      ],
+      "hazard_orig": 0.16440677966101694,
+      "hazard_new": 0.16695352839931152,
+      "hazard_ratio": 1.0154905335628226,
+      "implied_tau_orig": 5.738917228554678,
+      "implied_tau_new": 5.66750071471332,
+      "blocks_gained": 0,
+      "tokens_gained": 0,
+      "blocks_lost": 2,
+      "tokens_lost": 9,
+      "gained_by_tier": {
+        "<=0.5": 0,
+        "<=1": 0,
+        "<=2": 0,
+        "<=4": 0,
+        ">4": 0
+      },
+      "mismatch_recall_by_tier": {
+        "<=0.5": {
+          "hit": 1,
+          "total": 19,
+          "rate": 0.05263157894736842
+        },
+        "<=1": {
+          "hit": 0,
+          "total": 15,
+          "rate": 0.0
+        },
+        "<=2": {
+          "hit": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "<=4": {
+          "hit": 0,
+          "total": 40,
+          "rate": 0.0
+        },
+        ">4": {
+          "hit": 0,
+          "total": 549,
+          "rate": 0.0
+        }
+      },
+      "matches_kept": {
+        "kept": 839,
+        "total": 842,
+        "rate": 0.996437054631829
+      }
+    },
+    "general": {
+      "prompts": 2,
+      "blocks": 266,
+      "positions": 3920,
+      "tokens_per_round_orig": 3.274436090225564,
+      "tokens_per_round_new": 3.2857142857142856,
+      "ratio": 1.0034443168771527,
+      "ratio_ci": [
+        1.0,
+        1.0075376884422111
+      ],
+      "hazard_orig": 0.3037974683544304,
+      "hazard_new": 0.30275229357798167,
+      "hazard_ratio": 0.9965596330275229,
+      "implied_tau_orig": 3.281639334057472,
+      "implied_tau_new": 3.2927239250121345,
+      "blocks_gained": 3,
+      "tokens_gained": 6,
+      "blocks_lost": 3,
+      "tokens_lost": 3,
+      "gained_by_tier": {
+        "<=0.5": 3,
+        "<=1": 0,
+        "<=2": 0,
+        "<=4": 0,
+        ">4": 0
+      },
+      "mismatch_recall_by_tier": {
+        "<=0.5": {
+          "hit": 3,
+          "total": 43,
+          "rate": 0.06976744186046512
+        },
+        "<=1": {
+          "hit": 0,
+          "total": 58,
+          "rate": 0.0
+        },
+        "<=2": {
+          "hit": 0,
+          "total": 97,
+          "rate": 0.0
+        },
+        "<=4": {
+          "hit": 0,
+          "total": 184,
+          "rate": 0.0
+        },
+        ">4": {
+          "hit": 0,
+          "total": 2145,
+          "rate": 0.0
+        }
+      },
+      "matches_kept": {
+        "kept": 1389,
+        "total": 1393,
+        "rate": 0.9971284996410624
+      }
+    },
+    "math": {
+      "prompts": 2,
+      "blocks": 68,
+      "positions": 1001,
+      "tokens_per_round_orig": 6.955882352941177,
+      "tokens_per_round_new": 6.955882352941177,
+      "ratio": 1.0,
+      "ratio_ci": [
+        1.0,
+        1.0
+      ],
+      "hazard_orig": 0.12903225806451613,
+      "hazard_new": 0.12903225806451613,
+      "hazard_ratio": 1.0,
+      "implied_tau_orig": 6.900164580470109,
+      "implied_tau_new": 6.900164580470109,
+      "blocks_gained": 0,
+      "tokens_gained": 0,
+      "blocks_lost": 0,
+      "tokens_lost": 0,
+      "gained_by_tier": {
+        "<=0.5": 0,
+        "<=1": 0,
+        "<=2": 0,
+        "<=4": 0,
+        ">4": 0
+      },
+      "mismatch_recall_by_tier": {
+        "<=0.5": {
+          "hit": 0,
+          "total": 13,
+          "rate": 0.0
+        },
+        "<=1": {
+          "hit": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "<=2": {
+          "hit": 0,
+          "total": 7,
+          "rate": 0.0
+        },
+        "<=4": {
+          "hit": 0,
+          "total": 29,
+          "rate": 0.0
+        },
+        ">4": {
+          "hit": 0,
+          "total": 266,
+          "rate": 0.0
+        }
+      },
+      "matches_kept": {
+        "kept": 680,
+        "total": 681,
+        "rate": 0.9985315712187959
+      }
+    },
+    "math-extra": {
+      "prompts": 2,
+      "blocks": 113,
+      "positions": 1668,
+      "tokens_per_round_orig": 8.946902654867257,
+      "tokens_per_round_new": 9.070796460176991,
+      "ratio": 1.0138476755687438,
+      "ratio_ci": [
+        1.009765625,
+        1.0180360721442885
+      ],
+      "hazard_orig": 0.0855397148676171,
+      "hazard_new": 0.08433734939759036,
+      "hazard_ratio": 0.9859437751004015,
+      "implied_tau_orig": 8.894909972151368,
+      "implied_tau_new": 8.961479630620714,
+      "blocks_gained": 3,
+      "tokens_gained": 18,
+      "blocks_lost": 1,
+      "tokens_lost": 4,
+      "gained_by_tier": {
+        "<=0.5": 3,
+        "<=1": 0,
+        "<=2": 0,
+        "<=4": 0,
+        ">4": 0
+      },
+      "mismatch_recall_by_tier": {
+        "<=0.5": {
+          "hit": 3,
+          "total": 31,
+          "rate": 0.0967741935483871
+        },
+        "<=1": {
+          "hit": 0,
+          "total": 23,
+          "rate": 0.0
+        },
+        "<=2": {
+          "hit": 0,
+          "total": 34,
+          "rate": 0.0
+        },
+        "<=4": {
+          "hit": 0,
+          "total": 53,
+          "rate": 0.0
+        },
+        ">4": {
+          "hit": 0,
+          "total": 335,
+          "rate": 0.0
+        }
+      },
+      "matches_kept": {
+        "kept": 1191,
+        "total": 1192,
+        "rate": 0.9991610738255033
+      }
+    },
+    "all": {
+      "prompts": 10,
+      "blocks": 561,
+      "positions": 8165,
+      "tokens_per_round_orig": 5.342245989304812,
+      "tokens_per_round_new": 5.35650623885918,
+      "ratio": 1.0026693360026693,
+      "ratio_ci": [
+        0.9923371647509579,
+        1.0101754385964912
+      ],
+      "hazard_orig": 0.17367706919945725,
+      "hazard_new": 0.17320703653585928,
+      "hazard_ratio": 0.9972936400541274,
+      "implied_tau_orig": 5.485758951724232,
+      "implied_tau_new": 5.4981523285149745,
+      "blocks_gained": 6,
+      "tokens_gained": 24,
+      "blocks_lost": 6,
+      "tokens_lost": 16,
+      "gained_by_tier": {
+        "<=0.5": 6,
+        "<=1": 0,
+        "<=2": 0,
+        "<=4": 0,
+        ">4": 0
+      },
+      "mismatch_recall_by_tier": {
+        "<=0.5": {
+          "hit": 8,
+          "total": 108,
+          "rate": 0.07407407407407407
+        },
+        "<=1": {
+          "hit": 0,
+          "total": 102,
+          "rate": 0.0
+        },
+        "<=2": {
+          "hit": 0,
+          "total": 158,
+          "rate": 0.0
+        },
+        "<=4": {
+          "hit": 0,
+          "total": 310,
+          "rate": 0.0
+        },
+        ">4": {
+          "hit": 0,
+          "total": 3337,
+          "rate": 0.0
+        }
+      },
+      "matches_kept": {
+        "kept": 4141,
+        "total": 4150,
+        "rate": 0.9978313253012048
+      }
+    }
+  },
+  "records": [
+    {
+      "prompt_id": "gsm8k:train:7319",
+      "group": "math",
+      "blocks": 32,
+      "acc_orig": 236,
+      "acc_new": 236,
+      "tokens_gained": 0,
+      "tokens_lost": 0,
+      "blocks_detail": [
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "gsm8k:train:7433",
+      "group": "math",
+      "blocks": 36,
+      "acc_orig": 169,
+      "acc_new": 169,
+      "tokens_gained": 0,
+      "tokens_lost": 0,
+      "blocks_detail": [
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          6,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "mbpp:train:47",
+      "group": "code",
+      "blocks": 6,
+      "acc_orig": 21,
+      "acc_new": 21,
+      "tokens_gained": 0,
+      "tokens_lost": 0,
+      "blocks_detail": [
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          14,
+          null
+        ],
+        [
+          4,
+          4,
+          11,
+          null
+        ],
+        [
+          1,
+          1,
+          6,
+          null
+        ],
+        [
+          4,
+          4,
+          4,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "mbpp:train:19",
+      "group": "code",
+      "blocks": 3,
+      "acc_orig": 14,
+      "acc_new": 14,
+      "tokens_gained": 0,
+      "tokens_lost": 0,
+      "blocks_detail": [
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          6,
+          null
+        ],
+        [
+          5,
+          5,
+          5,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "alpaca:train:51952",
+      "group": "general",
+      "blocks": 107,
+      "acc_orig": 291,
+      "acc_new": 294,
+      "tokens_gained": 4,
+      "tokens_lost": 1,
+      "blocks_detail": [
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          8,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          6,
+          10,
+          15,
+          "<=0.5"
+        ],
+        [
+          4,
+          4,
+          14,
+          null
+        ],
+        [
+          1,
+          1,
+          9,
+          null
+        ],
+        [
+          3,
+          3,
+          7,
+          null
+        ],
+        [
+          3,
+          3,
+          3,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "alpaca:train:3571",
+      "group": "general",
+      "blocks": 159,
+      "acc_orig": 314,
+      "acc_new": 314,
+      "tokens_gained": 2,
+      "tokens_lost": 2,
+      "blocks_detail": [
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          1,
+          15,
+          "<=0.5"
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          2,
+          15,
+          "<=0.5"
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          1,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          10,
+          null
+        ],
+        [
+          1,
+          1,
+          4,
+          null
+        ],
+        [
+          0,
+          0,
+          2,
+          null
+        ],
+        [
+          1,
+          1,
+          1,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "mbpp-official:validation:564",
+      "group": "code-official",
+      "blocks": 52,
+      "acc_orig": 235,
+      "acc_new": 226,
+      "tokens_gained": 0,
+      "tokens_lost": 9,
+      "blocks_detail": [
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          9,
+          4,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          7,
+          3,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          10,
+          null
+        ],
+        [
+          3,
+          3,
+          7,
+          null
+        ],
+        [
+          0,
+          0,
+          3,
+          null
+        ],
+        [
+          2,
+          2,
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "mbpp-official:validation:590",
+      "group": "code-official",
+      "blocks": 53,
+      "acc_orig": 258,
+      "acc_new": 258,
+      "tokens_gained": 0,
+      "tokens_lost": 0,
+      "blocks_detail": [
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          11,
+          null
+        ],
+        [
+          1,
+          1,
+          10,
+          null
+        ],
+        [
+          3,
+          3,
+          8,
+          null
+        ],
+        [
+          0,
+          0,
+          4,
+          null
+        ],
+        [
+          0,
+          0,
+          3,
+          null
+        ],
+        [
+          2,
+          2,
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "dev-math:train:number_theory:846",
+      "group": "math-extra",
+      "blocks": 56,
+      "acc_orig": 443,
+      "acc_new": 452,
+      "tokens_gained": 13,
+      "tokens_lost": 4,
+      "blocks_detail": [
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          12,
+          8,
+          15,
+          null
+        ],
+        [
+          1,
+          12,
+          15,
+          "<=0.5"
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          5,
+          15,
+          "<=0.5"
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          5,
+          5,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "prompt_id": "dev-math:train:intermediate_algebra:1213",
+      "group": "math-extra",
+      "blocks": 57,
+      "acc_orig": 455,
+      "acc_new": 460,
+      "tokens_gained": 5,
+      "tokens_lost": 0,
+      "blocks_detail": [
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          7,
+          7,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          4,
+          4,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          12,
+          12,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          2,
+          7,
+          15,
+          "<=0.5"
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          2,
+          2,
+          15,
+          null
+        ],
+        [
+          6,
+          6,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          10,
+          10,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          8,
+          8,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          1,
+          1,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          9,
+          9,
+          15,
+          null
+        ],
+        [
+          0,
+          0,
+          15,
+          null
+        ],
+        [
+          14,
+          14,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          15,
+          null
+        ],
+        [
+          13,
+          13,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          11,
+          11,
+          15,
+          null
+        ],
+        [
+          15,
+          15,
+          15,
+          null
+        ],
+        [
+          3,
+          3,
+          3,
+          null
+        ]
+      ]
+    }
+  ],
+  "elapsed_seconds": 9.210376024246216,
+  "gpu_tenants_at_end": [
+    "1674170, 8780 MiB"
+  ]
+}

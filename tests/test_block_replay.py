@@ -159,6 +159,12 @@ class BlockReplay(unittest.TestCase):
         self.assertIn('| x | cache | code |', table)
         self.assertIn('1 (1 / 0 / 0 / 0)', table)
 
+    def test_limit_per_group_keeps_the_first_prompts_of_each_group(self):
+        prompts = [dict(prompt_id=i, group=g) for i, g in enumerate('aabbbac')]
+        kept = BR.limit_per_group(prompts, 2)
+        self.assertEqual([p['prompt_id'] for p in kept], [0, 1, 2, 3, 6])
+        self.assertEqual(BR.limit_per_group(prompts, 10), prompts)
+
 
 if __name__ == '__main__':
     unittest.main()
