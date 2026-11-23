@@ -1,0 +1,2050 @@
+{
+ "systems": [
+  {
+   "id": "stack-3090",
+   "label": "Trained drafter + relaxed rule",
+   "machine": "3090",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1908,
+   "correct_arm": 1903,
+   "diff_points": -0.223,
+   "lost": 88,
+   "gained": 83,
+   "both_pass": 1820,
+   "both_fail": 249,
+   "lost_by_set": {
+    "gsm8k": 39,
+    "math500": 25,
+    "humaneval": 14,
+    "mbpp": 10
+   },
+   "gained_by_set": {
+    "gsm8k": 33,
+    "math500": 30,
+    "humaneval": 6,
+    "mbpp": 14
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1214,
+     "arm": 1208
+    },
+    "math500": {
+     "ref": 394,
+     "arm": 399
+    },
+    "humaneval": {
+     "ref": 140,
+     "arm": 132
+    },
+    "mbpp": {
+     "ref": 160,
+     "arm": 164
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 55,
+    "code runs, wrong result": 19,
+    "no final answer, cut at the length cap": 9,
+    "code crashes (TypeError)": 4,
+    "code crashes (NameError)": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 38,
+     "no final answer, cut at the length cap": 1
+    },
+    "math500": {
+     "wrong final answer": 17,
+     "no final answer, cut at the length cap": 8
+    },
+    "humaneval": {
+     "code runs, wrong result": 13,
+     "code crashes (NameError)": 1
+    },
+    "mbpp": {
+     "code crashes (TypeError)": 4,
+     "code runs, wrong result": 6
+    }
+   },
+   "identical_outputs": 3,
+   "first_difference_buckets": [
+    76,
+    12,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 88,
+    "of": 88
+   },
+   "mean_gap_first_admission_lost": 1.315,
+   "mean_gap_first_admission_all": 1.292,
+   "admissions_per_100_lost": 2.218,
+   "admissions_per_100_all": 2.273,
+   "rounds": {
+    "arm": 113783,
+    "ref": 141017
+   },
+   "length": {
+    "arm": 939925,
+    "ref": 952845
+   },
+   "rounds_ratio": 0.8069,
+   "length_ratio": 0.9864
+  },
+  {
+   "id": "rule-3090",
+   "label": "Relaxed rule only (original drafter)",
+   "machine": "3090",
+   "trained": "none",
+   "n": 2240,
+   "correct_ref": 1908,
+   "correct_arm": 1889,
+   "diff_points": -0.848,
+   "lost": 94,
+   "gained": 75,
+   "both_pass": 1814,
+   "both_fail": 257,
+   "lost_by_set": {
+    "gsm8k": 44,
+    "math500": 29,
+    "humaneval": 11,
+    "mbpp": 10
+   },
+   "gained_by_set": {
+    "gsm8k": 31,
+    "math500": 29,
+    "humaneval": 6,
+    "mbpp": 9
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1214,
+     "arm": 1201
+    },
+    "math500": {
+     "ref": 394,
+     "arm": 394
+    },
+    "humaneval": {
+     "ref": 140,
+     "arm": 135
+    },
+    "mbpp": {
+     "ref": 160,
+     "arm": 159
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 64,
+    "code runs, wrong result": 17,
+    "no final answer, cut at the length cap": 9,
+    "code crashes (TypeError)": 3,
+    "code crashes (KeyError)": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 43,
+     "no final answer, cut at the length cap": 1
+    },
+    "math500": {
+     "wrong final answer": 21,
+     "no final answer, cut at the length cap": 8
+    },
+    "humaneval": {
+     "code crashes (KeyError)": 1,
+     "code runs, wrong result": 10
+    },
+    "mbpp": {
+     "code crashes (TypeError)": 3,
+     "code runs, wrong result": 7
+    }
+   },
+   "identical_outputs": 7,
+   "first_difference_buckets": [
+    81,
+    12,
+    1,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 94,
+    "of": 94
+   },
+   "mean_gap_first_admission_lost": 1.324,
+   "mean_gap_first_admission_all": 1.381,
+   "admissions_per_100_lost": 2.242,
+   "admissions_per_100_all": 2.223,
+   "rounds": {
+    "arm": 122241,
+    "ref": 141017
+   },
+   "length": {
+    "arm": 934751,
+    "ref": 952845
+   },
+   "rounds_ratio": 0.8669,
+   "length_ratio": 0.981
+  },
+  {
+   "id": "auf-strict-3090",
+   "label": "Trained drafter, strict rule",
+   "machine": "3090",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1908,
+   "correct_arm": 1908,
+   "diff_points": 0.0,
+   "lost": 0,
+   "gained": 0,
+   "both_pass": 1908,
+   "both_fail": 332,
+   "lost_by_set": {
+    "gsm8k": 0,
+    "math500": 0,
+    "humaneval": 0,
+    "mbpp": 0
+   },
+   "gained_by_set": {
+    "gsm8k": 0,
+    "math500": 0,
+    "humaneval": 0,
+    "mbpp": 0
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1214,
+     "arm": 1214
+    },
+    "math500": {
+     "ref": 394,
+     "arm": 394
+    },
+    "humaneval": {
+     "ref": 140,
+     "arm": 140
+    },
+    "mbpp": {
+     "ref": 160,
+     "arm": 160
+    }
+   },
+   "failure_types": {},
+   "failure_types_by_set": {
+    "gsm8k": {},
+    "math500": {},
+    "humaneval": {},
+    "mbpp": {}
+   },
+   "identical_outputs": 2240,
+   "first_difference_buckets": null,
+   "first_difference_is_first_admission": null,
+   "mean_gap_first_admission_lost": null,
+   "mean_gap_first_admission_all": null,
+   "admissions_per_100_lost": null,
+   "admissions_per_100_all": null,
+   "rounds": {
+    "arm": 132407,
+    "ref": 141017
+   },
+   "length": {
+    "arm": 952845,
+    "ref": 952845
+   },
+   "rounds_ratio": 0.9389,
+   "length_ratio": 1.0
+  },
+  {
+   "id": "rule-praj",
+   "label": "Relaxed rule only (original drafter)",
+   "machine": "praj",
+   "trained": "none",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1910,
+   "diff_points": -0.446,
+   "lost": 88,
+   "gained": 78,
+   "both_pass": 1832,
+   "both_fail": 242,
+   "lost_by_set": {
+    "gsm8k": 37,
+    "math500": 29,
+    "humaneval": 9,
+    "mbpp": 13
+   },
+   "gained_by_set": {
+    "gsm8k": 35,
+    "math500": 25,
+    "humaneval": 7,
+    "mbpp": 11
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1206
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 403
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 140
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 161
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 55,
+    "code runs, wrong result": 16,
+    "no final answer, cut at the length cap": 10,
+    "code crashes (TypeError)": 6,
+    "final answer not readable": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 34,
+     "no final answer, cut at the length cap": 2,
+     "final answer not readable": 1
+    },
+    "math500": {
+     "no final answer, cut at the length cap": 8,
+     "wrong final answer": 21
+    },
+    "humaneval": {
+     "code runs, wrong result": 9
+    },
+    "mbpp": {
+     "code runs, wrong result": 7,
+     "code crashes (TypeError)": 6
+    }
+   },
+   "identical_outputs": 8,
+   "first_difference_buckets": [
+    76,
+    12,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 88,
+    "of": 88
+   },
+   "mean_gap_first_admission_lost": 1.312,
+   "mean_gap_first_admission_all": 1.376,
+   "admissions_per_100_lost": 2.335,
+   "admissions_per_100_all": 2.242,
+   "rounds": {
+    "arm": 121130,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 929513,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.8658,
+   "length_ratio": 0.9768
+  },
+  {
+   "id": "auf-praj",
+   "label": "Trained drafter + relaxed rule",
+   "machine": "praj",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1907,
+   "diff_points": -0.58,
+   "lost": 88,
+   "gained": 75,
+   "both_pass": 1832,
+   "both_fail": 245,
+   "lost_by_set": {
+    "gsm8k": 35,
+    "math500": 33,
+    "humaneval": 10,
+    "mbpp": 10
+   },
+   "gained_by_set": {
+    "gsm8k": 34,
+    "math500": 26,
+    "humaneval": 4,
+    "mbpp": 11
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1207
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 400
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 136
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 164
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 60,
+    "code runs, wrong result": 15,
+    "no final answer, cut at the length cap": 8,
+    "code crashes (TypeError)": 4,
+    "code crashes (NameError)": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 35
+    },
+    "math500": {
+     "wrong final answer": 25,
+     "no final answer, cut at the length cap": 8
+    },
+    "humaneval": {
+     "code runs, wrong result": 9,
+     "code crashes (NameError)": 1
+    },
+    "mbpp": {
+     "code runs, wrong result": 6,
+     "code crashes (TypeError)": 4
+    }
+   },
+   "identical_outputs": 1,
+   "first_difference_buckets": [
+    76,
+    12,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 88,
+    "of": 88
+   },
+   "mean_gap_first_admission_lost": 1.217,
+   "mean_gap_first_admission_all": 1.278,
+   "admissions_per_100_lost": 2.342,
+   "admissions_per_100_all": 2.26,
+   "rounds": {
+    "arm": 112175,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 930636,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.8018,
+   "length_ratio": 0.978
+  },
+  {
+   "id": "D2-sampled",
+   "label": "Drafter on sampled target text",
+   "machine": "praj",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1899,
+   "diff_points": -0.938,
+   "lost": 94,
+   "gained": 73,
+   "both_pass": 1826,
+   "both_fail": 247,
+   "lost_by_set": {
+    "gsm8k": 44,
+    "math500": 31,
+    "humaneval": 9,
+    "mbpp": 10
+   },
+   "gained_by_set": {
+    "gsm8k": 41,
+    "math500": 20,
+    "humaneval": 2,
+    "mbpp": 10
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1205
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 396
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 135
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 163
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 60,
+    "no final answer, cut at the length cap": 15,
+    "code runs, wrong result": 15,
+    "code crashes (TypeError)": 3,
+    "no code block found": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 42,
+     "no final answer, cut at the length cap": 2
+    },
+    "math500": {
+     "wrong final answer": 18,
+     "no final answer, cut at the length cap": 13
+    },
+    "humaneval": {
+     "code runs, wrong result": 9
+    },
+    "mbpp": {
+     "no code block found": 1,
+     "code runs, wrong result": 6,
+     "code crashes (TypeError)": 3
+    }
+   },
+   "identical_outputs": 6,
+   "first_difference_buckets": [
+    79,
+    14,
+    1,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 94,
+    "of": 94
+   },
+   "mean_gap_first_admission_lost": 1.16,
+   "mean_gap_first_admission_all": 1.342,
+   "admissions_per_100_lost": 2.046,
+   "admissions_per_100_all": 2.2,
+   "rounds": {
+    "arm": 115578,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 954896,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.8261,
+   "length_ratio": 1.0035
+  },
+  {
+   "id": "D3-drafterled",
+   "label": "Drafter on drafter-led text",
+   "machine": "praj",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1904,
+   "diff_points": -0.714,
+   "lost": 95,
+   "gained": 79,
+   "both_pass": 1825,
+   "both_fail": 241,
+   "lost_by_set": {
+    "gsm8k": 43,
+    "math500": 33,
+    "humaneval": 7,
+    "mbpp": 12
+   },
+   "gained_by_set": {
+    "gsm8k": 46,
+    "math500": 19,
+    "humaneval": 2,
+    "mbpp": 12
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1211
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 393
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 137
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 163
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 66,
+    "code runs, wrong result": 13,
+    "no final answer, cut at the length cap": 10,
+    "code crashes (TypeError)": 4,
+    "code crashes (KeyError)": 1,
+    "no code block found": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 42,
+     "no final answer, cut at the length cap": 1
+    },
+    "math500": {
+     "wrong final answer": 24,
+     "no final answer, cut at the length cap": 9
+    },
+    "humaneval": {
+     "code runs, wrong result": 6,
+     "code crashes (KeyError)": 1
+    },
+    "mbpp": {
+     "no code block found": 1,
+     "code crashes (TypeError)": 4,
+     "code runs, wrong result": 7
+    }
+   },
+   "identical_outputs": 6,
+   "first_difference_buckets": [
+    84,
+    11,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 95,
+    "of": 95
+   },
+   "mean_gap_first_admission_lost": 1.168,
+   "mean_gap_first_admission_all": 1.297,
+   "admissions_per_100_lost": 2.254,
+   "admissions_per_100_all": 2.248,
+   "rounds": {
+    "arm": 112709,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 937309,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.8056,
+   "length_ratio": 0.985
+  },
+  {
+   "id": "D4-free",
+   "label": "Drafter on its own free text",
+   "machine": "praj",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1906,
+   "diff_points": -0.625,
+   "lost": 85,
+   "gained": 71,
+   "both_pass": 1835,
+   "both_fail": 249,
+   "lost_by_set": {
+    "gsm8k": 36,
+    "math500": 28,
+    "humaneval": 11,
+    "mbpp": 10
+   },
+   "gained_by_set": {
+    "gsm8k": 34,
+    "math500": 24,
+    "humaneval": 3,
+    "mbpp": 10
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1206
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 403
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 134
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 163
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 52,
+    "code runs, wrong result": 17,
+    "no final answer, cut at the length cap": 12,
+    "code crashes (TypeError)": 4
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 36
+    },
+    "math500": {
+     "wrong final answer": 16,
+     "no final answer, cut at the length cap": 12
+    },
+    "humaneval": {
+     "code runs, wrong result": 11
+    },
+    "mbpp": {
+     "code runs, wrong result": 6,
+     "code crashes (TypeError)": 4
+    }
+   },
+   "identical_outputs": 3,
+   "first_difference_buckets": [
+    75,
+    10,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 85,
+    "of": 85
+   },
+   "mean_gap_first_admission_lost": 1.269,
+   "mean_gap_first_admission_all": 1.326,
+   "admissions_per_100_lost": 2.177,
+   "admissions_per_100_all": 2.198,
+   "rounds": {
+    "arm": 121983,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 933745,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.8719,
+   "length_ratio": 0.9813
+  },
+  {
+   "id": "R3-relaxcut",
+   "label": "Drafter-led text + relaxed loss cut",
+   "machine": "praj",
+   "trained": "drafter",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1903,
+   "diff_points": -0.759,
+   "lost": 92,
+   "gained": 75,
+   "both_pass": 1828,
+   "both_fail": 245,
+   "lost_by_set": {
+    "gsm8k": 37,
+    "math500": 36,
+    "humaneval": 7,
+    "mbpp": 12
+   },
+   "gained_by_set": {
+    "gsm8k": 36,
+    "math500": 23,
+    "humaneval": 4,
+    "mbpp": 12
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1207
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 394
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 139
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 163
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 62,
+    "code runs, wrong result": 14,
+    "no final answer, cut at the length cap": 10,
+    "code crashes (TypeError)": 4,
+    "final answer not readable": 1,
+    "no code block found": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 35,
+     "final answer not readable": 1,
+     "no final answer, cut at the length cap": 1
+    },
+    "math500": {
+     "wrong final answer": 27,
+     "no final answer, cut at the length cap": 9
+    },
+    "humaneval": {
+     "code runs, wrong result": 7
+    },
+    "mbpp": {
+     "no code block found": 1,
+     "code crashes (TypeError)": 4,
+     "code runs, wrong result": 7
+    }
+   },
+   "identical_outputs": 4,
+   "first_difference_buckets": [
+    83,
+    9,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": {
+    "match": 92,
+    "of": 92
+   },
+   "mean_gap_first_admission_lost": 1.279,
+   "mean_gap_first_admission_all": 1.299,
+   "admissions_per_100_lost": 2.262,
+   "admissions_per_100_all": 2.259,
+   "rounds": {
+    "arm": 111723,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 934810,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.7985,
+   "length_ratio": 0.9824
+  },
+  {
+   "id": "F1-fullft",
+   "label": "Full fine-tune of the target",
+   "machine": "praj",
+   "trained": "target",
+   "n": 2240,
+   "correct_ref": 1920,
+   "correct_arm": 1827,
+   "diff_points": -4.152,
+   "lost": 184,
+   "gained": 91,
+   "both_pass": 1736,
+   "both_fail": 229,
+   "lost_by_set": {
+    "gsm8k": 75,
+    "math500": 47,
+    "humaneval": 34,
+    "mbpp": 28
+   },
+   "gained_by_set": {
+    "gsm8k": 44,
+    "math500": 19,
+    "humaneval": 6,
+    "mbpp": 22
+   },
+   "set_sizes": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "humaneval": 164,
+    "mbpp": 257
+   },
+   "acc_by_set": {
+    "gsm8k": {
+     "ref": 1208,
+     "arm": 1177
+    },
+    "math500": {
+     "ref": 407,
+     "arm": 379
+    },
+    "humaneval": {
+     "ref": 142,
+     "arm": 114
+    },
+    "mbpp": {
+     "ref": 163,
+     "arm": 157
+    }
+   },
+   "failure_types": {
+    "wrong final answer": 111,
+    "code runs, wrong result": 49,
+    "no final answer, cut at the length cap": 10,
+    "code crashes (TypeError)": 5,
+    "code crashes (NameError)": 3,
+    "code crashes (AttributeError)": 2,
+    "final answer not readable": 1,
+    "code crashes (ValueError)": 1,
+    "code crashes (IndexError)": 1,
+    "no code block found": 1
+   },
+   "failure_types_by_set": {
+    "gsm8k": {
+     "wrong final answer": 72,
+     "no final answer, cut at the length cap": 2,
+     "final answer not readable": 1
+    },
+    "math500": {
+     "wrong final answer": 39,
+     "no final answer, cut at the length cap": 8
+    },
+    "humaneval": {
+     "code runs, wrong result": 29,
+     "code crashes (NameError)": 1,
+     "code crashes (AttributeError)": 1,
+     "code crashes (TypeError)": 1,
+     "code crashes (ValueError)": 1,
+     "code crashes (IndexError)": 1
+    },
+    "mbpp": {
+     "code runs, wrong result": 20,
+     "code crashes (TypeError)": 4,
+     "code crashes (NameError)": 2,
+     "code crashes (AttributeError)": 1,
+     "no code block found": 1
+    }
+   },
+   "identical_outputs": 0,
+   "first_difference_buckets": [
+    172,
+    12,
+    0,
+    0
+   ],
+   "first_difference_is_first_admission": null,
+   "mean_gap_first_admission_lost": null,
+   "mean_gap_first_admission_all": null,
+   "admissions_per_100_lost": null,
+   "admissions_per_100_all": null,
+   "rounds": {
+    "arm": 126823,
+    "ref": 139908
+   },
+   "length": {
+    "arm": 885116,
+    "ref": 951563
+   },
+   "rounds_ratio": 0.9065,
+   "length_ratio": 0.9302,
+   "grading_check": {
+    "math_ref_agree": 1819,
+    "math_ref_total": 1819,
+    "code_agree": 421,
+    "code_total": 421
+   },
+   "length_ratio_lost": 0.9972,
+   "length_ratio_kept": 0.9521
+  }
+ ],
+ "notes": {},
+ "gpu_noise": {
+  "lost": 56,
+  "gained": 44,
+  "lost_by_set": {
+   "gsm8k": 16,
+   "math500": 28,
+   "humaneval": 7,
+   "mbpp": 5
+  },
+  "gained_by_set": {
+   "gsm8k": 22,
+   "math500": 15,
+   "humaneval": 5,
+   "mbpp": 2
+  },
+  "correct_praj": 1920,
+  "correct_3090": 1908,
+  "identical_outputs": 760,
+  "n": 2240
+ },
+ "fragile": {
+  "systems": [
+   "rule-praj",
+   "auf-praj",
+   "D2-sampled",
+   "D3-drafterled",
+   "D4-free",
+   "R3-relaxcut"
+  ],
+  "strict_pass": 1920,
+  "hist": {
+   "1": 89,
+   "2": 42,
+   "3": 35,
+   "4": 19,
+   "5": 16,
+   "6": 18
+  },
+  "expected_if_independent": {
+   "1": 425.97,
+   "2": 52.56,
+   "3": 3.46,
+   "4": 0.13,
+   "5": 0.0,
+   "6": 0.0
+  },
+  "lost_any": 219,
+  "by_set_4plus": {
+   "gsm8k": 24,
+   "math500": 14,
+   "humaneval": 6,
+   "mbpp": 9
+  },
+  "top": [
+   {
+    "set": "gsm8k",
+    "index": 87,
+    "systems": 6,
+    "prompt": "A company pays each of its employees $600 in a month. The company has a policy of increasing the salaries of each of its employees by 10% of the initial salary every year for those who've stayed in th\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 409,
+    "systems": 6,
+    "prompt": "Carolyn works for a delivery service company that hires on a contract basis. In May, they hired 40 employees, paying each employee $15 per hour for a 40-hour workweek. In June, 1/4 of the employees' c\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 796,
+    "systems": 6,
+    "prompt": "A company's HR hires 20 new employees every month to add to its total workforce. If the company's initial employee number is 200, and each employee is paid a $4000 salary per month, calculate the tota\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 1147,
+    "systems": 6,
+    "prompt": "Lauren is a cartoonist.  She can draw 5 large-sized picture scenes per day, or she can draw 6 medium-sized picture scenes per day, or she can draw 7 small-sized picture scenes per day.  She was hired \u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 1199,
+    "systems": 6,
+    "prompt": "Fred was preparing for a party to be held in four days.  So, he made 24 gallons of root beer on the first day and put them in the refrigerator cooler.  But later that evening, his children discovered \u2026"
+   },
+   {
+    "set": "humaneval",
+    "index": 96,
+    "systems": 6,
+    "prompt": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n\ndef count_up_to(n):\n    \"\"\"Implement a function that takes an non-negative integer and returns an array of \u2026"
+   },
+   {
+    "set": "humaneval",
+    "index": 126,
+    "systems": 6,
+    "prompt": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n\ndef is_sorted(lst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascen\u2026"
+   },
+   {
+    "set": "math500",
+    "index": 147,
+    "systems": 6,
+    "prompt": "Let $x,$ $y,$ and $z$ be positive real numbers such that $xyz = 2.$  Find the minimum value of\n\\[x^4 + 4y^2 + 4z^4.\\]\nPlease reason step by step, and put your final answer within \\boxed{}."
+   },
+   {
+    "set": "math500",
+    "index": 152,
+    "systems": 6,
+    "prompt": "The medians $AD$, $BE$, and $CF$ of triangle $ABC$ intersect at the centroid $G$.  The line through $G$ that is parallel to $BC$ intersects $AB$ and $AC$ at $M$ and $N$, respectively.  If the area of \u2026"
+   },
+   {
+    "set": "math500",
+    "index": 166,
+    "systems": 6,
+    "prompt": "A square and a regular heptagon  are coplanar and share a common side $\\overline{AD}$, as shown. What is the degree measure of angle $BAC$?  Express your answer as a common fraction.\n\n[asy]\nfor(int i=\u2026"
+   },
+   {
+    "set": "math500",
+    "index": 219,
+    "systems": 6,
+    "prompt": "The wheel shown is spun twice, so that the numbers indicated by the pointer are randomly determined (with each number on the wheel being equally likely). The two numbers determined in this way are rec\u2026"
+   },
+   {
+    "set": "math500",
+    "index": 349,
+    "systems": 6,
+    "prompt": "In how many ways can 8 people be seated around a square table with 2 people on a side?  (Two configurations are considered equivalent if one is a rotation of another.)\nPlease reason step by step, and \u2026"
+   },
+   {
+    "set": "math500",
+    "index": 498,
+    "systems": 6,
+    "prompt": "A sequence $(a_n)$ is defined as follows:\n\\[a_{i + 1} = \\frac{1}{1 - a_i}\\]for $i \\ge 1.$  If $a_3 = a_1,$ compute $(a_9)^9.$\nPlease reason step by step, and put your final answer within \\boxed{}."
+   },
+   {
+    "set": "mbpp",
+    "index": 16,
+    "systems": 6,
+    "prompt": "Write a function to flatten a list and sum all of its elements."
+   },
+   {
+    "set": "mbpp",
+    "index": 36,
+    "systems": 6,
+    "prompt": "Write a function to find the closest smaller number than n."
+   },
+   {
+    "set": "mbpp",
+    "index": 62,
+    "systems": 6,
+    "prompt": "Write a python function to find the element that appears only once in a sorted array."
+   },
+   {
+    "set": "mbpp",
+    "index": 163,
+    "systems": 6,
+    "prompt": "Write a function to find the depth of a dictionary."
+   },
+   {
+    "set": "mbpp",
+    "index": 193,
+    "systems": 6,
+    "prompt": "Write a function to find the minimum value in a given heterogeneous list."
+   },
+   {
+    "set": "gsm8k",
+    "index": 184,
+    "systems": 5,
+    "prompt": "Jerry is rolling a six-sided die. How much more likely is it (expressed as a percentage) that he rolls a number greater than 3 than that he rolls two even numbers in a row?\nPlease reason step by step,\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 547,
+    "systems": 5,
+    "prompt": "A phone tree is used to contact families and relatives of Ali's deceased coworker. Ali decided to call 3 families. Then each family calls 3 other families, and so on. How many families will be notifie\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 589,
+    "systems": 5,
+    "prompt": "If Martin eats Cheerios every day for breakfast, he'll lose 1.25 pounds/week. If he eats donuts every day for breakfast, he'll gain 1.75 pounds/week. What will be the difference in his weight at the e\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 843,
+    "systems": 5,
+    "prompt": "Craig has 2 twenty dollar bills. He buys six squirt guns for $2 each.  He also buys 3 packs of water balloons for $3 each.  How much money does he have left?\nPlease reason step by step, and put your f\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 960,
+    "systems": 5,
+    "prompt": "A pirate crew is digging for buried treasure on the island marked X on a map. They dug ten holes the first day, thirteen holes the second day, and eight holes the third day. They stopped digging early\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 1082,
+    "systems": 5,
+    "prompt": "James decided to walk to the store.  When he got halfway there he realized he forgot something at home and had to walk back.  If his home is 4 miles from the store and he walks 4 miles per hour how lo\u2026"
+   },
+   {
+    "set": "gsm8k",
+    "index": 1188,
+    "systems": 5,
+    "prompt": "Digimon had its 20th anniversary.  When it came out John was twice as old as Jim.  If John is 28 now how old is Jim?\nPlease reason step by step, and put your final answer within \\boxed{}."
+   },
+   {
+    "set": "gsm8k",
+    "index": 1265,
+    "systems": 5,
+    "prompt": "Tim wanted to make lemonade for a pool party.  For a gallon of lemonade, his recipe called for 1 cup of fresh lemon juice.  He found that 6 lemons would yield 1 cup of juice.  He figured he would need\u2026"
+   },
+   {
+    "set": "humaneval",
+    "index": 81,
+    "systems": 5,
+    "prompt": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n\ndef numerical_letter_grade(grades):\n    \"\"\"It is the last week of the semester and the teacher has to give \u2026"
+   },
+   {
+    "set": "humaneval",
+    "index": 83,
+    "systems": 5,
+    "prompt": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n\ndef starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n\u2026"
+   },
+   {
+    "set": "humaneval",
+    "index": 89,
+    "systems": 5,
+    "prompt": "Write a solution to the following problem and make sure that it passes the tests:\n```python\n\ndef encrypt(s):\n    \"\"\"Create a function encrypt that takes a string as an argument and\n    returns a strin\u2026"
+   },
+   {
+    "set": "math500",
+    "index": 62,
+    "systems": 5,
+    "prompt": "Find the smallest positive real number $C$ for which\n\\[\\left\\| \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix} \\bold{v} \\right\\| \\le C \\|\\bold{v}\\|\\]for all two-dimensional vectors $\\bold{v}.$\n\nNote tha\u2026"
+   }
+  ]
+ },
+ "drafter": {
+  "prompts": 2240,
+  "identical_outputs": 2240,
+  "total_prompts": 2240,
+  "rounds_pin": 141017,
+  "rounds_auf": 132407,
+  "misses_pin": 120873,
+  "misses_auf": 110032,
+  "overlap": {
+   "fixed": 44322,
+   "new": 33792,
+   "both": 75727,
+   "pin_only_other": 824,
+   "auf_only_other": 513
+  },
+  "prompts_worse": 246,
+  "prompts_same": 169,
+  "prompts_better": 1825,
+  "by_set_prompts": {
+   "gsm8k": {
+    "prompts": 1319,
+    "worse": 68,
+    "same": 57,
+    "better": 1194,
+    "rounds_pin": 64061,
+    "rounds_auf": 58052
+   },
+   "math500": {
+    "prompts": 500,
+    "worse": 78,
+    "same": 56,
+    "better": 366,
+    "rounds_pin": 50930,
+    "rounds_auf": 49098
+   },
+   "humaneval": {
+    "prompts": 164,
+    "worse": 37,
+    "same": 17,
+    "better": 110,
+    "rounds_pin": 11211,
+    "rounds_auf": 10898
+   },
+   "mbpp": {
+    "prompts": 257,
+    "worse": 63,
+    "same": 39,
+    "better": 155,
+    "rounds_pin": 14815,
+    "rounds_auf": 14359
+   }
+  },
+  "by_class": [
+   {
+    "name": "start of a word",
+    "n_pin": 345691,
+    "miss_pin": 72571,
+    "n_auf": 344968,
+    "miss_auf": 65986,
+    "rate_pin": 0.2099,
+    "rate_auf": 0.1913
+   },
+   {
+    "name": "symbol or markup",
+    "n_pin": 248887,
+    "miss_pin": 20174,
+    "n_auf": 248284,
+    "miss_auf": 18736,
+    "rate_pin": 0.0811,
+    "rate_auf": 0.0755
+   },
+   {
+    "name": "number",
+    "n_pin": 132859,
+    "miss_pin": 9233,
+    "n_auf": 132412,
+    "miss_auf": 8242,
+    "rate_pin": 0.0695,
+    "rate_auf": 0.0622
+   },
+   {
+    "name": "punctuation",
+    "n_pin": 73508,
+    "miss_pin": 8646,
+    "n_auf": 73355,
+    "miss_auf": 8014,
+    "rate_pin": 0.1176,
+    "rate_auf": 0.1092
+   },
+   {
+    "name": "line break or spacing",
+    "n_pin": 91992,
+    "miss_pin": 5750,
+    "n_auf": 91746,
+    "miss_auf": 4932,
+    "rate_pin": 0.0625,
+    "rate_auf": 0.0538
+   },
+   {
+    "name": "inside a word",
+    "n_pin": 37524,
+    "miss_pin": 4432,
+    "n_auf": 37439,
+    "miss_auf": 4029,
+    "rate_pin": 0.1181,
+    "rate_auf": 0.1076
+   },
+   {
+    "name": "end of answer",
+    "n_pin": 2140,
+    "miss_pin": 67,
+    "n_auf": 2130,
+    "miss_auf": 93,
+    "rate_pin": 0.0313,
+    "rate_auf": 0.0437
+   }
+  ],
+  "by_set": [
+   {
+    "name": "gsm8k",
+    "n_pin": 392029,
+    "miss_pin": 57176,
+    "n_auf": 390541,
+    "miss_auf": 49721,
+    "rate_pin": 0.1458,
+    "rate_auf": 0.1273
+   },
+   {
+    "name": "math500",
+    "n_pin": 385152,
+    "miss_pin": 40721,
+    "n_auf": 384513,
+    "miss_auf": 38258,
+    "rate_pin": 0.1057,
+    "rate_auf": 0.0995
+   },
+   {
+    "name": "humaneval",
+    "n_pin": 70435,
+    "miss_pin": 9624,
+    "n_auf": 70381,
+    "miss_auf": 9250,
+    "rate_pin": 0.1366,
+    "rate_auf": 0.1314
+   },
+   {
+    "name": "mbpp",
+    "n_pin": 84985,
+    "miss_pin": 13352,
+    "n_auf": 84899,
+    "miss_auf": 12803,
+    "rate_pin": 0.1571,
+    "rate_auf": 0.1508
+   }
+  ],
+  "by_position": [
+   {
+    "name": "tokens 1-16",
+    "n_pin": 33600,
+    "miss_pin": 5801,
+    "n_auf": 33600,
+    "miss_auf": 4857,
+    "rate_pin": 0.1726,
+    "rate_auf": 0.1446
+   },
+   {
+    "name": "17-64",
+    "n_pin": 106396,
+    "miss_pin": 18187,
+    "n_auf": 106093,
+    "miss_auf": 16492,
+    "rate_pin": 0.1709,
+    "rate_auf": 0.1554
+   },
+   {
+    "name": "65-256",
+    "n_pin": 390485,
+    "miss_pin": 53980,
+    "n_auf": 389397,
+    "miss_auf": 48899,
+    "rate_pin": 0.1382,
+    "rate_auf": 0.1256
+   },
+   {
+    "name": "257-1024",
+    "n_pin": 313251,
+    "miss_pin": 35308,
+    "n_auf": 312500,
+    "miss_auf": 32640,
+    "rate_pin": 0.1127,
+    "rate_auf": 0.1044
+   },
+   {
+    "name": "after 1024",
+    "n_pin": 88869,
+    "miss_pin": 7597,
+    "n_auf": 88744,
+    "miss_auf": 7144,
+    "rate_pin": 0.0855,
+    "rate_auf": 0.0805
+   }
+  ],
+  "by_block_offset": [
+   {
+    "offset": 1,
+    "trials_pin": 141009,
+    "miss_pin": 16201,
+    "trials_auf": 132400,
+    "miss_auf": 14784,
+    "rate_pin": 0.1149,
+    "rate_auf": 0.1117
+   },
+   {
+    "offset": 2,
+    "trials_pin": 124625,
+    "miss_pin": 18353,
+    "trials_auf": 117429,
+    "miss_auf": 16024,
+    "rate_pin": 0.1473,
+    "rate_auf": 0.1365
+   },
+   {
+    "offset": 3,
+    "trials_pin": 106012,
+    "miss_pin": 16020,
+    "trials_auf": 101140,
+    "miss_auf": 13736,
+    "rate_pin": 0.1511,
+    "rate_auf": 0.1358
+   },
+   {
+    "offset": 4,
+    "trials_pin": 89748,
+    "miss_pin": 12753,
+    "trials_auf": 87175,
+    "miss_auf": 11086,
+    "rate_pin": 0.1421,
+    "rate_auf": 0.1272
+   },
+   {
+    "offset": 5,
+    "trials_pin": 76761,
+    "miss_pin": 10425,
+    "trials_auf": 75850,
+    "miss_auf": 8901,
+    "rate_pin": 0.1358,
+    "rate_auf": 0.1174
+   },
+   {
+    "offset": 6,
+    "trials_pin": 66134,
+    "miss_pin": 8510,
+    "trials_auf": 66758,
+    "miss_auf": 7566,
+    "rate_pin": 0.1287,
+    "rate_auf": 0.1133
+   },
+   {
+    "offset": 7,
+    "trials_pin": 57479,
+    "miss_pin": 6817,
+    "trials_auf": 59032,
+    "miss_auf": 6384,
+    "rate_pin": 0.1186,
+    "rate_auf": 0.1081
+   },
+   {
+    "offset": 8,
+    "trials_pin": 50477,
+    "miss_pin": 5943,
+    "trials_auf": 52503,
+    "miss_auf": 5546,
+    "rate_pin": 0.1177,
+    "rate_auf": 0.1056
+   },
+   {
+    "offset": 9,
+    "trials_pin": 44402,
+    "miss_pin": 5065,
+    "trials_auf": 46821,
+    "miss_auf": 4938,
+    "rate_pin": 0.1141,
+    "rate_auf": 0.1055
+   },
+   {
+    "offset": 10,
+    "trials_pin": 39232,
+    "miss_pin": 4525,
+    "trials_auf": 41785,
+    "miss_auf": 4477,
+    "rate_pin": 0.1153,
+    "rate_auf": 0.1071
+   },
+   {
+    "offset": 11,
+    "trials_pin": 34607,
+    "miss_pin": 3903,
+    "trials_auf": 37217,
+    "miss_auf": 3902,
+    "rate_pin": 0.1128,
+    "rate_auf": 0.1048
+   },
+   {
+    "offset": 12,
+    "trials_pin": 30599,
+    "miss_pin": 3508,
+    "trials_auf": 33225,
+    "miss_auf": 3607,
+    "rate_pin": 0.1146,
+    "rate_auf": 0.1086
+   },
+   {
+    "offset": 13,
+    "trials_pin": 27009,
+    "miss_pin": 3217,
+    "trials_auf": 29537,
+    "miss_auf": 3212,
+    "rate_pin": 0.1191,
+    "rate_auf": 0.1087
+   },
+   {
+    "offset": 14,
+    "trials_pin": 23724,
+    "miss_pin": 2894,
+    "trials_auf": 26254,
+    "miss_auf": 2988,
+    "rate_pin": 0.122,
+    "rate_auf": 0.1138
+   },
+   {
+    "offset": 15,
+    "trials_pin": 20783,
+    "miss_pin": 2739,
+    "trials_auf": 23208,
+    "miss_auf": 2881,
+    "rate_pin": 0.1318,
+    "rate_auf": 0.1241
+   }
+  ],
+  "ratio_hist": {
+   "edges": [
+    0.0,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.2,
+    9.9
+   ],
+   "counts": [
+    4,
+    80,
+    607,
+    666,
+    468,
+    331,
+    66,
+    17,
+    1
+   ],
+   "exactly_one": 169,
+   "prompts": 2240
+  },
+  "most_missed_tokens": [
+   {
+    "token": " the",
+    "n": 21197,
+    "miss_auf": 3435,
+    "miss_pin": 3656,
+    "rate_auf": 0.1621,
+    "rate_pin": 0.1724
+   },
+   {
+    "token": " **",
+    "n": 17679,
+    "miss_auf": 3384,
+    "miss_pin": 3394,
+    "rate_auf": 0.1914,
+    "rate_pin": 0.1917
+   },
+   {
+    "token": " ",
+    "n": 50174,
+    "miss_auf": 2475,
+    "miss_pin": 2820,
+    "rate_auf": 0.0493,
+    "rate_pin": 0.0561
+   },
+   {
+    "token": " $",
+    "n": 16990,
+    "miss_auf": 1835,
+    "miss_pin": 1765,
+    "rate_auf": 0.108,
+    "rate_pin": 0.1035
+   },
+   {
+    "token": " of",
+    "n": 10527,
+    "miss_auf": 1544,
+    "miss_pin": 1602,
+    "rate_auf": 0.1467,
+    "rate_pin": 0.1519
+   },
+   {
+    "token": "**",
+    "n": 12254,
+    "miss_auf": 1540,
+    "miss_pin": 1727,
+    "rate_auf": 0.1257,
+    "rate_pin": 0.1405
+   },
+   {
+    "token": "2",
+    "n": 26109,
+    "miss_auf": 1539,
+    "miss_pin": 1703,
+    "rate_auf": 0.0589,
+    "rate_pin": 0.0651
+   },
+   {
+    "token": "1",
+    "n": 26103,
+    "miss_auf": 1536,
+    "miss_pin": 1782,
+    "rate_auf": 0.0588,
+    "rate_pin": 0.0681
+   },
+   {
+    "token": ":\n\n",
+    "n": 10072,
+    "miss_auf": 1531,
+    "miss_pin": 1677,
+    "rate_auf": 0.152,
+    "rate_pin": 0.1663
+   },
+   {
+    "token": " \\",
+    "n": 20042,
+    "miss_auf": 1395,
+    "miss_pin": 1516,
+    "rate_auf": 0.0696,
+    "rate_pin": 0.0754
+   },
+   {
+    "token": ",",
+    "n": 14409,
+    "miss_auf": 1338,
+    "miss_pin": 1491,
+    "rate_auf": 0.0929,
+    "rate_pin": 0.1031
+   },
+   {
+    "token": " a",
+    "n": 5804,
+    "miss_auf": 1149,
+    "miss_pin": 1170,
+    "rate_auf": 0.198,
+    "rate_pin": 0.2012
+   },
+   {
+    "token": " to",
+    "n": 5829,
+    "miss_auf": 1060,
+    "miss_pin": 989,
+    "rate_auf": 0.1818,
+    "rate_pin": 0.1697
+   },
+   {
+    "token": " (",
+    "n": 4366,
+    "miss_auf": 1023,
+    "miss_pin": 1015,
+    "rate_auf": 0.2343,
+    "rate_pin": 0.2324
+   }
+  ],
+  "hardest_tokens": [
+   {
+    "token": " Determine",
+    "n": 399,
+    "miss_auf": 159,
+    "miss_pin": 186,
+    "rate_auf": 0.3985,
+    "rate_pin": 0.4482
+   },
+   {
+    "token": " after",
+    "n": 361,
+    "miss_auf": 135,
+    "miss_pin": 149,
+    "rate_auf": 0.374,
+    "rate_pin": 0.4105
+   },
+   {
+    "token": " this",
+    "n": 978,
+    "miss_auf": 362,
+    "miss_pin": 356,
+    "rate_auf": 0.3701,
+    "rate_pin": 0.3625
+   },
+   {
+    "token": " amount",
+    "n": 364,
+    "miss_auf": 132,
+    "miss_pin": 150,
+    "rate_auf": 0.3626,
+    "rate_pin": 0.4076
+   },
+   {
+    "token": " all",
+    "n": 1024,
+    "miss_auf": 370,
+    "miss_pin": 354,
+    "rate_auf": 0.3613,
+    "rate_pin": 0.3464
+   },
+   {
+    "token": " solution",
+    "n": 333,
+    "miss_auf": 118,
+    "miss_pin": 109,
+    "rate_auf": 0.3544,
+    "rate_pin": 0.3254
+   },
+   {
+    "token": "Now",
+    "n": 705,
+    "miss_auf": 248,
+    "miss_pin": 230,
+    "rate_auf": 0.3518,
+    "rate_pin": 0.3239
+   },
+   {
+    "token": " an",
+    "n": 421,
+    "miss_auf": 147,
+    "miss_pin": 149,
+    "rate_auf": 0.3492,
+    "rate_pin": 0.3514
+   },
+   {
+    "token": " she",
+    "n": 434,
+    "miss_auf": 149,
+    "miss_pin": 166,
+    "rate_auf": 0.3433,
+    "rate_pin": 0.379
+   },
+   {
+    "token": " Let",
+    "n": 360,
+    "miss_auf": 122,
+    "miss_pin": 135,
+    "rate_auf": 0.3389,
+    "rate_pin": 0.374
+   },
+   {
+    "token": " need",
+    "n": 614,
+    "miss_auf": 205,
+    "miss_pin": 238,
+    "rate_auf": 0.3339,
+    "rate_pin": 0.3864
+   },
+   {
+    "token": " left",
+    "n": 414,
+    "miss_auf": 138,
+    "miss_pin": 140,
+    "rate_auf": 0.3333,
+    "rate_pin": 0.3341
+   },
+   {
+    "token": " Total",
+    "n": 587,
+    "miss_auf": 195,
+    "miss_pin": 190,
+    "rate_auf": 0.3322,
+    "rate_pin": 0.3183
+   },
+   {
+    "token": "The",
+    "n": 632,
+    "miss_auf": 207,
+    "miss_pin": 217,
+    "rate_auf": 0.3275,
+    "rate_pin": 0.3423
+   }
+  ],
+  "worst_prompts": [
+   {
+    "set": "math500",
+    "index": 374,
+    "tokens": 186,
+    "rounds_pin": 24,
+    "rounds_auf": 29,
+    "miss_pin": 20,
+    "miss_auf": 25
+   },
+   {
+    "set": "math500",
+    "index": 218,
+    "tokens": 237,
+    "rounds_pin": 22,
+    "rounds_auf": 25,
+    "miss_pin": 14,
+    "miss_auf": 17
+   },
+   {
+    "set": "math500",
+    "index": 268,
+    "tokens": 219,
+    "rounds_pin": 22,
+    "rounds_auf": 25,
+    "miss_pin": 17,
+    "miss_auf": 20
+   },
+   {
+    "set": "mbpp",
+    "index": 74,
+    "tokens": 180,
+    "rounds_pin": 25,
+    "rounds_auf": 28,
+    "miss_pin": 22,
+    "miss_auf": 24
+   },
+   {
+    "set": "mbpp",
+    "index": 11,
+    "tokens": 335,
+    "rounds_pin": 42,
+    "rounds_auf": 47,
+    "miss_pin": 31,
+    "miss_auf": 36
+   },
+   {
+    "set": "mbpp",
+    "index": 139,
+    "tokens": 238,
+    "rounds_pin": 37,
+    "rounds_auf": 41,
+    "miss_pin": 32,
+    "miss_auf": 37
+   },
+   {
+    "set": "mbpp",
+    "index": 15,
+    "tokens": 201,
+    "rounds_pin": 28,
+    "rounds_auf": 31,
+    "miss_pin": 24,
+    "miss_auf": 26
+   },
+   {
+    "set": "gsm8k",
+    "index": 670,
+    "tokens": 152,
+    "rounds_pin": 29,
+    "rounds_auf": 32,
+    "miss_pin": 25,
+    "miss_auf": 29
+   },
+   {
+    "set": "math500",
+    "index": 73,
+    "tokens": 304,
+    "rounds_pin": 29,
+    "rounds_auf": 32,
+    "miss_pin": 18,
+    "miss_auf": 21
+   },
+   {
+    "set": "mbpp",
+    "index": 13,
+    "tokens": 199,
+    "rounds_pin": 29,
+    "rounds_auf": 32,
+    "miss_pin": 25,
+    "miss_auf": 30
+   },
+   {
+    "set": "mbpp",
+    "index": 231,
+    "tokens": 203,
+    "rounds_pin": 39,
+    "rounds_auf": 43,
+    "miss_pin": 38,
+    "miss_auf": 42
+   },
+   {
+    "set": "mbpp",
+    "index": 79,
+    "tokens": 194,
+    "rounds_pin": 30,
+    "rounds_auf": 33,
+    "miss_pin": 26,
+    "miss_auf": 28
+   }
+  ]
+ },
+ "replay": [
+  {
+   "adapter": "sd-v1-p100",
+   "blocks": 10218,
+   "ratio": 1.004,
+   "lo": 1.0,
+   "hi": 1.008,
+   "gained": 448,
+   "lost": 325,
+   "recall_1nat": 0.1108
+  },
+  {
+   "adapter": "sd-v1-p25",
+   "blocks": 10218,
+   "ratio": 1.002,
+   "lo": 0.998,
+   "hi": 1.005,
+   "gained": 369,
+   "lost": 303,
+   "recall_1nat": 0.0723
+  },
+  {
+   "adapter": "sd-v1-p50",
+   "blocks": 10218,
+   "ratio": 1.002,
+   "lo": 0.998,
+   "hi": 1.006,
+   "gained": 424,
+   "lost": 339,
+   "recall_1nat": 0.0935
+  },
+  {
+   "adapter": "sd-v2-flip-all-l1",
+   "blocks": 10218,
+   "ratio": 0.977,
+   "lo": 0.969,
+   "hi": 0.984,
+   "gained": 846,
+   "lost": 1102,
+   "recall_1nat": 0.2853
+  },
+  {
+   "adapter": "sd-v2-flip-g2-l1",
+   "blocks": 10218,
+   "ratio": 0.997,
+   "lo": 0.993,
+   "hi": 1.002,
+   "gained": 611,
+   "lost": 616,
+   "recall_1nat": 0.1783
+  },
+  {
+   "adapter": "sd-v2-flip-g2-l4",
+   "blocks": 10218,
+   "ratio": 1.001,
+   "lo": 0.997,
+   "hi": 1.006,
+   "gained": 446,
+   "lost": 409,
+   "recall_1nat": 0.0964
+  },
+  {
+   "adapter": "sld-v1-fresh-sft-narrow",
+   "blocks": 10218,
+   "ratio": 1.004,
+   "lo": 1.0,
+   "hi": 1.007,
+   "gained": 423,
+   "lost": 306,
+   "recall_1nat": 0.1051
+  },
+  {
+   "adapter": "sld-v1-pref-narrow",
+   "blocks": 10218,
+   "ratio": 1.002,
+   "lo": 0.999,
+   "hi": 1.004,
+   "gained": 190,
+   "lost": 160,
+   "recall_1nat": 0.0058
+  },
+  {
+   "adapter": "sld-v1-r1",
+   "blocks": 10218,
+   "ratio": 1.002,
+   "lo": 0.999,
+   "hi": 1.005,
+   "gained": 250,
+   "lost": 188,
+   "recall_1nat": 0.0198
+  },
+  {
+   "adapter": "sld-v1-r1-narrow-long",
+   "blocks": 10218,
+   "ratio": 0.997,
+   "lo": 0.993,
+   "hi": 1.001,
+   "gained": 460,
+   "lost": 439,
+   "recall_1nat": 0.1123
+  },
+  {
+   "adapter": "sld-v1-r2",
+   "blocks": 10218,
+   "ratio": 1.003,
+   "lo": 0.999,
+   "hi": 1.007,
+   "gained": 420,
+   "lost": 351,
+   "recall_1nat": 0.1017
+  }
+ ]
+}
