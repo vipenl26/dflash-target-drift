@@ -1,0 +1,1167 @@
+{
+  "experiment_id": "gp2-opening-probe",
+  "kind": "gp2-summary",
+  "run": "gp2-opening-probe-smoke",
+  "created": {
+    "utc": "2026-11-19 20:35:26 UTC",
+    "ist": "2026-11-20 02:05:26 IST"
+  },
+  "host": "prajna.iiit.ac.in",
+  "prompts_file": "/data/group_ravi/users/pratyush.jena/misc/flowday/data/target-drift/gp2-opening-probe/prompts.jsonl",
+  "prompts_sha256": "e5674c27a2e37090f4a61caf03fb60f05297fa6d1c76161769c9b85471cab0f9",
+  "prompts_in_file": 600,
+  "prompts_with_openings": 8,
+  "prompts_in_tables": 8,
+  "partial_prompts": 0,
+  "decode_files": [
+    "decode.shard0of4.jsonl",
+    "decode.shard1of4.jsonl",
+    "decode.shard2of4.jsonl",
+    "decode.shard3of4.jsonl"
+  ],
+  "decode_settings": {
+    "k": 32,
+    "max_total": 512,
+    "stop_ids": [
+      151645,
+      151643
+    ],
+    "block_size": 16,
+    "num_shards": 4,
+    "limit": 2,
+    "drafter": {
+      "path": "/data/group_ravi/users/pratyush.jena/misc/flowday/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+      "sha256": "ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495"
+    },
+    "rule": {
+      "file": "configs/vd-v1/strict.json",
+      "sha256": "4b453c4d391bfeefcf0aba21ac60a28e8fa269eab716837c804bef4755599976",
+      "config": {
+        "enabled": false,
+        "max_gap": 4.0,
+        "per_block": 2,
+        "k_min": 1,
+        "theta": 0.5,
+        "budget_rate": 0.028,
+        "budget_base": 2,
+        "loop_guard": 0,
+        "name": "strict"
+      }
+    },
+    "prompts_sha256": "e5674c27a2e37090f4a61caf03fb60f05297fa6d1c76161769c9b85471cab0f9",
+    "openings": {
+      "k": 32,
+      "samples": 8,
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "top_k": 0,
+      "seed": 17,
+      "stop_ids": [
+        151645,
+        151643
+      ],
+      "prompts_sha256": "e5674c27a2e37090f4a61caf03fb60f05297fa6d1c76161769c9b85471cab0f9"
+    },
+    "temperature": 0.0,
+    "decoder": "admission.generate_with_admission (pinned official DFlash decoder) + AdmissionHook(strict)"
+  },
+  "limits": {
+    "min_arm0_tokens": 64,
+    "length_ratio": [
+      0.8,
+      1.25
+    ],
+    "bootstrap": 2000,
+    "bootstrap_seed": 0,
+    "primary_set": "chat+stem",
+    "go_heldout": 1.05,
+    "go_heldout_lower_end": 1.0,
+    "go_oracle": 1.1,
+    "nogo_oracle": 1.05,
+    "nogo_heldout_upper_end": 1.03
+  },
+  "notes": [
+    "Score of an arm = continuation tokens / rounds. The last round is cut at the end of the continuation.",
+    "All ratios are pooled over prompts: sum of tokens / sum of rounds of the selected arms, divided by the same value of arm 0 on the same prompts.",
+    "Intervals: bootstrap over prompts, 2,000 resamples, seed 0, 2.5 and 97.5 percentiles.",
+    "The oracle selects the best of the sampled arms with the same data that it scores. Selection noise inflates it. It is an upper bound, not an estimate of a gain.",
+    "The held-out (cross-fit) ratio selects an arm with one half of its rounds and scores the other half. Selection noise does not inflate it.",
+    "Fewer rounds from a shorter text are not a gain. Read the rounds ratio together with the length ratio.",
+    "Guards: the completed flag equals that of arm 0; the continuation length is 0.8 to 1.25 times that of arm 0; gsm8k: the full answer is correct and arm 0 is correct. Prompts where the arm 0 continuation has fewer than 64 tokens are not used."
+  ],
+  "sets": {
+    "chat": {
+      "domains": [
+        "chat"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 2,
+          "sampled_arms": 16,
+          "arms_short": 0,
+          "duplicate_openings": 0,
+          "prompts_with_duplicate_openings": 0,
+          "prompts_used": 2,
+          "candidates": 12,
+          "reject_completed": 4
+        },
+        "prompts_used": 2,
+        "arm0_tokens_per_round": 2.704225352112676,
+        "mean_vs_arm0": {
+          "value": 1.0577281191806331,
+          "lo": 1.0495412844036698,
+          "hi": 1.0633228840125393,
+          "prompts": 2
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1872909698996656,
+          "lo": 1.1157894736842104,
+          "hi": 1.3119266055045873,
+          "prompts": 2
+        },
+        "heldout_vs_arm0": {
+          "value": 1.1438571811361202,
+          "lo": 1.0538778877887789,
+          "hi": 1.3119266055045873,
+          "prompts": 2
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.1438571811361202,
+          "lo": 1.0538778877887789,
+          "hi": 1.3119266055045873,
+          "prompts": 2
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.8422535211267606,
+          "lo": 0.7622377622377622,
+          "hi": 0.8962264150943396,
+          "prompts": 2
+        },
+        "oracle_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 2
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.847887323943662,
+          "lo": 0.7622377622377622,
+          "hi": 0.9056603773584906,
+          "prompts": 2
+        },
+        "heldout_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 2
+        },
+        "persistence": {
+          "value": 0.644851756691783,
+          "lo": -0.1913120567840342,
+          "hi": 0.7562564967397581,
+          "prompts": 2,
+          "pairs": 14
+        },
+        "mean_vs_arm0_uncut_trace": 1.056903487071085,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 0.0
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 2,
+          "sampled_arms": 16,
+          "arms_short": 0,
+          "duplicate_openings": 0,
+          "prompts_with_duplicate_openings": 0,
+          "prompts_used": 2,
+          "candidates": 16
+        },
+        "prompts_used": 2,
+        "arm0_tokens_per_round": 2.704225352112676,
+        "mean_vs_arm0": {
+          "value": 1.0430129979635994,
+          "lo": 1.0319437662760416,
+          "hi": 1.0633228840125393,
+          "prompts": 2
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1872909698996656,
+          "lo": 1.1157894736842104,
+          "hi": 1.3119266055045873,
+          "prompts": 2
+        },
+        "heldout_vs_arm0": {
+          "value": 1.1438571811361202,
+          "lo": 1.0538778877887789,
+          "hi": 1.3119266055045873,
+          "prompts": 2
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.1438571811361202,
+          "lo": 1.0538778877887789,
+          "hi": 1.3119266055045873,
+          "prompts": 2
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.8422535211267606,
+          "lo": 0.7622377622377622,
+          "hi": 0.8962264150943396,
+          "prompts": 2
+        },
+        "oracle_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 2
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.847887323943662,
+          "lo": 0.7622377622377622,
+          "hi": 0.9056603773584906,
+          "prompts": 2
+        },
+        "heldout_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 2
+        },
+        "persistence": {
+          "value": 0.6111172109159442,
+          "lo": -0.1913120567840342,
+          "hi": 0.6764662780814932,
+          "prompts": 2,
+          "pairs": 18
+        },
+        "mean_vs_arm0_uncut_trace": 1.042958104813775,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 0.0
+      }
+    },
+    "stem": {
+      "domains": [
+        "stem"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 2,
+          "sampled_arms": 16,
+          "arms_short": 0,
+          "duplicate_openings": 6,
+          "prompts_with_duplicate_openings": 2,
+          "prompts_used": 2,
+          "candidates": 14,
+          "reject_completed": 2
+        },
+        "prompts_used": 2,
+        "arm0_tokens_per_round": 3.6666666666666665,
+        "mean_vs_arm0": {
+          "value": 1.0160240828690028,
+          "lo": 0.9846946303773357,
+          "hi": 1.046126433118948,
+          "prompts": 2
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1128369118318868,
+          "lo": 1.0459622779710676,
+          "hi": 1.1849244050059076,
+          "prompts": 2
+        },
+        "heldout_vs_arm0": {
+          "value": 1.0843214756258235,
+          "lo": 0.9864298877533925,
+          "hi": 1.1849244050059076,
+          "prompts": 2
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.0843214756258235,
+          "lo": 0.9864298877533925,
+          "hi": 1.1849244050059076,
+          "prompts": 2
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9754901960784313,
+          "lo": 0.8958333333333334,
+          "hi": 1.0462962962962963,
+          "prompts": 2
+        },
+        "oracle_length_ratio": {
+          "value": 1.0841121495327102,
+          "lo": 0.9345549738219895,
+          "hi": 1.2397820163487738,
+          "prompts": 2
+        },
+        "heldout_rounds_ratio": {
+          "value": 1.0,
+          "lo": 0.9479166666666666,
+          "hi": 1.0462962962962963,
+          "prompts": 2
+        },
+        "heldout_length_ratio": {
+          "value": 1.1008010680907878,
+          "lo": 0.9672774869109948,
+          "hi": 1.2397820163487738,
+          "prompts": 2
+        },
+        "persistence": {
+          "value": 0.049556697045087326,
+          "lo": 0.04539765826076715,
+          "hi": 0.06519031645689641,
+          "prompts": 2,
+          "pairs": 16
+        },
+        "mean_vs_arm0_uncut_trace": 1.0166842503291103,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 3.0
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 2,
+          "sampled_arms": 16,
+          "arms_short": 0,
+          "duplicate_openings": 6,
+          "prompts_with_duplicate_openings": 2,
+          "prompts_used": 2,
+          "candidates": 16
+        },
+        "prompts_used": 2,
+        "arm0_tokens_per_round": 3.6666666666666665,
+        "mean_vs_arm0": {
+          "value": 1.0215799825174825,
+          "lo": 0.9926216850012393,
+          "hi": 1.046126433118948,
+          "prompts": 2
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1971830985915493,
+          "lo": 1.1849244050059076,
+          "hi": 1.2094488188976378,
+          "prompts": 2
+        },
+        "heldout_vs_arm0": {
+          "value": 1.1179245283018868,
+          "lo": 1.0536864710093057,
+          "hi": 1.1849244050059076,
+          "prompts": 2
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.1179245283018868,
+          "lo": 1.0536864710093057,
+          "hi": 1.1849244050059076,
+          "prompts": 2
+        },
+        "oracle_rounds_ratio": {
+          "value": 1.0441176470588236,
+          "lo": 1.0416666666666667,
+          "hi": 1.0462962962962963,
+          "prompts": 2
+        },
+        "oracle_length_ratio": {
+          "value": 1.2483311081441923,
+          "lo": 1.2397820163487738,
+          "hi": 1.256544502617801,
+          "prompts": 2
+        },
+        "heldout_rounds_ratio": {
+          "value": 1.0098039215686274,
+          "lo": 0.96875,
+          "hi": 1.0462962962962963,
+          "prompts": 2
+        },
+        "heldout_length_ratio": {
+          "value": 1.1662216288384513,
+          "lo": 1.0955497382198953,
+          "hi": 1.2397820163487738,
+          "prompts": 2
+        },
+        "persistence": {
+          "value": 0.3411682396243114,
+          "lo": 0.04539765826076715,
+          "hi": 0.5498079348409355,
+          "prompts": 2,
+          "pairs": 18
+        },
+        "mean_vs_arm0_uncut_trace": 1.0223438944233336,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 3.0
+      }
+    },
+    "math": {
+      "domains": [
+        "math"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 1,
+          "sampled_arms": 8,
+          "arms_short": 0,
+          "duplicate_openings": 7,
+          "prompts_with_duplicate_openings": 1,
+          "prompts_used": 1,
+          "candidates": 8
+        },
+        "prompts_used": 1,
+        "arm0_tokens_per_round": 9.23076923076923,
+        "mean_vs_arm0": {
+          "value": 0.9811320754716982,
+          "lo": 0.9811320754716982,
+          "hi": 0.9811320754716982,
+          "prompts": 1
+        },
+        "oracle_vs_arm0": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_vs_arm0": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "oracle_rounds_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "oracle_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_rounds_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "persistence": {
+          "value": 0.9999999999999998,
+          "lo": 0.9999999999999998,
+          "hi": 0.9999999999999998,
+          "prompts": 1,
+          "pairs": 9
+        },
+        "mean_vs_arm0_uncut_trace": 0.9816420193778685,
+        "share_arm0_at_least_best": 1.0,
+        "duplicate_openings_per_prompt": 7.0
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 1,
+          "sampled_arms": 8,
+          "arms_short": 0,
+          "duplicate_openings": 7,
+          "prompts_with_duplicate_openings": 1,
+          "prompts_used": 1,
+          "candidates": 8
+        },
+        "prompts_used": 1,
+        "arm0_tokens_per_round": 9.23076923076923,
+        "mean_vs_arm0": {
+          "value": 0.9811320754716982,
+          "lo": 0.9811320754716982,
+          "hi": 0.9811320754716982,
+          "prompts": 1
+        },
+        "oracle_vs_arm0": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_vs_arm0": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "oracle_rounds_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "oracle_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_rounds_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "persistence": {
+          "value": 0.9999999999999998,
+          "lo": 0.9999999999999998,
+          "hi": 0.9999999999999998,
+          "prompts": 1,
+          "pairs": 9
+        },
+        "mean_vs_arm0_uncut_trace": 0.9816420193778685,
+        "share_arm0_at_least_best": 1.0,
+        "duplicate_openings_per_prompt": 7.0
+      }
+    },
+    "code": {
+      "domains": [
+        "code"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 1,
+          "sampled_arms": 8,
+          "arms_short": 0,
+          "duplicate_openings": 0,
+          "prompts_with_duplicate_openings": 0,
+          "prompts_used": 1,
+          "candidates": 8
+        },
+        "prompts_used": 1,
+        "arm0_tokens_per_round": 5.647058823529412,
+        "mean_vs_arm0": {
+          "value": 1.0179640718562875,
+          "lo": 1.0179640718562875,
+          "hi": 1.0179640718562875,
+          "prompts": 1
+        },
+        "oracle_vs_arm0": {
+          "value": 1.103896103896104,
+          "lo": 1.103896103896104,
+          "hi": 1.103896103896104,
+          "prompts": 1
+        },
+        "heldout_vs_arm0": {
+          "value": 0.9287037037037037,
+          "lo": 0.9287037037037037,
+          "hi": 0.9287037037037037,
+          "prompts": 1
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 0.9287037037037037,
+          "lo": 0.9287037037037037,
+          "hi": 0.9287037037037037,
+          "prompts": 1
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9058823529411765,
+          "lo": 0.9058823529411765,
+          "hi": 0.9058823529411765,
+          "prompts": 1
+        },
+        "oracle_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9117647058823529,
+          "lo": 0.9117647058823529,
+          "hi": 0.9117647058823529,
+          "prompts": 1
+        },
+        "heldout_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "persistence": {
+          "value": -0.5448235075214463,
+          "lo": -0.5448235075214463,
+          "hi": -0.5448235075214463,
+          "prompts": 1,
+          "pairs": 9
+        },
+        "mean_vs_arm0_uncut_trace": 1.0182269758004652,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 0.0
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 1,
+          "sampled_arms": 8,
+          "arms_short": 0,
+          "duplicate_openings": 0,
+          "prompts_with_duplicate_openings": 0,
+          "prompts_used": 1,
+          "candidates": 8
+        },
+        "prompts_used": 1,
+        "arm0_tokens_per_round": 5.647058823529412,
+        "mean_vs_arm0": {
+          "value": 1.0179640718562875,
+          "lo": 1.0179640718562875,
+          "hi": 1.0179640718562875,
+          "prompts": 1
+        },
+        "oracle_vs_arm0": {
+          "value": 1.103896103896104,
+          "lo": 1.103896103896104,
+          "hi": 1.103896103896104,
+          "prompts": 1
+        },
+        "heldout_vs_arm0": {
+          "value": 0.9287037037037037,
+          "lo": 0.9287037037037037,
+          "hi": 0.9287037037037037,
+          "prompts": 1
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 0.9287037037037037,
+          "lo": 0.9287037037037037,
+          "hi": 0.9287037037037037,
+          "prompts": 1
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9058823529411765,
+          "lo": 0.9058823529411765,
+          "hi": 0.9058823529411765,
+          "prompts": 1
+        },
+        "oracle_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9117647058823529,
+          "lo": 0.9117647058823529,
+          "hi": 0.9117647058823529,
+          "prompts": 1
+        },
+        "heldout_length_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "prompts": 1
+        },
+        "persistence": {
+          "value": -0.5448235075214463,
+          "lo": -0.5448235075214463,
+          "hi": -0.5448235075214463,
+          "prompts": 1,
+          "pairs": 9
+        },
+        "mean_vs_arm0_uncut_trace": 1.0182269758004652,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 0.0
+      }
+    },
+    "gsm8k": {
+      "domains": [
+        "gsm8k"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 2,
+          "sampled_arms": 16,
+          "arms_short": 0,
+          "duplicate_openings": 5,
+          "prompts_with_duplicate_openings": 2,
+          "prompts_used": 2,
+          "candidates": 11,
+          "reject_length": 5
+        },
+        "prompts_used": 2,
+        "arm0_tokens_per_round": 7.666666666666667,
+        "mean_vs_arm0": {
+          "value": 1.0471491799010673,
+          "lo": 1.0015923566878981,
+          "hi": 1.100667070952092,
+          "prompts": 2
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1357859531772574,
+          "lo": 1.110056925996205,
+          "hi": 1.1506182090670665,
+          "prompts": 2
+        },
+        "heldout_vs_arm0": {
+          "value": 1.0732919254658384,
+          "lo": 1.0640138408304498,
+          "hi": 1.0801486199575372,
+          "prompts": 2
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.0732919254658384,
+          "lo": 1.0640138408304498,
+          "hi": 1.0801486199575372,
+          "prompts": 2
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9027777777777778,
+          "lo": 0.8857142857142857,
+          "hi": 0.918918918918919,
+          "prompts": 2
+        },
+        "oracle_length_ratio": {
+          "value": 1.0253623188405796,
+          "lo": 0.9831932773109243,
+          "hi": 1.0573248407643312,
+          "prompts": 2
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9375,
+          "lo": 0.9324324324324325,
+          "hi": 0.9428571428571428,
+          "prompts": 2
+        },
+        "heldout_length_ratio": {
+          "value": 1.0434782608695652,
+          "lo": 1.0336134453781514,
+          "hi": 1.0509554140127388,
+          "prompts": 2
+        },
+        "persistence": {
+          "value": 0.45894594681362805,
+          "lo": 0.3299941997525424,
+          "hi": 0.474270675095799,
+          "prompts": 2,
+          "pairs": 13
+        },
+        "mean_vs_arm0_uncut_trace": 1.0476724670008986,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 2.5
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 2,
+          "sampled_arms": 16,
+          "arms_short": 0,
+          "duplicate_openings": 5,
+          "prompts_with_duplicate_openings": 2,
+          "prompts_used": 2,
+          "candidates": 16
+        },
+        "prompts_used": 2,
+        "arm0_tokens_per_round": 7.666666666666667,
+        "mean_vs_arm0": {
+          "value": 1.009561030078861,
+          "lo": 1.0015923566878981,
+          "hi": 1.0357466063348417,
+          "prompts": 2
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1357859531772574,
+          "lo": 1.110056925996205,
+          "hi": 1.1506182090670665,
+          "prompts": 2
+        },
+        "heldout_vs_arm0": {
+          "value": 1.00805152979066,
+          "lo": 0.9673202614379085,
+          "hi": 1.0801486199575372,
+          "prompts": 2
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.00805152979066,
+          "lo": 0.9673202614379085,
+          "hi": 1.0801486199575372,
+          "prompts": 2
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9027777777777778,
+          "lo": 0.8857142857142857,
+          "hi": 0.918918918918919,
+          "prompts": 2
+        },
+        "oracle_length_ratio": {
+          "value": 1.0253623188405796,
+          "lo": 0.9831932773109243,
+          "hi": 1.0573248407643312,
+          "prompts": 2
+        },
+        "heldout_rounds_ratio": {
+          "value": 1.0208333333333333,
+          "lo": 0.9324324324324325,
+          "hi": 1.1142857142857143,
+          "prompts": 2
+        },
+        "heldout_length_ratio": {
+          "value": 1.1168478260869565,
+          "lo": 1.0509554140127388,
+          "hi": 1.203781512605042,
+          "prompts": 2
+        },
+        "persistence": {
+          "value": 0.04403169719685491,
+          "lo": -0.5565051892718287,
+          "hi": 0.474270675095799,
+          "prompts": 2,
+          "pairs": 18
+        },
+        "mean_vs_arm0_uncut_trace": 1.0102432666993693,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 2.5
+      }
+    },
+    "chat+stem": {
+      "domains": [
+        "chat",
+        "stem"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 4,
+          "sampled_arms": 32,
+          "arms_short": 0,
+          "duplicate_openings": 6,
+          "prompts_with_duplicate_openings": 2,
+          "prompts_used": 4,
+          "candidates": 26,
+          "reject_completed": 6
+        },
+        "prompts_used": 4,
+        "arm0_tokens_per_round": 3.0554561717352415,
+        "mean_vs_arm0": {
+          "value": 1.0427105847294897,
+          "lo": 1.0053804082314404,
+          "hi": 1.0607659574468085,
+          "prompts": 4
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1645504735569914,
+          "lo": 1.0786954891915532,
+          "hi": 1.2544327478848465,
+          "prompts": 4
+        },
+        "heldout_vs_arm0": {
+          "value": 1.1278008101778594,
+          "lo": 1.027246758954076,
+          "hi": 1.2480987480987482,
+          "prompts": 4
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.1278008101778594,
+          "lo": 1.027246758954076,
+          "hi": 1.2480987480987482,
+          "prompts": 4
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.8908765652951699,
+          "lo": 0.8065522620904836,
+          "hi": 0.9869402985074627,
+          "prompts": 4
+        },
+        "oracle_length_ratio": {
+          "value": 1.0368636629607957,
+          "lo": 0.9538745387453874,
+          "hi": 1.1669829222011385,
+          "prompts": 4
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9033989266547406,
+          "lo": 0.8096723868954758,
+          "hi": 1.0,
+          "prompts": 4
+        },
+        "heldout_length_ratio": {
+          "value": 1.0441778818022236,
+          "lo": 0.9769372693726938,
+          "hi": 1.1669829222011385,
+          "prompts": 4
+        },
+        "persistence": {
+          "value": 0.36636537951041337,
+          "lo": -0.04596535765276346,
+          "hi": 0.703564010343864,
+          "prompts": 4,
+          "pairs": 30
+        },
+        "mean_vs_arm0_uncut_trace": 1.0425516742759042,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 1.5
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 4,
+          "sampled_arms": 32,
+          "arms_short": 0,
+          "duplicate_openings": 6,
+          "prompts_with_duplicate_openings": 2,
+          "prompts_used": 4,
+          "candidates": 32
+        },
+        "prompts_used": 4,
+        "arm0_tokens_per_round": 3.0554561717352415,
+        "mean_vs_arm0": {
+          "value": 1.0407657089927447,
+          "lo": 1.0092250779679457,
+          "hi": 1.0588761087584089,
+          "prompts": 4
+        },
+        "oracle_vs_arm0": {
+          "value": 1.211332012953747,
+          "lo": 1.1472754050073637,
+          "hi": 1.2798900739548222,
+          "prompts": 4
+        },
+        "heldout_vs_arm0": {
+          "value": 1.1458046936920396,
+          "lo": 1.0643591557730372,
+          "hi": 1.254727707265007,
+          "prompts": 4
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.1458046936920396,
+          "lo": 1.0643591557730372,
+          "hi": 1.254727707265007,
+          "prompts": 4
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9159212880143113,
+          "lo": 0.8133333333333334,
+          "hi": 1.0441176470588236,
+          "prompts": 4
+        },
+        "oracle_length_ratio": {
+          "value": 1.1088355763604447,
+          "lo": 1.0,
+          "hi": 1.2483311081441923,
+          "prompts": 4
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9069767441860465,
+          "lo": 0.8096723868954758,
+          "hi": 1.0098039215686274,
+          "prompts": 4
+        },
+        "heldout_length_ratio": {
+          "value": 1.0728496196606203,
+          "lo": 1.0,
+          "hi": 1.1669829222011385,
+          "prompts": 4
+        },
+        "persistence": {
+          "value": 0.4424245278479938,
+          "lo": 0.0025937675853469097,
+          "hi": 0.6111172109159442,
+          "prompts": 4,
+          "pairs": 36
+        },
+        "mean_vs_arm0_uncut_trace": 1.041076726345154,
+        "share_arm0_at_least_best": 0.0,
+        "duplicate_openings_per_prompt": 1.5
+      }
+    },
+    "all": {
+      "domains": [
+        "chat",
+        "stem",
+        "math",
+        "code",
+        "gsm8k"
+      ],
+      "guarded": {
+        "guarded": true,
+        "counts": {
+          "prompts": 8,
+          "sampled_arms": 64,
+          "arms_short": 0,
+          "duplicate_openings": 18,
+          "prompts_with_duplicate_openings": 5,
+          "prompts_used": 8,
+          "candidates": 53,
+          "reject_completed": 6,
+          "reject_length": 5
+        },
+        "prompts_used": 8,
+        "arm0_tokens_per_round": 4.192708333333333,
+        "mean_vs_arm0": {
+          "value": 1.0361262375506053,
+          "lo": 1.0073707422685412,
+          "hi": 1.0551980078329988,
+          "prompts": 8
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1367105877284316,
+          "lo": 1.075354069570567,
+          "hi": 1.212367716440672,
+          "prompts": 8
+        },
+        "heldout_vs_arm0": {
+          "value": 1.0824402280268868,
+          "lo": 1.0013623348454967,
+          "hi": 1.1773353006106495,
+          "prompts": 8
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.0824402280268868,
+          "lo": 1.0013623348454967,
+          "hi": 1.1773353006106495,
+          "prompts": 8
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9010416666666666,
+          "lo": 0.8376598500465184,
+          "hi": 0.9706798849074036,
+          "prompts": 8
+        },
+        "oracle_length_ratio": {
+          "value": 1.0239056193728655,
+          "lo": 0.9816455696202532,
+          "hi": 1.084969392897262,
+          "prompts": 8
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9140625,
+          "lo": 0.8477313286884244,
+          "hi": 0.9845536334684423,
+          "prompts": 8
+        },
+        "heldout_length_ratio": {
+          "value": 1.0308910276311705,
+          "lo": 0.9950029394473839,
+          "hi": 1.0928074245939676,
+          "prompts": 8
+        },
+        "persistence": {
+          "value": 0.18145110685723084,
+          "lo": -0.3874263691597933,
+          "hi": 0.6116994412356307,
+          "prompts": 8,
+          "pairs": 61
+        },
+        "mean_vs_arm0_uncut_trace": 1.03624747781396,
+        "share_arm0_at_least_best": 0.125,
+        "duplicate_openings_per_prompt": 2.25
+      },
+      "unguarded": {
+        "guarded": false,
+        "counts": {
+          "prompts": 8,
+          "sampled_arms": 64,
+          "arms_short": 0,
+          "duplicate_openings": 18,
+          "prompts_with_duplicate_openings": 5,
+          "prompts_used": 8,
+          "candidates": 64
+        },
+        "prompts_used": 8,
+        "arm0_tokens_per_round": 4.192708333333333,
+        "mean_vs_arm0": {
+          "value": 1.0387363075476506,
+          "lo": 1.003650180949756,
+          "hi": 1.062166798314938,
+          "prompts": 8
+        },
+        "oracle_vs_arm0": {
+          "value": 1.1557229074657331,
+          "lo": 1.088097896018083,
+          "hi": 1.2250541373541615,
+          "prompts": 8
+        },
+        "heldout_vs_arm0": {
+          "value": 1.089917239771535,
+          "lo": 1.0026768570793319,
+          "hi": 1.1800351964102291,
+          "prompts": 8
+        },
+        "heldout_with_arm0_vs_arm0": {
+          "value": 1.089917239771535,
+          "lo": 1.0026768570793319,
+          "hi": 1.1800351964102291,
+          "prompts": 8
+        },
+        "oracle_rounds_ratio": {
+          "value": 0.9192708333333334,
+          "lo": 0.8455284552845529,
+          "hi": 1.0,
+          "prompts": 8
+        },
+        "oracle_length_ratio": {
+          "value": 1.062092517851599,
+          "lo": 1.002035278154681,
+          "hi": 1.1448058761804827,
+          "prompts": 8
+        },
+        "heldout_rounds_ratio": {
+          "value": 0.9244791666666666,
+          "lo": 0.8547733841116173,
+          "hi": 1.0031413526949242,
+          "prompts": 8
+        },
+        "heldout_length_ratio": {
+          "value": 1.058677429369761,
+          "lo": 1.0097541421699625,
+          "hi": 1.1258726149018752,
+          "prompts": 8
+        },
+        "persistence": {
+          "value": 0.026625740568243825,
+          "lo": -0.42140757169736254,
+          "hi": 0.5423001126991882,
+          "prompts": 8,
+          "pairs": 72
+        },
+        "mean_vs_arm0_uncut_trace": 1.0391323793179332,
+        "share_arm0_at_least_best": 0.125,
+        "duplicate_openings_per_prompt": 2.25
+      }
+    }
+  },
+  "decision": "GO",
+  "decision_detail": {
+    "rule": "GO: held-out >= 1.05 with interval lower end > 1.0 AND oracle >= 1.1. NO-GO: oracle < 1.05 OR held-out interval upper end < 1.03. Else UNCLEAR.",
+    "set": "chat+stem",
+    "guarded": true,
+    "heldout": {
+      "value": 1.1278008101778594,
+      "lo": 1.027246758954076,
+      "hi": 1.2480987480987482,
+      "prompts": 4
+    },
+    "oracle": {
+      "value": 1.1645504735569914,
+      "lo": 1.0786954891915532,
+      "hi": 1.2544327478848465,
+      "prompts": 4
+    },
+    "prompts_used": 4
+  }
+}
