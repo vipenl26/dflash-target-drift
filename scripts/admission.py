@@ -33,7 +33,7 @@ import torch
 
 import levers
 
-__all__ = ['AdmissionConfig', 'Ledger', 'walk_block', 'verified_suffix', 'min_flip_kl', 'block_features',
+__all__ = ['AdmissionConfig', 'Ledger', 'walk_block', 'makes_repeat', 'verified_suffix', 'min_flip_kl', 'block_features',
            'admitted_speculative', 'admission_summary', 'judge_from_spec', 'token_class_fn', 'AdmissionHook',
            'TOKEN_CLASSES', 'MlpJudge', 'LinearJudge', 'mlp_scalar_inputs']
 
@@ -49,6 +49,7 @@ class AdmissionConfig:
     theta: float = 0.5          # judge threshold; the rule admits when score >= theta
     budget_rate: float = 0.028  # ledger: admissions allowed per committed token (INT8 flip rate)
     budget_base: int = 2        # ledger: admissions allowed before any token is committed
+    loop_guard: int = 0         # 2026-11-18: refuse an admission that makes a tandem repeat of period <= loop_guard
     name: str = 'vd'
 
     @classmethod
@@ -102,7 +103,21 @@ def verified_suffix(exact, t, n=None):
     return k
 
 
-def walk_block(exact, gap, cfg, score_fn=None, ledger=None, available=None, free=None):
+def makes_repeat(seq, max_period):
+    """True if the end of seq is a tandem repeat: the last p tokens repeat the p tokens before them, for some
+    period p <= max_period. Periods 1 and 2 need 3 copies (digits and markup repeat twice in good text); longer
+    periods need 2 copies."""
+    for p in range(1, max_period + 1):
+        copies = 3 if p <= 2 else 2
+        if len(seq) < copies * p:
+            continue
+        tail = seq[-p:]
+        if all(seq[-(c + 1) * p:len(seq) - c * p] == tail for c in range(1, copies)):
+            return True
+    return False
+
+
+def walk_block(exact, gap, cfg, score_fn=None, ledger=None, available=None, free=None, veto=None):
     """Apply the admission rule to one verified block.
 
     ``exact[i]`` says whether draft token i equals the target's argmax at that
@@ -125,7 +140,7 @@ def walk_block(exact, gap, cfg, score_fn=None, ledger=None, available=None, free
     strict = 0
     while strict < n and exact[strict]:
         strict += 1
-    accepted, i, admissions = 0, 0, []
+    accepted, i, admissions, vetoed = 0, 0, [], 0
     scored = [] if score_fn is not None else None
     freed = [] if free is not None else None
     room = ledger.room() if ledger is not None else None
@@ -144,6 +159,9 @@ def walk_block(exact, gap, cfg, score_fn=None, ledger=None, available=None, free
             break
         if room is not None and room - len(admissions) <= 0:
             break
+        if veto is not None and veto(t):  # loop guard (2026-11-18): veto(t) -> True stops the walk here
+            vetoed = 1
+            break
         omega = verified_suffix(exact, t, n)
         if omega < cfg.k_min:
             break
@@ -160,6 +178,8 @@ def walk_block(exact, gap, cfg, score_fn=None, ledger=None, available=None, free
         out['scored'] = scored
     if freed is not None:
         out['free'] = freed
+    if veto is not None:
+        out['vetoed'] = vetoed
     return out
 
 
@@ -511,6 +531,16 @@ class AdmissionHook:
         self.rounds = []
         self.judge_calls = 0
         self.judge_seconds = 0.0
+        self.history = []  # committed output tokens (loop guard only), last 64
+
+    def _veto(self, cand_list):
+        P = int(getattr(self.cfg, 'loop_guard', 0) or 0)
+        if self.history:
+            self.history[-1] = cand_list[0]  # block slot 0 is the last committed token
+        else:
+            self.history = [cand_list[0]]
+        hist = self.history
+        return lambda t: makes_repeat(hist + cand_list[1:t + 2], P)
 
     def __call__(self, logits, block_ids, posterior, hidden_states, start=0):
         logp = logits[0].float().log_softmax(-1)
@@ -530,9 +560,18 @@ class AdmissionHook:
                 self.judge_seconds += time.perf_counter() - t0
                 self.judge_calls += 1
                 return score
-        walk = walk_block(exact, gap, self.cfg, score_fn=score_fn, ledger=self.ledger)
+        veto = None
+        if getattr(self.cfg, 'loop_guard', 0) and self.cfg.enabled:
+            cand_list = cand.tolist()
+            veto = self._veto(cand_list)
+        walk = walk_block(exact, gap, self.cfg, score_fn=score_fn, ledger=self.ledger, veto=veto)
         self.ledger.commit(walk['accepted'] + 1, len(walk['admissions']))
-        self.rounds.append(_round_record(walk, start, logp, cand))
+        rec = _round_record(walk, start, logp, cand)
+        if veto is not None:
+            rec['vetoed'] = walk['vetoed']
+            acc = walk['accepted']
+            self.history = (self.history + cand_list[1:acc + 1] + [int(post[acc])])[-64:]
+        self.rounds.append(rec)
         return walk['accepted']
 
 

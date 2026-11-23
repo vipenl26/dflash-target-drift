@@ -772,7 +772,7 @@ def write_judge(configs_dir, model, arrays, theta):
     common.write_json(spec_path, spec)
     cfg = dict(CONFIG_FIELDS, theta=float(theta), name=f'judge-{model}')
     cfg_path = stem.with_suffix('.json')
-    common.write_json(cfg_path, {k: cfg[k] for k in A.AdmissionConfig.__dataclass_fields__})
+    common.write_json(cfg_path, {k: cfg[k] for k in A.AdmissionConfig.__dataclass_fields__ if k in cfg})  # loop_guard (2026-11-18) not in CONFIG_FIELDS: default 0
     return dict(config=spec_path_text(cfg_path), spec=spec_path_text(spec_path), weights=spec_path_text(npz))
 
 

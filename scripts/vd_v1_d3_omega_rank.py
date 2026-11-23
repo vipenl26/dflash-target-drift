@@ -85,7 +85,7 @@ def build(d1_dir, configs_dir):
 
 def config_for(theta):
     cfg = dict(J.CONFIG_FIELDS, theta=float(theta), name=NAME)
-    return dict({k: cfg[k] for k in A.AdmissionConfig.__dataclass_fields__}, note=NOTE)
+    return dict({k: cfg[k] for k in A.AdmissionConfig.__dataclass_fields__ if k in cfg}, note=NOTE)  # loop_guard (2026-11-18) not in J.CONFIG_FIELDS: default 0
 
 
 def write(configs_dir, result, output):
