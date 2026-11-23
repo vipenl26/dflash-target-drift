@@ -1,0 +1,70 @@
+{
+  "kind": "dflash-free-size",
+  "created": "2026-11-18 16:48:44 IST",
+  "pilot_run": "dflash5-free-pilot",
+  "source_run": "dflash5-v1",
+  "pilot_manifest": {
+    "mode": "free",
+    "source_run": "dflash5-free-pilot-v1",
+    "cap": 2048,
+    "drafter": {
+      "path": "/data/group_ravi/users/pratyush.jena/misc/flowday/models/Qwen3-4B-DFlash-b16",
+      "sha256": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4"
+    },
+    "stats": {
+      "train_rollouts": 256,
+      "completed": 19,
+      "at_cap": 237,
+      "output_tokens": 488145,
+      "mean_output_tokens": 1906.81640625,
+      "trainable_rows_768": 16,
+      "rounds": 30516,
+      "tokens_per_round": 16.0,
+      "free_drafted": 457740,
+      "free_mismatches": 34917,
+      "target_agreement": 0.92371870494167
+    }
+  },
+  "budget_tokens": 42000000,
+  "margin": 0.05,
+  "budget_with_margin": 44100000.0,
+  "budget_basis": "5% of DFlash ~800K samples x (230 prompt + ~826 target answer) = 42,240,000; user: 42,000,000",
+  "loop_measure": {
+    "window": 512,
+    "n": 32,
+    "threshold": 0.5,
+    "rule": "loop when distinct n-grams / n-gram positions in the last window tokens < threshold"
+  },
+  "pilot": {
+    "rows": 256,
+    "prompt_tokens": 52925,
+    "output_tokens": 488145,
+    "total_tokens": 541070,
+    "mean_prompt_tokens": 206.73828125,
+    "mean_output_tokens": 1906.81640625,
+    "at_cap": 237,
+    "at_cap_share": 0.92578125,
+    "completed": 19,
+    "completed_share": 0.07421875,
+    "mean_target_agreement": 0.8912135260653304,
+    "pooled_target_agreement": 0.92371870494167,
+    "loops": 237,
+    "loop_share": 0.92578125,
+    "loop_share_at_cap": 1.0,
+    "mean_output_tokens_no_loop": 145.73684210526315,
+    "mean_seconds_per_prompt": 10.418968111915092
+  },
+  "pilot_rows_not_in_source": 0,
+  "source_train_rows": 40000,
+  "source_mean_prompt_tokens": 229.469725,
+  "K": 20658,
+  "K_without_margin": 19681,
+  "K_with_margin_uncapped": 20658,
+  "K_capped": false,
+  "K_if_drop_loops": null,
+  "expected_tokens_at_K": 44100112.3203125,
+  "expected_output_tokens_at_K": 39391013.3203125,
+  "estimate_collect_hours": 9.964585335923239,
+  "shards_for_estimate": 6,
+  "estimate_note": "seconds per prompt from the pilot records (per shard process, with the pilot shard count); not a speed measurement"
+}

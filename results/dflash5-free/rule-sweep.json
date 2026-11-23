@@ -1,0 +1,86 @@
+{
+ "dflash5-pinned-delta4": {
+  "rows": 256,
+  "mean_output": 782.55859375,
+  "completed": 0.9296875,
+  "at_cap": 0.0703125,
+  "loops": 0.046875,
+  "tokens_per_round": 5.274798927613941,
+  "drafter_written": 0.8104193138500635,
+  "drafter_only": 0.023360870541842414,
+  "target_match": 0.9766391294581576,
+  "sec_per_prompt": 13.294150956460726
+ },
+ "dflash5-sweep-relax-g4-m4-r05": {
+  "rows": 256,
+  "mean_output": 782.9609375,
+  "completed": 0.94921875,
+  "at_cap": 0.05078125,
+  "loops": 0.0234375,
+  "tokens_per_round": 5.377116373767681,
+  "drafter_written": 0.8140267142294872,
+  "drafter_only": 0.03186022610483042,
+  "target_match": 0.9681397738951696,
+  "sec_per_prompt": 11.66682649446011
+ },
+ "dflash5-sweep-relax-g6-m4-r10": {
+  "rows": 256,
+  "mean_output": 813.4609375,
+  "completed": 0.92578125,
+  "at_cap": 0.07421875,
+  "loops": 0.03125,
+  "tokens_per_round": 5.6226883053863155,
+  "drafter_written": 0.8221491312185953,
+  "drafter_only": 0.03782065441833216,
+  "target_match": 0.9621793455816678,
+  "sec_per_prompt": 11.653211093391292
+ },
+ "dflash5-sweep-relax-g8-m8-r20": {
+  "rows": 256,
+  "mean_output": 814.61328125,
+  "completed": 0.90625,
+  "at_cap": 0.09375,
+  "loops": 0.046875,
+  "tokens_per_round": 5.785275224277329,
+  "drafter_written": 0.8271473765321311,
+  "drafter_only": 0.038850873449345694,
+  "target_match": 0.9611491265506543,
+  "sec_per_prompt": 11.333708984328041
+ },
+ "dflash5-sweep-relax-g8-open": {
+  "rows": 256,
+  "mean_output": 815.9765625,
+  "completed": 0.90625,
+  "at_cap": 0.09375,
+  "loops": 0.046875,
+  "tokens_per_round": 5.786446957339158,
+  "drafter_written": 0.827182378517846,
+  "drafter_only": 0.03886255924170616,
+  "target_match": 0.9611374407582939,
+  "sec_per_prompt": 11.374750319817394
+ },
+ "dflash5-sweep-relax-g8-k0-open": {
+  "rows": 256,
+  "mean_output": 861.8671875,
+  "completed": 0.8828125,
+  "at_cap": 0.1171875,
+  "loops": 0.078125,
+  "tokens_per_round": 6.951505437173926,
+  "drafter_written": 0.8561462680224068,
+  "drafter_only": 0.10344546270361406,
+  "target_match": 0.8965545372963859,
+  "sec_per_prompt": 9.85005121337963
+ },
+ "dflash5-sweep-relax-g16-k0-open": {
+  "rows": 256,
+  "mean_output": 1502.0078125,
+  "completed": 0.328125,
+  "at_cap": 0.671875,
+  "loops": 0.671875,
+  "tokens_per_round": 13.427090219546988,
+  "drafter_written": 0.9255236999492107,
+  "drafter_only": 0.0739010803247736,
+  "target_match": 0.9260989196752264,
+  "sec_per_prompt": 9.06775004321571
+ }
+}

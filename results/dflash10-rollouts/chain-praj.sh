@@ -55,6 +55,24 @@
 #     SHARDS=2 COLLECT_HOURS=60 setsid nohup bash results/dflash10-rollouts/chain-praj.sh > ../logs/dflash10/chain.out 2>&1 < /dev/null &'
 # 5% run (user 2026-11-15): add SRC=dflash5-v1 RUN=dflash5-delta4 EXPECT_TRAIN=40000 ONLY=collect (smoke already passed on
 #   dflash10; the 685 rollouts of the stopped dflash10 run were copied into dflash5-delta4/shards, meta files not copied).
+# Cap (2026-11-17): MAX_NEW=<new tokens> (default 512, the old commands byte for byte). The smoke check and the collector
+#   meta use the same value; a resume of a run with another cap stops (dr_v1_collect META_KEYS has max_new_tokens).
+#   Memory: prompts are at most 1,024 tokens; 1,024 + 2,048 tokens of KV cache is about 0.45 GiB for Qwen3-4B, thus
+#   GIB_PER_SHARD 10 (peak 8.7 GiB at cap 512) stays. Time per prompt goes up with the answer length.
+# Regen of the cut rows of dflash5-delta4 (cap 2048): source run from scripts/dflash_prefix_subset.py --ids-file, then
+#   SRC=<that run> RUN=<new run> SMOKE=<new smoke run> EXPECT_TRAIN=<ids> MAX_NEW=2048 ..., then
+#   scripts/dflash_replace_capped.py --base dflash5-delta4 --regen <new run> --dst <merged run>.
+# Free run dflash5-free (2026-11-18, user: "rollout 42m tokens from dflash drafter"): MODE=free (default delta4, the
+#   old commands byte for byte) runs dr_v1_collect.py --mode free WITHOUT --rule: every drafter token is accepted; the
+#   target gives the features and 1 bonus token per 16-token round. DRAFTER=<drafter directory> (default drafter-auf,
+#   $AUF); for dflash5-free use the ORIGINAL pinned drafter $R/models/Qwen3-4B-DFlash-b16 (its sha256 is known here;
+#   for another directory set DRAFTER_SHA). With MODE=free, RUN defaults to dflash5-free and SMOKE to $RUN-smoke, and a
+#   run name with "delta4" stops the chain. The smoke check then wants mode free, no rule, the free stats and the
+#   drafter sha256. Source runs: scripts/dflash_prefix_subset.py (the first K dflash5-v1 train rows); K from
+#   scripts/dflash_free_budget.py size (budget 42,000,000 prompt + output tokens). Example (full run, K from size):
+#   R=/data/group_ravi/users/pratyush.jena/misc/flowday; ssh praj "cd $R/target-drift && mkdir -p ../logs/dflash10 && \
+#     DR_R=$R SRC=dflash5-free-v1 RUN=dflash5-free MODE=free DRAFTER=$R/models/Qwen3-4B-DFlash-b16 MAX_NEW=2048 \
+#     EXPECT_TRAIN=<K> setsid nohup bash results/dflash10-rollouts/chain-praj.sh > ../logs/dflash10/chain.out 2>&1 < /dev/null &"
 # DR_R, DR_PY, DR_SQUEUE, DF_SRUN and DR_GAP exist only for the local test of this file (a stub tree in a scratch folder).
 R=${DR_R:-/data/group_ravi/users/pratyush.jena/misc/flowdrift}
 cd $R/target-drift || exit 1
@@ -72,6 +90,11 @@ LOGS=$R/logs/dflash10
 LOG=$LOGS/chain.log
 DATA=$R/data/target-drift
 SRC=${SRC:-dflash10-v1}            # dflash5-v1: the 40,000-row prefix (user 2026-11-15, 5% of DFlash)
+MODE=${MODE:-delta4}               # delta4 (default, the old commands) or free (dflash5-free, 2026-11-18)
+if [ "$MODE" = free ]; then         # free: other run names, so the delta4 runs (and their smoke run) stay as they are
+  RUN=${RUN:-dflash5-free}
+  SMOKE=${SMOKE:-$RUN-smoke}
+fi
 RUN=${RUN:-dflash10-delta4}
 SMOKE=${SMOKE:-dflash10-delta4-smoke}
 EXP=dflash10-rollouts
@@ -80,12 +103,31 @@ SHARDS=${SHARDS:-4}
 COLLECT_HOURS=${COLLECT_HOURS:-30}
 AUF=$R/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280
 AUF_SHA=ff7ca83407ff3a7d16ba12b22cbe7456125da27ddd2d95f117bd1be059001495
-RULE_FILE=configs/vd-v1/delta-4-k1-m2-ledger.json
+# RULE=<rule json> (2026-11-18, user: "only 3% is drafter token, that is very low"): another admission rule (e.g.
+#   configs/vd-v1/relax-*.json, more admissions). Default: delta-4 (old commands byte for byte). With RULE set, the
+#   expected sha256 is the sha256 of that file at chain start (logged); the smoke check compares the manifest rule
+#   config with the file.
+RULE_FILE=${RULE:-configs/vd-v1/delta-4-k1-m2-ledger.json}
 RULE_SHA=5edc6d9d3abe84a93a49cfe726713f9ee1da227b989ebc7abc5e931b699a2bb1
+[ -n "$RULE" ] && [ -f "$RULE_FILE" ] && RULE_SHA=$(sha256sum $RULE_FILE | cut -d' ' -f1)
+export CHAIN_RULE_FILE=$RULE_FILE
+# The original pinned DFlash drafter (z-lab/Qwen3-4B-DFlash-b16, revision b74e3a32; common.DRAFT). sha256 of its
+# model.safetensors on friday (2026-11-18).
+PINNED_SHA=a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4
+DRAFTER=${DRAFTER:-$AUF}           # drafter directory (default drafter-auf: the old commands byte for byte)
+case "${DRAFTER%/}" in             # the expected sha256 of $DRAFTER/model.safetensors; DRAFTER_SHA=<sha256> sets another
+  "${AUF%/}") sha_default=$AUF_SHA ;;
+  */Qwen3-4B-DFlash-b16) sha_default=$PINNED_SHA ;;
+  *) sha_default= ;;
+esac
+DRAFTER_SHA=${DRAFTER_SHA:-$sha_default}
+export CHAIN_MODE=$MODE CHAIN_DRAFTER_SHA=$DRAFTER_SHA   # for the smoke layout check
 ONLY=${ONLY-"smoke collect"}
 MIN_FREE_GB=${MIN_FREE_GB:-20}
 GIB_PER_SHARD=${GIB_PER_SHARD:-10}
-COLLECT="scripts/dr_v1_collect.py --mode delta4 --source-run $SRC --drafter $AUF --rule $RULE_FILE --max-new-tokens 512 --experiment-id $EXP"
+MAX_NEW=${MAX_NEW:-512}            # answer cap (new tokens); 2048 for the regen of the cut rows (2026-11-17)
+# The defaults are also in this line (tests evaluate only this line). free: no --rule (dr_v1_collect uses no rule in free).
+COLLECT="scripts/dr_v1_collect.py --mode ${MODE:-delta4} --source-run $SRC --drafter ${DRAFTER:-$AUF}$([ "${MODE:-delta4}" = free ] || echo " --rule $RULE_FILE") --max-new-tokens $MAX_NEW --experiment-id $EXP"
 mkdir -p $LOGS "$(dirname $GPU_LOCK)"
 
 stamp() { echo "$(date -u '+%F %T UTC') ($(TZ=Asia/Kolkata date '+%T IST'))"; }
@@ -129,20 +171,24 @@ collect_group() {
 }
 # smoke_check: the layout of the merged smoke run (CPU).
 smoke_check() {
-  cpu - $DATA $SMOKE $SHARDS $SRC <<'PYEOF' >> $LOGS/smoke-layout.log 2>&1
-import json, sys
+  cpu - $DATA $SMOKE $SHARDS $SRC $MAX_NEW <<'PYEOF' >> $LOGS/smoke-layout.log 2>&1
+import json, os, sys
 from pathlib import Path
 import common, levers_train as T
 common.DATA = Path(sys.argv[1])
-run, shards = sys.argv[2], int(sys.argv[3])
+run, shards, cap = sys.argv[2], int(sys.argv[3]), int(sys.argv[5])
+mode = os.environ.get('CHAIN_MODE') or 'delta4'                  # free: no rule; the free stats must exist
+dsha = (os.environ.get('CHAIN_DRAFTER_SHA') or 'ff7ca834')[:8]   # default: drafter-auf (the old check)
 dev0 = T.load_rollouts('co-align-v1', ('validation', 'monitor'), 0)
 m = json.loads((common.DATA / run / 'manifest.json').read_text())
 train = T.load_rollouts(run, ('train',), 0)
 dev = T.load_rollouts(run, ('validation', 'monitor'), 0)
-ok = (len(train) == 2 * shards and dev == dev0 and m['mode'] == 'delta4' and m['source_run'] == sys.argv[4]
+ok = (len(train) == 2 * shards and dev == dev0 and m['mode'] == mode and m['source_run'] == sys.argv[4]
       and m['experiment_id'] == 'dflash10-rollouts' and m['dev_rows_copied'] == len(dev0) == 48
-      and all(len(r['output_ids']) <= 512 for r in train) and m['rule']['config']['max_gap'] == 4.0
-      and m['drafter']['sha256'].startswith('ff7ca834') and m['settings']['max_new_tokens'] == 512
+      and all(len(r['output_ids']) <= cap for r in train) and ((all(m['rule']['config'].get(k) == v for k, v in json.loads(Path(os.environ['CHAIN_RULE_FILE']).read_text()).items())
+            if os.environ.get('CHAIN_RULE_FILE') else m['rule']['config']['max_gap'] == 4.0) if mode == 'delta4' else
+           m['rule'] is None and m['stats'].get('target_agreement') is not None)
+      and m['drafter']['sha256'].startswith(dsha) and m['settings']['max_new_tokens'] == cap
       and m['settings']['stop_ids'] == [151645, 151643] and m['settings']['block_size'] == 16)
 print(json.dumps(dict(run=run, ok=ok, train=len(train), dev=len(dev), stats=m['stats'])))
 sys.exit(0 if ok else 1)
@@ -152,15 +198,20 @@ PYEOF
 # ------------------------------------------------------------------------------------------------- 0. preflight
 exec 9> $LOGS/chain.lock
 if ! flock -n 9; then echo "[$(stamp)] another dflash10 chain runs; stop" >> $LOG; exit 1; fi
-say "chain start host=$(hostname) only=[$ONLY] job=$DF_JOB shards=$SHARDS collect_hours=$COLLECT_HOURS"
+say "chain start host=$(hostname) only=[$ONLY] job=$DF_JOB shards=$SHARDS collect_hours=$COLLECT_HOURS max_new=$MAX_NEW \
+mode=$MODE run=$RUN smoke=$SMOKE drafter=$DRAFTER"
+[[ "$MODE" =~ ^(delta4|free)$ ]] || stop 1 "MODE must be delta4 or free (got '$MODE')"
+[ "$MODE" = free ] && [[ "$RUN $SMOKE" == *delta4* ]] && stop 1 "MODE=free with a delta4 run name ($RUN, $SMOKE); set RUN"
+[ -n "$DRAFTER_SHA" ] || stop 1 "no known sha256 for DRAFTER=$DRAFTER; set DRAFTER_SHA=<sha256 of its model.safetensors>"
 [[ "$SHARDS" =~ ^[1-9][0-9]*$ ]] || stop 1 "SHARDS must be a positive integer (got '$SHARDS')"
+[[ "$MAX_NEW" =~ ^[1-9][0-9]*$ ]] || stop 1 "MAX_NEW must be a positive integer (got '$MAX_NEW')"
 if [ "$DF_JOB" = none ]; then
   say "preflight: no Slurm job (DF_JOB=none, local GPU host)"
 else
   state=$($SQUEUE -h -j $DF_JOB -o %T 2>/dev/null)
   [ "$state" = RUNNING ] || stop 2 "slurm job $DF_JOB is not RUNNING (state '$state'); set DF_JOB"
 fi
-for F in $PY $LOCKED $AUF/config.json $AUF/model.safetensors $DATA/co-align-v1/prompts.jsonl \
+for F in $PY $LOCKED $DRAFTER/config.json $DRAFTER/model.safetensors $DATA/co-align-v1/prompts.jsonl \
          $DATA/co-align-v1/rollouts.jsonl $DATA/$SRC/prompts.jsonl $DATA/$SRC/rollouts.jsonl $DATA/$SRC/manifest.json \
          $RULE_FILE scripts/dr_v1_collect.py scripts/dflash10_prompts.py scripts/admission.py scripts/vd_v1_fullset.py \
          tests/test_dr_v1_collect.py tests/test_dflash10_prompts.py; do
@@ -186,17 +237,21 @@ print(json.dumps(dict(sha_ok=ok_sha, dev_ok=ok_dev, train_rows=train, expect=exp
 sys.exit(0 if ok else 1)
 PYEOF
 say "preflight: $SRC files match its manifest; dev rows equal co-align-v1; $(tail -1 $LOGS/preflight.log)"
-sha=$(sha256sum $AUF/model.safetensors | cut -d' ' -f1)
-[ "$sha" = "$AUF_SHA" ] || stop 1 "drafter-auf sha256 $sha differs from $AUF_SHA"
-sha=$(sha256sum $RULE_FILE | cut -d' ' -f1)
-[ "$sha" = "$RULE_SHA" ] || stop 1 "rule sha256 $sha differs from $RULE_SHA"
+sha=$(sha256sum $DRAFTER/model.safetensors | cut -d' ' -f1)
+[ "$sha" = "$DRAFTER_SHA" ] || stop 1 "drafter sha256 $sha differs from $DRAFTER_SHA ($DRAFTER)"
+if [ "$MODE" = delta4 ]; then
+  sha=$(sha256sum $RULE_FILE | cut -d' ' -f1)
+  [ "$sha" = "$RULE_SHA" ] || stop 1 "rule sha256 $sha differs from $RULE_SHA"
+else
+  say "preflight: mode free: no rule (every draft position is accepted); drafter $DRAFTER sha256 ${DRAFTER_SHA:0:12}"
+fi
 free_gb=$(df -BG --output=avail $R | tail -1 | tr -dc 0-9)
 [ "${free_gb:-0}" -ge $MIN_FREE_GB ] || stop 6 "free disk ${free_gb} GB < $MIN_FREE_GB GB"
 cpu -m unittest tests.test_dr_v1_collect tests.test_dflash10_prompts > $LOGS/unittest.log 2>&1 || \
   stop 1 "CPU unit tests failed (see $LOGS/unittest.log)"
 say "preflight: unit tests $(tail -1 $LOGS/unittest.log); free disk ${free_gb} GB"
 cpu $COLLECT --run $RUN --num-shards $SHARDS --shard 0 --dry-run >> $LOGS/dry-run.log 2>&1 || stop 1 "dry run failed"
-say "preflight: dry run OK: $(grep -m1 'shard 0/' $LOGS/dry-run.log | sed 's/^\[[^]]*\] //')"
+say "preflight: dry run OK: $(grep 'shard 0/' $LOGS/dry-run.log | tail -n 1 | sed 's/^\[[^]]*\] //')"   # last match: the log only grows
 if [ "$DF_JOB" = none ]; then
   gpu_mem=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>> $LOGS/preflight.log | head -1)
 else
