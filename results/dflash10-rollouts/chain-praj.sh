@@ -73,8 +73,20 @@
 #   R=/data/group_ravi/users/pratyush.jena/misc/flowday; ssh praj "cd $R/target-drift && mkdir -p ../logs/dflash10 && \
 #     DR_R=$R SRC=dflash5-free-v1 RUN=dflash5-free MODE=free DRAFTER=$R/models/Qwen3-4B-DFlash-b16 MAX_NEW=2048 \
 #     EXPECT_TRAIN=<K> setsid nohup bash results/dflash10-rollouts/chain-praj.sh > ../logs/dflash10/chain.out 2>&1 < /dev/null &"
+# DSpark drafter (2026-11-23, plan docs/dspark-rollouts-plan-2026-11-23.md): DRAFTER_KIND=dspark (default dflash: the
+#   old commands byte for byte) adds --drafter-kind dspark to every collector command. The official DSpark drafter
+#   (deepseek-ai/dspark_qwen3_4b_block7, 7 drafts per round, verify block 8) proposes; the target checks with $RULE
+#   (MODE=delta4) or keeps every draft (MODE=free). Set DRAFTER=$R/models/dspark_qwen3_4b_block7 (its sha256 is known
+#   here) and DR_R=<flowday root>: without DR_R the chain stops before it writes (the default root is the old flowdrift
+#   folder). RUN defaults to dspark-$MODE and SMOKE to $RUN-smoke; a run name with "dflash" stops the chain. The smoke
+#   check wants drafter_kind dspark and block_size 8. The preflight also checks the DSpark code files and runs
+#   tests/test_dspark_rollouts.py. Memory: target about 8 GiB + DSpark about 1.3 GiB (embeddings shared with the
+#   target), thus GIB_PER_SHARD 10 stays. Wrappers and launch commands: results/dspark-rollouts (README.md).
 # DR_R, DR_PY, DR_SQUEUE, DF_SRUN and DR_GAP exist only for the local test of this file (a stub tree in a scratch folder).
 R=${DR_R:-/data/group_ravi/users/pratyush.jena/misc/flowdrift}
+if [ "${DRAFTER_KIND:-dflash}" = dspark ] && [ -z "$DR_R" ]; then
+  echo "DRAFTER_KIND=dspark needs DR_R=<root> (flowday); the default root is the old flowdrift folder; stop" >&2; exit 1
+fi
 cd $R/target-drift || exit 1
 PY=${DR_PY:-/data/group_ravi/scratch/miniconda3/envs/pratyush.jena/specrnn/bin/python}
 SQUEUE=${DR_SQUEUE:-squeue}
@@ -86,11 +98,16 @@ export PYTHONPATH=$R/pylibs:$R/target-drift/scripts HF_HUB_OFFLINE=1 HF_DATASETS
 O=results/dflash10-rollouts
 LOCKED=$R/target-drift/$O/run-gpu-locked.sh
 GPU_LOCK=$R/target-drift/results/overnight-1029/gpu.lock   # the lock that run-gpu-locked.sh (and run703-locked.sh) take
-LOGS=$R/logs/dflash10
+LOGS=${CHAIN_LOGS:-$R/logs/dflash10}   # CHAIN_LOGS (2026-11-25): another log folder (DSpark G8-20 full run on friday)
 LOG=$LOGS/chain.log
 DATA=$R/data/target-drift
 SRC=${SRC:-dflash10-v1}            # dflash5-v1: the 40,000-row prefix (user 2026-11-15, 5% of DFlash)
 MODE=${MODE:-delta4}               # delta4 (default, the old commands) or free (dflash5-free, 2026-11-18)
+DRAFTER_KIND=${DRAFTER_KIND:-dflash}  # dflash (default, the old commands) or dspark (2026-11-23)
+if [ "$DRAFTER_KIND" = dspark ]; then  # dspark: other run names, so the dflash runs (and their smoke runs) stay as they are
+  RUN=${RUN:-dspark-$MODE}
+  SMOKE=${SMOKE:-$RUN-smoke}
+fi
 if [ "$MODE" = free ]; then         # free: other run names, so the delta4 runs (and their smoke run) stay as they are
   RUN=${RUN:-dflash5-free}
   SMOKE=${SMOKE:-$RUN-smoke}
@@ -114,20 +131,25 @@ export CHAIN_RULE_FILE=$RULE_FILE
 # The original pinned DFlash drafter (z-lab/Qwen3-4B-DFlash-b16, revision b74e3a32; common.DRAFT). sha256 of its
 # model.safetensors on friday (2026-11-18).
 PINNED_SHA=a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4
+# The official DSpark drafter (deepseek-ai/dspark_qwen3_4b_block7, revision 3457dff1). sha256 of its model.safetensors
+# on friday (2026-11-23).
+DSPARK_SHA=f9e31587608441f235d46410e7201f8cb1647be5cd077065c89cc02c37ae86a7
 DRAFTER=${DRAFTER:-$AUF}           # drafter directory (default drafter-auf: the old commands byte for byte)
 case "${DRAFTER%/}" in             # the expected sha256 of $DRAFTER/model.safetensors; DRAFTER_SHA=<sha256> sets another
   "${AUF%/}") sha_default=$AUF_SHA ;;
   */Qwen3-4B-DFlash-b16) sha_default=$PINNED_SHA ;;
+  */dspark_qwen3_4b_block7) sha_default=$DSPARK_SHA ;;
   *) sha_default= ;;
 esac
 DRAFTER_SHA=${DRAFTER_SHA:-$sha_default}
-export CHAIN_MODE=$MODE CHAIN_DRAFTER_SHA=$DRAFTER_SHA   # for the smoke layout check
+export CHAIN_MODE=$MODE CHAIN_DRAFTER_SHA=$DRAFTER_SHA CHAIN_DRAFTER_KIND=$DRAFTER_KIND   # for the smoke layout check
 ONLY=${ONLY-"smoke collect"}
 MIN_FREE_GB=${MIN_FREE_GB:-20}
 GIB_PER_SHARD=${GIB_PER_SHARD:-10}
 MAX_NEW=${MAX_NEW:-512}            # answer cap (new tokens); 2048 for the regen of the cut rows (2026-11-17)
 # The defaults are also in this line (tests evaluate only this line). free: no --rule (dr_v1_collect uses no rule in free).
-COLLECT="scripts/dr_v1_collect.py --mode ${MODE:-delta4} --source-run $SRC --drafter ${DRAFTER:-$AUF}$([ "${MODE:-delta4}" = free ] || echo " --rule $RULE_FILE") --max-new-tokens $MAX_NEW --experiment-id $EXP"
+# dspark (2026-11-23): " --drafter-kind dspark" at the end; dflash (default): nothing is added.
+COLLECT="scripts/dr_v1_collect.py --mode ${MODE:-delta4} --source-run $SRC --drafter ${DRAFTER:-$AUF}$([ "${MODE:-delta4}" = free ] || echo " --rule $RULE_FILE") --max-new-tokens $MAX_NEW --experiment-id $EXP$([ "${DRAFTER_KIND:-dflash}" != dspark ] || echo " --drafter-kind dspark")"
 mkdir -p $LOGS "$(dirname $GPU_LOCK)"
 
 stamp() { echo "$(date -u '+%F %T UTC') ($(TZ=Asia/Kolkata date '+%T IST'))"; }
@@ -179,6 +201,7 @@ common.DATA = Path(sys.argv[1])
 run, shards, cap = sys.argv[2], int(sys.argv[3]), int(sys.argv[5])
 mode = os.environ.get('CHAIN_MODE') or 'delta4'                  # free: no rule; the free stats must exist
 dsha = (os.environ.get('CHAIN_DRAFTER_SHA') or 'ff7ca834')[:8]   # default: drafter-auf (the old check)
+kind = os.environ.get('CHAIN_DRAFTER_KIND') or 'dflash'          # dspark (2026-11-23): verify block 8, drafter_kind set
 dev0 = T.load_rollouts('co-align-v1', ('validation', 'monitor'), 0)
 m = json.loads((common.DATA / run / 'manifest.json').read_text())
 train = T.load_rollouts(run, ('train',), 0)
@@ -189,7 +212,8 @@ ok = (len(train) == 2 * shards and dev == dev0 and m['mode'] == mode and m['sour
             if os.environ.get('CHAIN_RULE_FILE') else m['rule']['config']['max_gap'] == 4.0) if mode == 'delta4' else
            m['rule'] is None and m['stats'].get('target_agreement') is not None)
       and m['drafter']['sha256'].startswith(dsha) and m['settings']['max_new_tokens'] == cap
-      and m['settings']['stop_ids'] == [151645, 151643] and m['settings']['block_size'] == 16)
+      and m['settings']['stop_ids'] == [151645, 151643] and m['settings']['block_size'] == (8 if kind == 'dspark' else 16)
+      and m['settings'].get('drafter_kind', 'dflash') == kind)
 print(json.dumps(dict(run=run, ok=ok, train=len(train), dev=len(dev), stats=m['stats'])))
 sys.exit(0 if ok else 1)
 PYEOF
@@ -199,8 +223,12 @@ PYEOF
 exec 9> $LOGS/chain.lock
 if ! flock -n 9; then echo "[$(stamp)] another dflash10 chain runs; stop" >> $LOG; exit 1; fi
 say "chain start host=$(hostname) only=[$ONLY] job=$DF_JOB shards=$SHARDS collect_hours=$COLLECT_HOURS max_new=$MAX_NEW \
-mode=$MODE run=$RUN smoke=$SMOKE drafter=$DRAFTER"
+mode=$MODE run=$RUN smoke=$SMOKE drafter=$DRAFTER drafter_kind=$DRAFTER_KIND"
 [[ "$MODE" =~ ^(delta4|free)$ ]] || stop 1 "MODE must be delta4 or free (got '$MODE')"
+[[ "$DRAFTER_KIND" =~ ^(dflash|dspark)$ ]] || stop 1 "DRAFTER_KIND must be dflash or dspark (got '$DRAFTER_KIND')"
+if [ "$DRAFTER_KIND" = dspark ]; then
+  [[ "$RUN $SMOKE" == *dflash* ]] && stop 1 "DRAFTER_KIND=dspark with a dflash run name ($RUN, $SMOKE); set RUN and SMOKE"
+fi
 [ "$MODE" = free ] && [[ "$RUN $SMOKE" == *delta4* ]] && stop 1 "MODE=free with a delta4 run name ($RUN, $SMOKE); set RUN"
 [ -n "$DRAFTER_SHA" ] || stop 1 "no known sha256 for DRAFTER=$DRAFTER; set DRAFTER_SHA=<sha256 of its model.safetensors>"
 [[ "$SHARDS" =~ ^[1-9][0-9]*$ ]] || stop 1 "SHARDS must be a positive integer (got '$SHARDS')"
@@ -211,10 +239,13 @@ else
   state=$($SQUEUE -h -j $DF_JOB -o %T 2>/dev/null)
   [ "$state" = RUNNING ] || stop 2 "slurm job $DF_JOB is not RUNNING (state '$state'); set DF_JOB"
 fi
+EXTRA_INPUTS=                      # dspark (2026-11-23): the DSpark code and its test; dflash: none
+[ "$DRAFTER_KIND" = dspark ] && \
+  EXTRA_INPUTS="scripts/dspark_model.py scripts/dspark_speculation.py tests/test_dspark.py tests/test_dspark_rollouts.py"
 for F in $PY $LOCKED $DRAFTER/config.json $DRAFTER/model.safetensors $DATA/co-align-v1/prompts.jsonl \
          $DATA/co-align-v1/rollouts.jsonl $DATA/$SRC/prompts.jsonl $DATA/$SRC/rollouts.jsonl $DATA/$SRC/manifest.json \
          $RULE_FILE scripts/dr_v1_collect.py scripts/dflash10_prompts.py scripts/admission.py scripts/vd_v1_fullset.py \
-         tests/test_dr_v1_collect.py tests/test_dflash10_prompts.py; do
+         tests/test_dr_v1_collect.py tests/test_dflash10_prompts.py $EXTRA_INPUTS; do
   [ -e $F ] || stop 1 "input missing: $F"
 done
 cpu - $DATA $SRC $EXPECT_TRAIN <<'PYEOF' >> $LOGS/preflight.log 2>&1 || stop 1 "source run check failed (see $LOGS/preflight.log)"
@@ -247,7 +278,9 @@ else
 fi
 free_gb=$(df -BG --output=avail $R | tail -1 | tr -dc 0-9)
 [ "${free_gb:-0}" -ge $MIN_FREE_GB ] || stop 6 "free disk ${free_gb} GB < $MIN_FREE_GB GB"
-cpu -m unittest tests.test_dr_v1_collect tests.test_dflash10_prompts > $LOGS/unittest.log 2>&1 || \
+UNITS="tests.test_dr_v1_collect tests.test_dflash10_prompts"   # dspark (2026-11-23): + tests.test_dspark_rollouts
+[ "$DRAFTER_KIND" = dspark ] && UNITS="$UNITS tests.test_dspark_rollouts"
+cpu -m unittest $UNITS > $LOGS/unittest.log 2>&1 || \
   stop 1 "CPU unit tests failed (see $LOGS/unittest.log)"
 say "preflight: unit tests $(tail -1 $LOGS/unittest.log); free disk ${free_gb} GB"
 cpu $COLLECT --run $RUN --num-shards $SHARDS --shard 0 --dry-run >> $LOGS/dry-run.log 2>&1 || stop 1 "dry run failed"

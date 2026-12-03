@@ -1,0 +1,12 @@
+[2026-12-02 14:39:44 IST] hashing checkpoint files (cached by path, size and mtime)
+[2026-12-02 14:39:44 IST] loading target and drafter (vd_v1_fullset.load_models)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 95.41it/s]
+[2026-12-02 14:39:49 IST] [1/8] math:train:algebra:1470 P=78 L=237 anchors=237 teacher-forced agree 236/236 0.89s
+[2026-12-02 14:39:50 IST] [2/8] math:train:number_theory:312 P=45 L=455 anchors=455 teacher-forced agree 452/454 0.98s
+[2026-12-02 14:39:51 IST] [3/8] gsm8k:train:1671 P=109 L=427 anchors=427 teacher-forced agree 421/426 0.95s
+[2026-12-02 14:39:52 IST] [4/8] mbpp-official:train:947 P=25 L=208 anchors=208 teacher-forced agree 207/207 0.43s
+[2026-12-02 14:39:52 IST] [5/8] mbpp-official:train:917 P=30 L=272 anchors=272 teacher-forced agree 269/271 0.58s
+[2026-12-02 14:39:53 IST] [6/8] mbpp-official:train:894 P=26 L=261 anchors=261 teacher-forced agree 259/260 0.55s
+[2026-12-02 14:39:53 IST] [7/8] nemotron-chat:28d63cb0-8b76-491d-a111-d9462dfbd4da P=17 L=57 anchors=57 teacher-forced agree 56/56 0.14s
+[2026-12-02 14:39:54 IST] [8/8] nemotron-chat:07d77735-e2de-4e2f-ad1b-eca7580d652d P=29 L=512 anchors=512 teacher-forced agree 508/511 1.11s
+[2026-12-02 14:39:54 IST] wrote /home/vipen/Documents/viplol/data/target-drift/draft-start-v1/table-smoke.npz (2429 anchor rows, 8 texts) and table-smoke.json

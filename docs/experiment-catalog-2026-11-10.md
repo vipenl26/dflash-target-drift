@@ -1,4 +1,4 @@
-# Target Drift: catalog of all experiments, 10 October to 20 November 2026
+# Target Drift: catalog of all experiments, 10 October to 3 December 2026
 
 Written on 10 November 2026 (09:20 UTC / 14:50 IST). This catalog lists every experiment of
 the project in the order it was run. It takes its numbers from the result files
@@ -7,9 +7,12 @@ do not. Each entry names the files that hold the evidence. The catalog does not
 replace the detailed reports. It is the index to them.
 
 Project: make speculative decoding with the frozen block drafter
-z-lab/Qwen3-4B-DFlash-b16 faster for the target Qwen/Qwen3-4B. The first eight
-lines change the target (LoRA or full fine-tune). Line 10 trains the drafter.
-Line 11 relaxes the verifier. Line 12 combines the two levers that worked.
+z-lab/Qwen3-4B-DFlash-b16 faster for the target Qwen/Qwen3-4B. Most lines change
+the target (LoRA or full fine-tune). Lines 7, 11, 12 and 14 trained a drafter
+(record only: from 2 December 2026 the drafter stays frozen, AGENTS.md). Line 8
+relaxes the verifier. Line 16 (guarded RL on the target) is the final result.
+Final summary: docs/final-report-2026-12-03.md (3 December 2026). Section 32
+records the release (GitHub and Hugging Face).
 
 ## Contents
 
@@ -40,6 +43,12 @@ Line 11 relaxes the verifier. Line 12 combines the two levers that worked.
 25. Line 13 preliminary runs (18 Nov)
 26. Line 15: DSpark pair smoke (20 Nov)
 27. File index, November lines
+28. Per-position miss rate of the drafter (29 Nov)
+29. Types of drafter misses: synonyms and slips (29 Nov)
+29b. Meaning check of the D1 branches (30 Nov)
+30. Line 16: guarded RL LoRA on the target (30 Nov to 1 Dec, PASS)
+31. draft-start-v1: earlier drafter start, frozen drafter (2 Dec, NO-GO)
+32. Final state and release (3 Dec)
 
 ## 1. How to read an entry
 
@@ -892,6 +901,14 @@ in a sandbox through a polling bridge.
 | 9b F1 on 3090 (Nov) | 20 Nov | full fine-tune, strict and delta-4 | strict x1.054, -3.35 points; + delta-4 x1.194, -5.36 points | FAIL |
 | 14 D5 drafter (Nov) | 14 to 18 Nov | drafter on 40K DFlash-mix delta-4 rollouts | x1.010 vs AUF + delta-4 (n.s.); no accuracy | no gain |
 | 15 DSpark smoke (Nov) | 20 Nov | other drafter (DSpark block 7) | 5.04 vs 4.51 tokens per round, 12 prompts | smoke only |
+| 16 guarded RL (Nov) | 30 Nov to 1 Dec | target LoRA, RL with reward correct x (1 + ln tpr), start g8k0 | strict: tokens/round x1.030, throughput x1.039, wall x0.937, +0.18 pt; vs g8k0 +1.52 pt; lam = 0 control: draft term +1.0 % [0.0, 2.0] | PASS (pre-registered); draft term helps by a hair |
+| 16 + delta-4 (Dec) | 2 Dec | RL target + delta-4 rule, pinned drafter | vs strict: throughput x1.159, wall x0.853, -0.40 pt (n.s.); vs delta-4: x1.057, +0.45 pt | PASS (pre-registered); best frozen-drafter trade |
+| 15 DSpark rollouts (Nov) | 24 to 28 Nov | DSpark drafter-led rollouts (ladder, gap sweep, gap-4 40K) | share caps at about 12.5 % without loss; gap 4 keeps correctness at 9.9 % | input to W1/W3 |
+| 15 DSpark W1/W3 (Nov) | 28 to 29 Nov | target LoRA, weighted loss on drafter-only tokens | W1 -1.43 pt, tokens per round x1.015; W3 -2.05 pt, x1.000 (vs DSpark base) | FAIL |
+| 15 DSpark + relaxed rule (Nov) | 29 to 30 Nov | official DSpark drafter, gap-4 and delta-4 rules | dspark-g4 x1.236 vs strict, +0.09 pt, but graded sets x0.867 vs AUF + delta-4 | FAIL (pre-registered) |
+| analyses (Nov) | 29 to 30 Nov | per-position misses, miss types, meaning check | no weak position; synonym ceiling x1.020; meaning judge no safety signal | NO-GO |
+| 16 lam = 0 control (Dec) | 1 Dec | same RL, reward = correct only | main / lam0 tokens per round x1.010 [1.0002, 1.020]; lam0 vs strict x1.020, +0.54 pt | draft term helps by a hair |
+| draft-start-v1 (Dec) | 2 Dec | earlier start of the frozen drafter | oracle 0-2 x1.048; fixed d = 1 x0.745; best online rule x0.959 | NO-GO |
 
 ## 15. What is established and what is not
 
@@ -917,6 +934,15 @@ Established:
    it. Harm is a prompt property with no usable predictor.
 7. The two levers stack: x1.141 throughput over strict DFlash on praj (x1.162 on
    the 3090, one pass), -0.58 points accuracy (not significant).
+8. (Added 3 Dec.) With the frozen drafter, a guarded-RL target LoRA (line 16,
+   section 30) passes the lossless gate on the 3090: tokens per round x1.030
+   [1.021, 1.039], throughput x1.039 [1.005, 1.075], wall time x0.937, accuracy
+   +0.18 points [-0.89, +1.21]. With delta-4: throughput x1.159 [1.111, 1.209],
+   accuracy -0.40 points [-1.52, +0.71]. The draftability term adds x1.010
+   [1.0002, 1.020] (lam = 0 control).
+9. (Added 3 Dec.) Target SFT on drafter-written text (lines 13 and 15) moves
+   acceptance (x1.015 to x1.035) but costs 1.3 to 2.1 points. Correctness RL on
+   the model's own samples wins the accuracy back.
 
 Not established:
 
@@ -974,6 +1000,9 @@ them.
 
 1. Lossless draft trees for DFlash (DDTree, BASTION) as the comparator and the
    base for the relaxed rule. The prior-art check calls this the bigger lever.
+   Plan written 2 Dec 2026 (not run): docs/draft-tree-probe-plan-2026-12-02.md
+   (offline top-K tree probe on the draft-start-v1 prompts, then verify-width
+   timing in an exclusive window).
 2. Drafter training on more and more diverse rollouts: the AUF gain was largest
    in distribution (GSM8K x1.097) and smallest on chat (x1.031), where the
    hazard is highest; the training set was 8.5k rollouts (about 2.3 M tokens
@@ -1322,6 +1351,106 @@ These runs came before the 10 % drafter-only line (section 22).
   start later. But 4 in 10 DSpark answers still loop, so a loop guard is still needed for drafter-written data.
   The 6-prompt test (26b, 2/6 loops) was optimistic. Deck slide 17 updated to these numbers.
 
+## 26d. Line 15: DSpark drafter-led rollouts, plan and code (23 Nov, not run)
+
+- **What.** User 23 Nov: "let's plan new rollout for dspark pair on praj", then "Yes, write the code". Goal from the
+  deck final plan: 20 % to 30 % drafter-only tokens without loops, with the official DSpark drafter. Plan
+  docs/dspark-rollouts-plan-2026-11-23.md.
+- **Fact found (CPU, from 26c records).** The 139 clean DSpark free rows (stop token, no loop) have 20.5 % drafter-only
+  tokens (target agreement 76.7 %); all 256 rows 10.4 % (loops raise the agreement). DFlash-k7 clean rows: 23.6 %
+  (80 rows). Thus the work is to stop the DSpark loops, not to find more mismatches.
+- **Code (friday, CPU tests only).** dspark_speculation.dspark_generate (official DFlash loop + DSpark proposals +
+  admission hook, verify block 8); dr_v1_collect --drafter-kind dspark; chain-praj.sh DRAFTER_KIND; new rule
+  configs/vd-v1/relax-ginf-k0-lg8.json; GPU parity script scripts/dspark_rollout_parity.py; wrappers in
+  results/dspark-rollouts. tests/test_dspark_rollouts.py 21 pass; full suite 585 passed, 1 skipped.
+- **Planned, not run.** Smoke + parity on praj; step A sweep on the 256 pilot prompts (relax-g8-k0-open,
+  relax-g12-k0-open, relax-g16-k0-open, relax-g16-k0-lg8, relax-ginf-k0-lg8); rule pick: loops <= 10 %, completed
+  >= 85 %, then the most drafter-only tokens (stop if none >= 20 %); step B 40,000 dflash5-v1 prompts, cap 2,048.
+- **Ladder plan (24 Nov 18:30 IST, plan only).** User: "small set of rollouts from 10% drafter only, 20%, 30%, 50%,
+  60%, 80% and check the quality of the text". Greedy DSpark tops out near 20 % (clean rows 20.5 %, per-row p90
+  36 %), so 30 % to 80 % need drafter sampling (recommended) or a forced second choice. Arms L0, L10, L20 (greedy),
+  L20s, L30, L50, L60, L80 (sampled; ledger cap = level), 128 pilot train + 48 dev prompts. Pass rule fixed before
+  the run (loops, completed, blind grade, GSM8K + MBPP). Replaces step A. Plan docs/dspark-ladder-plan-2026-11-24.md.
+- **Ladder code (24 Nov, user "Yes, write it").** Drafter sampling in DSparkDraft.propose / dspark_generate
+  (draft_temperature; target greedy), rules ladder-p10..p80, scripts/dspark_ladder.py, ladder_score.py, ladder_quality.py,
+  results/dspark-ladder. tests/test_dspark_ladder.py 22 pass; full suite 607 passed, 1 skipped. Not pushed, not run.
+- **Ladder run (praj, 24 Nov 19:54-21:20 IST, user "run it on praj", failed 0).** 8 arms x 176 prompts. T check: T 1.0 /
+  1.5 / 2.0 give 20 / 47 / 79 % share. Measured share L10 8.7 %, L20 12.5 %, L20s 18.2 %, L30 27.8 %, L50 49.7 %,
+  L60 59.6 %, L80 78.1 %. Correct of 32: L0 20, L10 13, L20 15, L20s 12, L30 10, L50 4, L60 1, L80 0. Blind grade (1-5):
+  L0 4.17, L10 3.17, L20 2.42, L20s 2.92, L30 2.42, L50-L80 1.1-1.2. Drafter-only tokens: target NLL ~7 nats at L10
+  (no gap limit in the ladder rules). **Verdict: no level passes; only the target's own text.** Plan doc section 8,
+  results/dspark-ladder/quality.md, samples.html; data friday data/target-drift/dspark-ladder.
+- **Gap ladder (praj, 24 Nov 21:58-22:31 IST, user "Yes, run gap ladder", failed 0).** Greedy, gap 4 or 8 nats, cap 10 /
+  20 %: share G4-10 7.6 %, G4-20 9.7 %, G8-10 8.3 %, G8-20 12.3 %. Correct of 32: L0 20, G4 21 / 21, G8 19 / 20.
+  Drafter-only NLL 2.1 (gap 4), 3.2 (gap 8) against 7.1 without a gap limit. Blind grade (one grader, same 12 prompts):
+  L0 3.83, G4-10 3.67, G8-10 3.67, G4-20 3.50, G8-20 3.33. **Verdict: the gap limit keeps correctness at the L0 value;
+  share stays at 8 to 12 %; 20 % is not reached.** Absolute grade rule fails also for L0 with this grader. Plan doc
+  section 9, results/dspark-ladder/gap/.
+- **Full run G8-20 (friday RTX 3090, launched 25 Nov 17:58 IST, user "run the full run with G8-20 on friday").**
+  Rule configs/vd-v1/ladder-g8-p20.json, dflash5-v1 prompts (40,000 train), cap 2,048, 2 processes. Launch file
+  results/dspark-rollouts/full-g8-p20-friday.sh; logs logs/dspark-g8-p20; data data/target-drift/dspark-g8-p20.
+  Smoke OK (18:00 IST; 11.2 admissions per 100 tokens, 6.5 tokens per round). Collect start 18:00 IST, about
+  7-8 s per prompt per process, estimate 38-46 h (end about 27 Nov 08:30-16:30 IST). At 6,615 rows: share 11.6 %,
+  loops 8.2 %, completed 85.7 %. **PAUSED 26 Nov 01:13 IST at 6,744 / 40,000 rows** (user: "pause the rollout and run
+  the sweep"); resume = launch the same file. Plan doc section 10.
+- **Gap sweep (friday, 26 Nov, user "pause the rollout and run the sweep").** L0 + gap 2/4/6/8/12/16, cap 30 %, greedy;
+  128 pilot train + 48 dev + 150 new reference rows (182 with answers). Run 01:22-03:06 IST, 2,282 rows, failed 0.
+  Share (train prompts) S2 6.9, S4 9.9, S6 11.9, S8 12.7, S12 12.5, S16 12.4 %; loops 5.5 / 6.2 / 7.8 / 10.2 / 16.4 /
+  24.2 % (L0 2.3 %). Correct of 182 paired with L0 (135): net +3, 0, -6, -11 (p 0.007), -2, -13 (p 0.011). Blind grade
+  L0 3.67, S2 3.42, S4 3.17, S6 3.33, S8 2.92, S12 2.83, S16 2.00. **Verdict: share stops at ~12.5 %; gap 8 (the
+  paused run) loses correctness; gap 4 = best trade (9.9 %, correct = L0).** Plan doc section 11,
+  results/dspark-ladder/gapsweep/.
+- **Full run gap 4 (friday, launched 26 Nov 03:22 IST, user "start gap 4 rollout on friday and we will give more
+  weigh to drafter-only tokens").** Rule configs/vd-v1/sweep-g4-p30.json, dflash5-v1 (40,000), cap 2,048, 2 processes;
+  launch file results/dspark-rollouts/full-g4-p30-friday.sh; data data/target-drift/dspark-g4-p30; logs
+  logs/dspark-g4-p30. Smoke OK (8.8 admissions per 100 tokens). Estimate end 27 Nov 16:30 IST to 28 Nov 04:30 IST.
+  Status: DONE 27 Nov 23:24 IST (44 h), 40,000 rows merged, failed 0. Share 9.4 % (10.7 % in the 35,039 rows kept
+  after the cut/loop filter), loops 5.8 %, completed 88.0 %, 6.03 tokens per round. Math 65.5 % completed, code 19.5 %
+  loops. Training plan: weighted loss, more weight on drafter-only tokens. Plan doc sections 12, 12.2.
+- **Weighted-loss trainer (code only, 26 Nov 03:50 IST, user "Yes, write it").** d5_target_stream_sft.py
+  `--drafter-weight W` (sum(w*CE)/sum(w); W=1 = old loss bit for bit), drafter-only positions from the rollout record
+  (exact against dspark_generate on a tiny model), `--drop-loops`, eval match at drafter-only / other positions.
+  Runner results/dspark-g4-sft/run-friday.sh (W default 3). Tests 27 pass; suite 626 passed. NOT RUN. Plan doc 12.1.
+- **Weighted-loss training W = 3 (friday, launched 28 Nov 01:15 IST, user "dspark rollout is done, start training the
+  target model with higher weightage for drafter only tokens").** results/dspark-g4-sft/run-friday.sh as written:
+  LoRA r64 layers 34-35, lr 1e-4, 2 epochs, W 3. Data: 34,706 trainable rows (4,769 cut, 148 loop rows dropped,
+  377 held out), 25.1 M response tokens, 10.7 % drafter-only. Out models/target-drift/dspark-g4-sft/w3, logs
+  logs/dspark-g4-sft, wandb run 19c31d1a5d4b. Step 0: base match at drafter-only positions 1.7 %, at other
+  positions 99.6 % (positions correct). 1.75 s per step, about 4.5 h, end about 05:45 IST. W = 1 control queued
+  01:39 IST (user "Queue W=1 after"; results/dspark-g4-sft/queue-w1-after-w3.sh, starts only if W = 3 completes;
+  out models/target-drift/dspark-g4-sft/w1), expected 05:45-10:30 IST. Plan doc 12.3.
+  **DONE:** W = 3 01:15-05:59 IST, W = 1 06:01-10:44 IST, 8,677 steps each. Held-out eval (64 rows, teacher forced):
+  argmax = drafter token at drafter-only positions base 1.7 %, W = 1 26.6 %, W = 3 35.0 %; argmax = own greedy
+  token at other positions base 99.6 %, W = 1 97.1 %, W = 3 95.4 %; KL to base W = 1 0.076, W = 3 0.102; eval ce
+  0.348 -> 0.289 (W = 1), 0.308 (W = 3). W = 3 moves more toward the drafter and drifts more. 3090 eval next.
+- **3090 eval with the DSpark drafter (friday, launched 28 Nov 15:35 IST, user "queue the 3090 eval after both runs
+  finish").** New: vd_v1_fullset.py --drafter-kind dspark, DSpark spec arms in ov_b2_speed.py (suite 638 passed).
+  Strict rule. Full sets dspark-base / W3 / W1 (2,240 prompts each); speed 3 passes in two processes (A: ar, strict
+  DFlash, dspark-base, dspark-w3; B: strict, dspark-base, dspark-w1). Smoke: DSpark base vs 28 Oct DFlash strict
+  identical 1 of 8, all 7 differences BF16 near-ties (verify width 8 vs 16), so compare adapters only with
+  dspark-base. Smoke throughput DSpark x0.85 of DFlash. Files results/dspark-g4-3090 (README, chain, report).
+  DONE 29 Nov 00:25 IST, failed 0. **Result: FAIL.** W3 / base: accuracy -2.05 pt (p 0.0008), tokens per round
+  x1.000 (length matched x0.981), length x1.054, speed-set throughput x1.039 but wall time x0.978. W1 / base:
+  -1.43 pt (p 0.013), tokens per round x1.015 (length matched x0.999), throughput x1.054, wall time x1.003.
+  W3 / W1: tokens per round x0.986, -0.62 pt (n.s.). Extra weight does not help; target drift cancels the gain.
+  Base DSpark vs DFlash strict: tokens per round x0.914, throughput x0.972 (n.s.). Plan doc 12.4,
+  results/dspark-g4-3090/report.md.
+- **Why no gain (analysis, 29 Nov IST, no new run).** Teacher-forced held-out eval: drafter-only match 1.7 % (base)
+  to 26.6 % (W1) / 35.0 % (W3); own-token match 99.6 % to 97.1 % / 95.4 %. As a share of all tokens: W1 gain +2.8 %,
+  loss -2.2 %; W3 gain +3.7 %, loss -3.7 %; this matches the measured x1.015 / x1.000. Ceiling from the gap sweep
+  (S4 vs L0, same drafter): x1.43 tokens per round on the train prompts. The data holds the gain; the LoRA cannot learn
+  the drafter tokens without changing its own tokens elsewhere. Plan doc 12.4.
+- **DSpark + relaxed rule at decode time on the 3090 (prepared 29 Nov IST; launched 29 Nov 23:10 IST, user "Launch now").** User "Prepare it". No
+  training: base target, official DSpark drafter, full sets dspark-g4 (rule sweep-g4-p30) and dspark-d4 (rule
+  delta-4-k1-m2-ledger); speed in one process with strict, delta-4, auf-delta4, dspark-base, dspark-g4, dspark-d4.
+  Pre-registered PASS: speed vs auf-delta4 CI lower end > x1.00 and wall time < x1.00; accuracy vs DFlash strict
+  >= -1.0 pt (lower end >= -2.0); no set < -3.0 pt (the bar itself has humaneval -4.88). About 6.1-6.6 h.
+  Files results/dspark-relax-3090, scripts/dspark_relax_3090_report.py, tests/test_dspark_relax_3090.py. Plan doc 13.
+  DONE 30 Nov 04:57 IST, failed 0. **Result: FAIL (pre-registered (a)).** dspark-g4: accuracy 85.27 % (+0.09 pt vs
+  strict), speed x1.236 vs strict, x1.063 [0.991, 1.135] vs auf-delta4 (wall x0.928); the gain is MT-Bench only
+  (x1.387 vs auf-delta4); on the 4 graded sets x0.867 vs auf-delta4. dspark-d4: +0.00 pt, x0.914 vs auf-delta4,
+  x0.970 vs DFlash delta-4 (n.s.). MT-Bench quality not graded. Plan doc 13.1, results/dspark-relax-3090/report.md.
+
 ## 27. File index, November lines
 
 | Line (section) | Documents | Result directories |
@@ -1332,11 +1461,328 @@ These runs came before the 10 % drafter-only line (section 22).
 | 13 (22, 25) | docs/e8-praj-and-opening-probe-2026-11-20.md | results/dflash5-free, results/d5-target-sft, results/d5g8k0-3090, results/d5g8k0-3090-fullset, results/d5g8k0-3090-fullset-smoke, results/d5g8k0-3090-speed, results/d5g8k0-3090-speed-smoke, results/d5g8k0-relax-3090, results/d5g8k0-relax-3090-fullset, results/d5g8k0-relax-3090-fullset-smoke, results/d5g8k0-relax-3090-speed, results/d5g8k0-relax-3090-speed-smoke, results/e8-g8k0, results/gp2-opening-probe, results/lora-target-3090 (stopped) |
 | 9b again (23) | results/f1-3090/report.md | results/f1-3090, results/f1-3090-fullset, results/f1-3090-fullset-smoke, results/f1-3090-speed, results/f1-3090-speed-smoke |
 | 14 (24) | results/dflash10-rollouts/README.md | results/dflash10-rollouts, results/dflash5-train, results/d5-3090, results/d5-3090-fullset (partial), results/d5-3090-speed, results/d5-3090-speed-smoke |
-| 15 (26, 26b, 26c) | configs/deepspec-source.json | results/dspark-smoke, results/dspark-free-compare |
+| 15 (26, 26b, 26c, 26d) | configs/deepspec-source.json, docs/dspark-rollouts-plan-2026-11-23.md | results/dspark-smoke, results/dspark-free-compare, results/dspark-rollouts |
 | mid-eval | docs/mid-eval-material-2026-11-20.md | none |
+| position check (28) | this catalog | results/position-hazard |
+| 15 rollouts, W1/W3, relaxed (26d) | docs/dspark-rollouts-plan-2026-11-23.md, docs/dspark-ladder-plan-2026-11-24.md | results/dspark-rollouts, results/dspark-ladder (gap, gapsweep), results/dspark-g4-sft, results/dspark-g4-3090, results/dspark-relax-3090 |
+| miss types, meaning check (29, 29b) | this catalog | results/miss-types, results/meaning-check |
+| 16 (30) | docs/guarded-rl-plan-2026-11-30.md | results/guarded-rl-v1 (runners, README), results/grl-3090 (eval chain), results/grl-3090-fullset, results/grl-3090-speed, results/grl-lam0-3090, results/grl-relax-3090; logs/guarded-rl-v1/{smoke,smoke-bridge,main,lam0}-praj* |
+| draft-start-v1 (31) | docs/draft-start-selection-plan-2026-12-02.md, docs/draft-tree-probe-plan-2026-12-02.md (next, not run) | results/draft-start-v1, logs/draft-start-v1 |
+| final (32) | docs/final-report-2026-12-03.md, README.md | none |
 
 Older output folders not named elsewhere: results/dflash-vd-v1-delta-1-k0, results/dflash-vd-v1-delta-2-k1-m2-ledger, results/dflash-vd-v1-delta-4-k1-m2-ledger
 (line 8 DFlash eval logs), results/vd-v1-d1-smoke, results/vd-v1-d3-fullset, results/vd-v1-d3-parity,
 results/vd-v1-d3-smoke, results/vd-v1-d3-speed, results/vd-v1-d3-speed-smoke, results/vd-v1-speed-smoke,
 results/vd-v1-3090-fullset-smoke, results/vd-v1-3090-speed-smoke (line 8); results/mdpd-v1-full-s17-r01-smoke, results/mdpd-v1-full-s17-r02-smoke, results/mdpd-v1-full-s17-r03-smoke
 (line 3).
+
+## 28. Per-position miss rate of the drafter (29 Nov, analysis, no new run)
+
+- **Date.** 29 Nov 2026, IST. CPU only, from saved files.
+- **Question.** The average acceptance length is about 6 to 7. Is there a weak spot at draft positions 5, 6 and 7? Can a
+  fix at these positions give +1 token per round?
+- **Method.** scripts/position_hazard.py reads the per-round acceptance lengths of the 3090 full sets (2,240 prompts,
+  cap 2048, 4 graded sets): original drafter strict (results/vd-v1-3090-fullset/strict), trained drafter AUF strict and
+  AUF + delta-4 (results/stack-3090-fullset). The last round of each output is dropped. Miss rate at position k =
+  rounds that stop at draft k / rounds that reach draft k. A hazard model then gives tokens per round when the misses at
+  some positions go down. The model gives back the measured value exactly (6.750, 7.194, 8.277).
+- **Result.** Original drafter, strict, pooled: tokens per round 6.750. Miss rate per position 0.117 (pos 1), 0.150,
+  0.154, 0.145, 0.138 (pos 5), 0.131, 0.120 (pos 7), then 0.11 to 0.13 to pos 15. Positions 5 to 7 are NOT a weak
+  spot: their miss rate is lower than at positions 2 to 4. 46 % of rounds stop before position 5. Positions 1 to 3 hold
+  42 % of all misses, positions 5 to 7 hold 21 %. Gain if the misses at positions 5 to 7 go down: 30 % cut +0.35,
+  50 % cut +0.60, no misses at all +1.28. +1 from positions 5 to 7 alone needs 80 % of their misses removed. +1 with an
+  equal cut at all positions needs 18 % of all misses removed. Same shape on every set and for AUF and AUF + delta-4.
+  For scale: the AUF training removed about 9 % of all misses (6.750 to 7.194, +0.44) and about 12 % at positions 5 to
+  7. AUF + delta-4 is at 8.277 (+1.53 vs original strict, lossy, -0.22 pt, section 20).
+- **Verdict.** A loss that puts weight on positions 5 to 7 cannot give +1. The value of a fix is highest at the first
+  positions (each later position is reached by fewer rounds). The DFlash training loss already puts more weight on early
+  positions. Open lossless path to +1: a second guess per position (draft tree). The probe of the drafter's 2nd and 3rd
+  choice at misses (failure analysis 7.3) is still not run.
+- **Files.** scripts/position_hazard.py, results/position-hazard/summary.txt.
+
+## 29. Types of drafter misses: synonyms and slips (29 Nov, analysis, no new run)
+
+- **Date.** 29 Nov 2026, 22:30 to 23:30 IST. friday, CPU only, from saved files.
+- **Question.** The user idea: target writes "New York is a huge city", drafter writes "a big city". The meaning is the
+  same. How many misses are of this type ("same meaning")? How many of them does delta-4 refuse (target gap above 4
+  nats)? Where else does the drafter go wrong?
+- **Method.** scripts/miss_types.py reads the block-replay benchmark cache (section 9.4; strict DFlash, original
+  drafter, 5 sets x 32 prompts, 10,218 rounds, 5.430 tokens per round). A miss is the first wrong guess of a round:
+  9,169 misses. A text rule puts each (drafter token, target token) pair into a class. 120 word-vs-word misses (seed 0;
+  60 with gap at most 4 nats, 60 with gap above 4 nats) were labelled by hand by Claude, one rater, one pass:
+  same-meaning, other-wording (meaning probably kept), broken (repeated or missing word), meaning-change (fact, number,
+  variable, logic). The script also finds two slip types: the guess is the token before (repeat) or the token after
+  (skip) the target token.
+- **Result** (confirmed in results/miss-types/summary.json and hand-labels.json).
+  - Classes of all 9,169 misses: word vs word 44.3 % (MT-Bench 58 %, GSM8K 34 %, MATH-500 29 %), word vs
+    symbol or code 19.6 %, number involved 12.8 %, word piece 8.0 %, space or newline 5.7 %, punctuation 3.6 %, same
+    word split differently 3.2 %, same text except space or case 2.8 %. Gap at most 4 nats: 40.7 % of first misses.
+  - Most frequent word pairs are small words: "the" -> "a" 51, "a" -> "the" 25, "it" -> "the" 11.
+  - Hand labels, gap at most 4 nats (delta-4 can admit): same-meaning 40 %, other-wording 55 %, meaning-change 3 %,
+    broken 2 %. Gap above 4 nats (delta-4 refuses): same-meaning 33 %, other-wording 30 %, broken 25 % ("to to",
+    "in in", "a the"), meaning-change 12 % ("sin A" for "sin B", "profit" for "revenue", wrong variable).
+  - Same-meaning misses that delta-4 refuses: 2,268 big-gap word misses x 33 % = 8.2 % of all misses (about 5 to 11 %
+    from the label uncertainty, n = 60). With the hazard model of section 3 (h = 0.176): if a perfect gate admitted
+    all of them and the drafter tail after each one were accepted, tokens per round x1.073 (x1.045 to x1.10).
+    **Corrected 30 Nov (section 29b):** this bound is too high. After a big-gap miss the next drafter token is wrong in
+    67 to 76 % of cases (omega 0). With the real omega of each miss the bound is x1.020 (4-8 nats x1.012, above 8
+    nats x1.008).
+  - Slips: 8.3 % of misses repeat the previous token (99 % of them with gap above 4 nats), 11.5 % are the next token
+    (the drafter skipped one token). Together about 20 % of misses are the right token in the wrong place.
+  - Lossless shift repair (one extra branch in the check): drop the repeated token, x1.008 tokens per round; insert
+    the skipped token, upper bound x1.044 for both together (skip needs the missing token before the check, thus a
+    guess, for example the drafter's 2nd choice; not measured).
+- **Verdict.** The "big/huge" type exists: about 8 % of misses, refused by delta-4 because the target is sure of its
+  own word. The first bound (+4 to +10 % tokens per round) was wrong; the corrected bound is about +2 % (section
+  29b). Caution: (1) one rater, 120 labels; (2) a gap-8 judge already failed online (section 11.6, -0.7 to
+  -0.9 points vs delta-4), but that judge was trained on answer correctness, not on meaning; (3) the accuracy losses of
+  relaxed rules come mostly from fragile prompts that change with any text change (section 21), a correct synonym
+  does not protect them. The training version (teach the target to say "big") is the target-LoRA path of sections 8
+  and 9, which failed on lost blocks, not on safety. The repeat fix is lossless but too small (+0.8 %).
+- **Next (not run).** Meaning branch test on training prompts: force the drafter word at big-gap same-meaning misses,
+  decode again, measure answer change and tokens gained (like D1, section 11.4, which covered only gap at most 4).
+- **Files.** scripts/miss_types.py, results/miss-types/summary.json, results/miss-types/hand-labels.json.
+
+## 29b. Meaning check of the D1 branches (30 Nov, judge run on friday)
+
+- **Date.** 30 Nov 2026, 00:50 to 01:30 IST. friday: CPU, and one GPU job of 7 min (Qwen3-4B judge) next to the
+  DSpark full-set stage (not timed). User: "run on friday itself".
+- **Question.** Is a drafter token that keeps the meaning of the line ("big" for "huge") safer or more valuable to
+  admit than one that changes it? Is a meaning gate above 4 nats worth building?
+- **Method.** No new decode: D1 (section 11.4) already forced one drafter token (gap at most 8 nats, omega >= 1) into
+  10,212 strict decodes and graded them; results/vd-v1-d1 keeps both outputs. scripts/meaning_pairs.py builds the line
+  before the change and the two continuations (strict A, branch B). Claude labelled 100 rows by hand (60 of tier 3,
+  40 of tiers 0-2). scripts/meaning_judge.py (written by a subagent; 12 CPU tests) scores all rows with Qwen3-4B
+  (thinking off, score = logit "Same" - logit "Different"). scripts/meaning_report.py joins the scores with d_correct
+  and value_k8 (weights 1 / incl_prob, bootstrap over prompts). Decision rule written before the judge run
+  (results/meaning-check/README.md): J = judge AUC at least 0.80 against the hand labels; S = harm rate of
+  judged-different minus judged-same with a 95 % interval above 0.
+- **Ceiling (before the judge run).** D1 candidates per 100 output tokens: 1.35, 0.77, 0.70, 0.51 (tiers 0 to 3).
+  2/3 of tier 3 same -> about 0.34 more admissions per 100 tokens next to the 2.23 of delta-4: about 2 % fewer
+  rounds. Block-replay cache with the real omega: x1.020 tokens per round. Below the 3 % bar of D3.
+- **Result** (confirmed in results/meaning-check/report.json and report-calibrated.json). Hand labels: tier 3 40 of
+  60 same, tiers 0-2 33 of 40. Judge: AUC 0.805 (J passes by a small margin); strict at score 0 (34 of 100 same). S at
+  score 0: harm rate different minus same +1.2 points [-1.0, +2.9] (all tiers), +1.6 [-0.3, +3.4] (tiers 0-2): S
+  fails. At a threshold matched to the hand rate (chosen after the results, secondary): -0.2 [-2.0, +1.5]. At both
+  thresholds a different-meaning admission gives more tokens in 8 rounds: value_k8 +1.27 [+0.29, +2.09] and +1.17
+  [+0.20, +2.21].
+- **Verdict.** NO-GO for a meaning gate: ceiling about +2 %, no safety signal, and the same-meaning admissions are
+  the ones with less value. Agrees with D2 (no feature predicts harm) and with section 21 (losses are a property of
+  fragile prompts). Limits: one judge, one hand rater, 107 harm events in D1, no branches above 8 nats.
+- **Files.** scripts/meaning_pairs.py, scripts/meaning_judge.py, tests/test_meaning_judge.py,
+  scripts/meaning_report.py, results/meaning-check/ (README.md, pairs.jsonl, hand-labels-d1.json, judge.jsonl,
+  judge-smoke.jsonl, report.*, report-calibrated.*, logs/judge.log).
+
+## 30. Line 16: guarded RL LoRA on the target (30 Nov to 1 Dec, PASS)
+
+- **Request (user, 30 Nov).** "we need to lora finetune the model some way to make it more agreeable with the
+  drafter model", then "Write the RL code", "don't run anything on praj for now", "write the code, can we run it on
+  friday?". Plan: docs/guarded-rl-plan-2026-11-30.md.
+- **Why.** All earlier target lines trained on fixed text with a teacher-forced loss. The best (line 13, section 22)
+  gave tokens per round x1.035 for -1.34 points; DSpark W1/W3 (section 26d) showed that the LoRA also changes 2.5 to
+  4 % of the target's own tokens, which cancels the gain and breaks answers. No line checked correctness on the
+  model's own output during training.
+- **Method.** On-policy RL with a group baseline (GRPO style, no std division, Dr. GRPO token normalization) of the
+  line-13 LoRA (g8k0, r64, layers 34-35). 8 prompts x 8 samples per step at T 1.0, cap 2,048. Reward
+  r = correct x (1 + ln(tpr)); tpr = tokens per round of the sample under the pinned DFlash drafter (block replay,
+  ov_t_draftability); a wrong or cut answer gets 0. KL penalty (k3, beta 0.02) to the original target (adapter
+  off). AdamW lr 2e-5, 300 steps. Prompts: MATH train 4,773, GSM8K train 7,441, MBPP train 218 (eval overlap
+  removed; prompt format = eval builder); dev 96. Greedy dev check every 25 steps.
+- **Pass rule (fixed before any run).** 3090 full set (2,240 prompts, strict DFlash, pinned drafter) against the
+  original target: tokens per round interval above x1.00, and accuracy change -0.5 points or better with an interval
+  that includes 0. Also reported against the g8k0 start adapter.
+- **Status.** Code and CPU tests only (34 new tests; suite 697 passed, 1 skipped). Data prepared (CPU). Memory
+  estimate: peak 15.8 GiB at sampler batch 16. Time per step not measured (estimates 1 to 3.5 min, 5 to 18 h for
+  300 steps). Smoke and full run on friday each need a yes from the user. No praj use.
+- **Files.** configs/guarded-rl-v1.json, scripts/grl_data.py, scripts/grl_reward.py, scripts/guarded_rl.py,
+  tests/test_guarded_rl.py, results/guarded-rl-v1/{run-friday.sh, run-praj.sh, push-to-praj.sh, pull-from-praj.sh,
+  README.md}, data/target-drift/guarded-rl-v1.
+- **praj (user, 30 Nov: "run it on praj").** praj has no bwrap and blocks unprivileged user namespaces, so the
+  MBPP sandbox cannot run there; run-praj.sh trains on math 0.55 / gsm8k 0.45 / mbpp 0 by default (NO_MBPP=1).
+  Full-run defaults on praj: sampler batch 64 (estimate peak 36 GiB), wait for 45,000 MiB free, no wandb.
+- **Smoke (praj, 30 Nov 15:57:18-15:58:05 IST, failed 0).** SMOKE=1: 2 steps, P 2, G 4, max_new 256, 8 dev prompts,
+  no MBPP. Exit 0; checkpoints, dev adapters and the final adapter saved; pulled to friday
+  (logs/guarded-rl-v1/smoke-praj, models/target-drift/guarded-rl-v1/smoke-praj). Models loaded 8.52 GiB; peak 10.45
+  GiB. Step times 5.0 and 4.4 s (sample 3.6 s, score 0.5 s, train 0.3-0.9 s). lr 4e-6 and 8e-6 (warmup) in the
+  JSONL; the console line rounded them to 0.0 (display only, fixed). Step 2: pass 2/8, reward mean 0.70, KL 0.059,
+  grad norm 0.21. Dev MBPP rows: 2 grader errors as expected (no sandbox). Accuracy numbers mean nothing at a
+  256-token cap (75 % of dev answers cut). Full run not launched (needs a yes and an MBPP choice).
+- **MBPP grading bridge (user choice 30 Nov: "praj + friday grades MBPP").** scripts/grl_bridge.py (friday loop:
+  rsync pull every 3 s over one ssh connection, bwrap grading, push back), Bridge class in scripts/grl_reward.py,
+  results/guarded-rl-v1/bridge-friday.sh; run-praj.sh MBPP=bridge (default) keeps the full mix (0.40 / 0.35 / 0.25).
+  Timeout 900 s per file -> MBPP answers 0 (zero advantage); 3 in a row -> exit 4. Handshake before the models
+  load. Written by a subagent; 21 new tests (tests/test_grl_bridge.py); suite 718 passed, 1 skipped; default
+  path proven identical (same logs, dev files and adapter sha256 on a tiny 3-step run).
+- **Bridge smoke (praj + friday, 30 Nov 16:31:56-16:32:55 IST praj clock, failed 0).** SMOKE=1, RUN smoke-bridge:
+  2 steps, P 3 (math, gsm8k, mbpp), G 4, max_new 256. Handshake OK in 12.0 s (reference passed, broken code
+  syntax-error). friday graded 5 files (handshake, dev x3, train-00001); bridge wait 0 to 2 s; the bridge stopped on
+  the trainer's DONE. Step times 8.4 s and 4.8 s. Pulled to friday (logs/guarded-rl-v1/smoke-bridge-praj,
+  models/target-drift/guarded-rl-v1/smoke-bridge-praj; bridge files logs/guarded-rl-v1/smoke-bridge-praj-bridge).
+  The friday clock is about 1 minute behind the praj clock.
+- **Full run LAUNCHED (praj, 30 Nov 16:33:43 IST praj clock).** RUN main, MBPP=bridge (friday bridge pid 421090,
+  logs/guarded-rl-v1/main-praj-bridge), 300 steps, P 8, G 8, sampler batch 64, max_new 2048, full mix 0.40 / 0.35 /
+  0.25, no wandb. Logs praj $R/logs/guarded-rl-v1/main; adapter $R/models/target-drift/guarded-rl-v1/main.
+  First numbers (praj clock): handshake OK; step-0 dev (96 prompts, greedy, cap 2048): original target acc 75.0 %,
+  tpr 7.40; g8k0 start adapter acc 72.9 %, tpr 7.95 (math 68.8 -> 62.5, gsm8k 90.6 -> 93.8, mbpp 65.6 -> 62.5;
+  small n). Steps 1-3: 53.1, 23.8, 28.5 s; pass 0.50, 0.94, 0.84; KL 0.071, 0.033, 0.031; bridge wait 0 s; peak 28.7
+  GiB. Step 1 MBPP 0/16: one wrong regex answer, one wrong argument count (the official MBPP prompt has no function
+  name or tests; the eval uses the same format, so the reward matches the eval rule). Expected end about 3 to 4 h
+  after the start.
+- **3090 eval QUEUED (friday, 30 Nov 16:58 IST; user "Yes, queue the eval").** results/grl-3090/ (chain copied from
+  results/d5g8k0-3090; only the adapter path, the label grl-strict and the folders differ). wait-then-chain.sh waits
+  for praj run main to complete, pulls it, checks the adapter sha256 against praj, waits for 12,000 MiB free in 10
+  checks, then starts the chain (smoke, full set 2,240 prompts, gate, speed 3 passes, post). Evaluated adapter: the
+  final one (step 300), fixed before any result. Pre-check with the smoke adapter: merge check GOOD, 8-prompt
+  full-set smoke exit 0. Progress at 16:59 IST: step 34, about 40 s per step; expected end of training about 20:15
+  IST, of the eval about 00:30 IST.
+- **Training DONE (praj, 30 Nov 16:33:43-20:06:25 IST, 300/300 steps, exit 0, failed 0).** 3.5 h; about 39 s per
+  step; bridge timeouts 0 in 300 steps; friday bridge stopped on DONE. Pulled to friday
+  (models/target-drift/guarded-rl-v1/main-praj, adapter sha256 6467c6b1...; logs/guarded-rl-v1/main-praj).
+  Train blocks of 50 steps: pass rate 0.761, 0.730, 0.762, 0.757, 0.769, 0.770; tpr of correct samples 6.36, 6.22,
+  6.35, 6.35, 6.31, 6.44; KL to the original 0.039, 0.029, 0.023, 0.022, 0.018, 0.016 (the adapter moves back toward
+  the original target); mean |A| 0.22-0.26.
+  Dev (96 prompts, greedy, cap 2048; one prompt = 1.04 points): original 75.0 % / tpr 7.40; step 0 (g8k0) 72.9 % /
+  7.95; steps 25-300 accuracy 69.8 to 74.0 %, tpr 7.52 to 7.79, no trend; step 300 70.8 % / 7.72. Read: on dev the
+  RL did not win back accuracy and lost part of the tpr gain; the dev set is too small to decide (the 3090 full set
+  decides).
+- **3090 eval chain STARTED (friday, 30 Nov 20:17:49 IST).** Queue: adapter sha256 matches praj (20:08:49), 10 free
+  checks, start. Smoke: merge check exit 0, pinned-target identity exit 0, adapter arm exit 0. Full set started
+  20:18:43 IST (1 shard).
+- **Full set DONE (friday, 20:18:43-21:39:01 IST, 2,240 prompts, exit 0). PRE-REGISTERED RULE: PASS (speed part still
+  running).** Graded at 21:39 IST into a scratch folder (post step with ALLOW_INCOMPLETE=1, SPEED_DIR=-; the chain's
+  own post step writes results/grl-3090/report.md after the speed run).
+  - grl-strict vs original strict: tokens per round x1.030 [1.021, 1.039] (6.977 vs 6.773); completed x1.020;
+    length-matched (within 10 %) x1.014 [1.009, 1.019]; rounds x0.959; length x0.988. Accuracy +0.18 points
+    [-0.89, +1.21], McNemar p 0.8 (85.36 % vs 85.18 %; 72 vs 68 discordant). Per set: gsm8k +0.15, math500 +1.00,
+    humaneval -3.05 [-7.93, +1.83] (n.s.), mbpp +0.78.
+  - grl-strict vs g8k0 start adapter (paired, same 2,240 input hashes; computed by hand from the two grade files):
+    accuracy +1.52 points [+0.49, +2.59], McNemar p 0.0058 (89 vs 55 discordant); gsm8k +1.14, math500 +2.40,
+    humaneval +2.44, mbpp +1.17. Tokens per round x0.995 [0.985, 1.006] (humaneval x0.976, mbpp x0.978).
+  - Read: the RL kept almost all of the line-13 tokens-per-round gain (x1.030 vs x1.035) and won back the accuracy
+    (line 13: -1.34 points; now +0.18). First target-side adapter that passes the accuracy gate. The 96-prompt dev
+    check (70.8 % at step 300) was too small to show this.
+- **Speed DONE, chain end failed=0 (friday, speed 30 Nov 21:49:06 to 1 Dec 00:03:31 IST, exclusive window, 1,920 of
+  1,920 calls, 0 contaminated; post exit 0).** results/grl-3090/report.md, summary.json (status FINAL).
+  - grl-strict / strict (official decoder): throughput x1.039 [1.005, 1.075], wall time x0.937 [0.893, 0.987],
+    length x0.973, tokens per round x1.043 [1.009, 1.080] (160 prompts, 3 passes). grl-strict / hook-strict x1.042.
+  - grl-strict / ar (plain target decoding): throughput x4.119 [3.819, 4.460], wall time x0.235; strict / ar x3.965.
+  - Per set throughput vs strict: gsm8k x0.975 [0.951, 0.999], math500 x1.013, humaneval x1.025, mbpp x1.020,
+    mt-bench x1.049 (32 prompts each; only gsm8k has an interval off 1, and it is below 1).
+  - tok/s: strict 146.6, grl-strict 152.3, ar 37.0; ms per round 35.6 vs 35.8 (merged LoRA: same round cost).
+  - **Verdict (pre-registered rule): PASS.** Tokens per round x1.030 [1.021, 1.039] (full set) and accuracy +0.18
+    [-0.89, +1.21]. Wall time per answer -6.3 % against strict DFlash (part of it from 2.7 % shorter answers). First
+    target-side line with a significant wall-time gain and no accuracy loss. Smaller than the lossy drafter-side
+    stack (AUF + delta-4, x1.163, -0.22 pt) and about equal to the lossless AUF drafter (+4.2 % tokens per round).
+    Open then: lam = 0 control (done below). The AUF-drafter stack is RULED OUT (user hard rule, 2 Dec 2026: the
+    drafter stays frozen; only the pinned DFlash drafter; see AGENTS.md).
+- **lam = 0 control PREPARED (1 Dec, not launched; user: "lam = 0 control").** Run lam0 = run main with lam 0 and
+  beta 0.00701 (= 0.02 / K, K = 2.854 = mean reward of a correct sample in run main; keeps the policy-gradient / KL
+  balance; run main never clipped, max gradient norm 0.024). Dry-run: same plan except the reward line. Eval chain
+  results/grl-lam0-3090 (full set only, no speed) + scripts/grl_compare_arms.py (new; 4 tests; reproduces the
+  grl-3090 numbers x1.030 / +0.18 and the hand numbers vs g8k0 +1.52 / x0.995). Decision rule fixed in
+  docs/guarded-rl-plan-2026-11-30.md section 9: draft term helps if main / lam0 tokens per round has its 95 %
+  interval above x1.00.
+- **lam = 0 control LAUNCHED (1 Dec; user "Yes, launch").** friday bridge 14:52:08 IST (pid 1690854,
+  logs/guarded-rl-v1/lam0-praj-bridge); praj trainer 14:53:16 IST (RUN lam0, --set lam=0 beta=0.00701); eval queue
+  results/grl-lam0-3090/wait-then-chain.sh (pid 1690985). Handshake OK in 2.0 s. Pairing check: step-0 dev identical
+  to run main (base 75.0 % / 7.397, g8k0 72.9 % / 7.952); step 1 samples identical (pass 0.50, tpr 5.506, length
+  577.3, KL 0.0714; reward 0.50 vs 1.41 as designed); steps 2-3 diverge (pass 0.922 / 0.859 vs 0.938 / 0.844).
+  Expected: training end about 18:30 IST, eval end about 20:00 IST.
+- **lam = 0 control DONE (training praj 1 Dec 14:53-about 18:35 IST, 300/300; eval friday 18:42-20:06:49 IST, chain
+  end failed=0).** results/grl-lam0-3090/ (report.md, compare-*.md / .json).
+  - DECISION (pre-registered, plan section 9): main / lam0 tokens per round x1.010 [1.0002, 1.020] (10,000 draws,
+    seed 0) -> DRAFT TERM HELPS, by a hair: one-sided bootstrap share <= 1.00 is 0.023-0.025 over seeds 0-2 (lower end
+    1.0000-1.0003). Length-matched (1,570 prompts) x1.009; length main / lam0 x0.983; rounds x0.974. Per set: gsm8k
+    x1.016 [1.006, 1.026], math500 x1.013, humaneval x1.012, mbpp x0.953 [0.906, 1.001]. Accuracy main - lam0 -0.36
+    [-1.34, +0.58], p 0.52.
+  - lam0 vs original strict: tokens per round x1.020 [1.010, 1.030], accuracy +0.54 [-0.49, +1.56] (also passes the
+    line-16 rule). lam0 vs g8k0: accuracy +1.88 [+0.80, +2.99] (p 0.001), tokens per round x0.985 [0.974, 0.997].
+  - Read: correctness-only RL from g8k0 wins back the accuracy just as well (+1.88 vs +1.52 for main) but loses part of
+    the g8k0 acceptance gain (x0.985); the draftability term keeps it (main vs g8k0 x0.995). The draft term is worth
+    about +1 % tokens per round, one third of the total x1.030 over the original target; the other two thirds come from
+    the g8k0 SFT start kept through correctness RL.
+- **RL target + delta-4, pinned drafter: LAUNCHED overnight (friday, 2 Dec; user "Yes, prepare it", "run it
+  overnight").** Chain results/grl-relax-3090 (copy of results/d5g8k0-relax-3090; code differs only in the adapter
+  path). Queue 01:19:14 IST, chain start 01:28:14; smoke: merge check exit 0, pinned-target delta-4 identity exit 0,
+  adapter arm exit 0; full set grl-delta4 started 01:29:06 IST. Then gate, speed (strict, hook-strict, delta-4,
+  grl-strict, grl-delta4; 3 passes), post. Expected end about 05:30 IST. Decision rule: plan section 10 (grl-delta4
+  vs base delta-4: tokens per round interval above x1.00 and accuracy -0.5 points or better, interval includes 0).
+  - **DONE (chain end failed=0 05:16:33 IST; full set 01:29-02:39, speed 02:45-05:15 IST, 0 failures).**
+    results/grl-relax-3090/report.md, summary.json (status FINAL).
+    - MAIN, grl-delta4 vs base delta-4: tokens per round x1.014 [1.006, 1.023] (length-matched x1.006 [1.000, 1.012]);
+      accuracy +0.45 [-0.62, +1.52], p 0.47 -> **PASS** (pre-registered). Throughput x1.057 [1.011, 1.102], wall time
+      x0.913 [0.859, 0.970]. Drafter-only share 2.19 % vs 2.22 %.
+    - HEADLINE, grl-delta4 vs strict DFlash (original target): throughput x1.159 [1.111, 1.209], wall time x0.853
+      [0.812, 0.899], tokens per round x1.148, rounds x0.845, length x0.970; accuracy -0.40 [-1.52, +0.71], p 0.53
+      (84.78 % vs 85.18 %). Per set vs strict: gsm8k -0.15, math500 +0.20, humaneval -4.88 (132 vs 140 of 164),
+      mbpp 0.00. HumanEval is the weak spot of delta-4 (delta-4 alone 135/164).
+    - grl-delta4 vs grl-strict (what delta-4 adds on the RL target): tokens per round x1.114, accuracy -0.58 (n.s.).
+    - Reference: line-13 g8k0 + delta-4 vs strict x1.185, -2.90 points (p 6e-6); delta-4 alone x1.097, -0.85.
+    - Read: with the frozen drafter, RL target + delta-4 is the best trade so far: about 15 % less time per answer
+      than strict DFlash at -0.40 points (n.s.). The RL target's own gain shrinks under delta-4 (x1.014 tokens per
+      round vs x1.030 under strict): delta-4 already admits part of the same near-ties.
+
+## 31. draft-start-v1: earlier drafter start with the frozen drafter (2 Dec, NO-GO)
+
+- **Date.** 2 Dec 2026, 14:38 to 14:44 IST. friday (RTX 3090), user "Yes, run both". About 6 min of GPU time. Not a
+  timing run.
+- **Question.** Plan docs/draft-start-selection-plan-2026-12-02.md. Keep all verified output, but start the pinned
+  DFlash drafter (frozen, b74e3a3) d positions before the pending token and use only its proposals beyond the known
+  output. Does a choice of start (d = 0, 1, 2, ...) cut the number of verify rounds? Original target, strict, greedy.
+- **Method.** scripts/draft_start_collect.py: 72 prompts (seed 17): main 64 = 12 MATH + 12 GSM8K (train) + 24 MBPP
+  (full train) + 16 English Nemotron V2 chat, split 32 calibration / 32 pilot; smoke 8. Strict DFlash with cap 512
+  (recording copy of the vendored loop). Then one target forward per text and drafter proposals at EVERY response
+  anchor a (context < a). The proposal at anchor a does not depend on the decode state, so one table serves every
+  offset. scripts/draft_start_oracle.py (CPU) counts rounds for oracles (retained output, early restart), fixed
+  offsets, same-width controls, random offsets, and three online rules (recent acceptance, overlap agreement, draft
+  confidence). The rule grids are chosen on calibration and used once on pilot. Plan section 11 gates.
+- **Parity (stage 0).** Main: replay vs real decoder rounds 5,060 vs 5,062, tokens per round ratio 0.9959 (PASS,
+  rule 1 %); 26/64 texts with equal round count (BF16 near-ties, as on 28 Oct); replay drafts equal the real drafts
+  on 97.0 % of tokens at the real round starts. Smoke: HF greedy equals the DFlash output on 4/8 texts only (BF16),
+  so no token-exact claim.
+- **Result (pilot split, 32 prompts, rounds at constant round cost; normal 4.712 tokens per round).**
+  - Oracle, retained output, offsets 0-2: x1.048 [1.041, 1.054]; offsets 0-14: x1.064 [1.054, 1.074]; offsets 0-1:
+    x1.036. Early-restart oracle: x1.037 (any back-off), x1.030 (back-off <= 2). These use the future output.
+  - Fixed earlier start: d = 1 x0.745, d = 2 x0.619, d = 4 x0.475. Same-width controls (normal start, horizon cut):
+    x0.995, x0.989, x0.971. The loss comes from the start position, not from the shorter horizon.
+  - At normal-decoder states, d = 1 is better than the normal start (same horizon) in 6.6 % of states and worse in
+    41.7 %; after a miss: 6.6 % better, 43.0 % worse.
+  - Online rules (chosen on calibration): recent acceptance x0.904; overlap agreement x0.899 (3 drafter calls per
+    round); draft confidence x0.959 (3 calls). All 32 pilot prompts are slower with the first two. Random offset
+    x0.781.
+  - Tree of the 3 candidates verified together: x1.045 in rounds, but 2.97 drafter calls and 43.7 verify tokens per
+    round against 15.7.
+  - Calibration split gives the same picture (oracle 0-2 x1.050, fixed d = 1 x0.756).
+  - Main-thread check: an independent recount from table-main.npz gives the same pilot rounds (normal 2,572, d = 1
+    3,454, width control 2,585, oracle 0-2 2,455).
+- **Verdict.** NO-GO, as the plan predicted before the run (plan section 16.1). An earlier start drops the true
+  pending token and the newest features; the frozen drafter then predicts worse in most states. The oracle with
+  offsets 0-2 stays under the 5 % stop line. The oracle with all offsets (x1.064) is in the "small selector test"
+  band, but no online rule gets above x1.00. Stage 3 (online decoder) is not built.
+- **Next (proposed 2 Dec, not run).** Lossless draft tree from ONE drafter call (top guesses per position):
+  docs/draft-tree-probe-plan-2026-12-02.md. The tree of 3 start positions above gave x1.045 at 3 drafter calls;
+  a tree from one draft puts the extra width on different guesses.
+- **Files.** scripts/draft_start_collect.py, scripts/draft_start_oracle.py, tests/test_draft_start_collect.py,
+  tests/test_draft_start_oracle.py, results/draft-start-v1 (oracle-main.md/json, parity-main.json, run manifests,
+  chain.sh), logs/draft-start-v1, data in /home/vipen/Documents/viplol/data/target-drift/draft-start-v1 (prompts,
+  responses, tables).
+
+## 32. Final state and release (3 Dec)
+
+- **Date.** 3 Dec 2026 (IST), the day before the final evaluation (in person, 4 and 5 Dec, 15 minutes, 10 slides
+  maximum). User: "we are wrapping up ... push the code to github and weights to hf under a new repo name, document
+  everything properly". No new GPU run.
+- **Final result.** Line 16 (section 30): guarded-RL target LoRA with the pinned DFlash drafter. Strict: throughput
+  x1.039, accuracy +0.18 points. With delta-4: throughput x1.159, accuracy -0.40 points (n.s.). The drafter-side
+  results (lines 7, 11, 12, 14) stay in this record but are not a base for new work (hard rule of 2 Dec).
+- **Documents.** docs/final-report-2026-12-03.md (summary, method, all lines, lessons learned, release, 10-slide
+  outline). New README.md; the old README moved to docs/readme-history-2026-11-23.md.
+- **Tests.** pytest tests: 769 passed, 1 skipped (3 Dec, friday, CPU).
+- **Code.** GitHub vipenl26/dflash-target-drift (private, new name; full git history). The earlier private repo
+  vipenl26/target-drift stays as it was. Raw run outputs (JSONL) are not in git; they stay on friday under
+  results/ and /home/vipen/Documents/viplol/data/target-drift.
+- **Weights.** Hugging Face vipenl26/dflash-target-drift (private, model repo). Target LoRA adapters only: guarded-rl-main
+  (sha256 6467c6b1...), guarded-rl-lam0 (e1ba0844...), g8k0-sft (e9201eb9...), dspark-g4-w1 (f4a24580...),
+  dspark-g4-w3 (df0877be...). In each adapter_config.json the base path is set to Qwen/Qwen3-4B (it was a local
+  path). Not uploaded: drafters (hard rule), F1 full finetune (7.6 GB, failed), LoRAs of lines 1 to 6. Master copies
+  stay on friday under /home/vipen/Documents/viplol/models/target-drift.

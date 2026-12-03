@@ -13,9 +13,22 @@ timed window of each HumanEval or MBPP call the hook gets the pinned HF row (by 
 get no row. The manifest records the spec (with the sha256 of the weight files), so a resume with another spec stops.
 
 The models of an arm are loaded as vd_v1_fullset.load_models loads them (LoRA adapters merged with safe_merge).
+
+DSpark arms (2026-11-28, results/dspark-g4-3090): a spec arm with "drafter_kind": "dspark" uses the official DSpark
+drafter ("drafter" = the DSpark directory; null = the official checkpoint, vd_v1_fullset.dspark_default_dir). The
+drafter shares the embedding and lm_head of the arm's target (dspark_model.load_dspark_shared, checked bit for bit):
+the pinned target for an arm without target_adapter / target_checkpoint, else the target with that adapter or
+checkpoint. Each distinct target is loaded once (also when a DFlash spec arm has the same target), and each distinct
+(target, DSpark directory) gets one DSpark drafter. The call is dspark_speculation.dspark_generate with verify block 8
+(the current token + 7 drafts). A DSpark arm whose rule is disabled (strict) gets no hook: the plain DSpark loop, as
+the strict arm uses the plain official DFlash decoder (the output is the greedy target output). A DSpark arm with an
+enabled rule gets admission.AdmissionHook(rule). post_answer is not supported for DSpark arms. The manifest entry of a
+DSpark arm records decoder, block_size 8, hook, drafter_kind and the sha256 of the DSpark model.safetensors. Spec arms
+without "drafter_kind" (or with "dflash") behave as before.
 """
 import argparse
 import json
+from pathlib import Path
 import sys
 
 import common  # noqa: F401
@@ -25,7 +38,10 @@ import vd_v1_fullset as F
 import vd_v1_speed as S
 
 SPEC = []
-STATE = dict(models={}, prompts=None, rows=None, decode=None, eos_ids=None, hash_to_prompt=None)
+STATE = dict(models={}, prompts=None, rows=None, decode=None, eos_ids=None, hash_to_prompt=None, targets={}, dspark={})
+DRAFTER_KINDS = ('dflash', 'dspark')
+DSPARK_BLOCK_SIZE = F.DSPARK_BLOCK_SIZE
+DSPARK_DECODER = 'dspark_speculation.dspark_generate'
 
 
 def spec_arm(name):
@@ -36,8 +52,48 @@ def model_key(s):
     return (s.get('target_adapter') or None, s.get('target_checkpoint') or None, s.get('drafter') or None)
 
 
+def is_dspark(s):
+    return (s.get('drafter_kind') or 'dflash') == 'dspark'
+
+
+def dspark_dir(s):
+    """The DSpark directory of a DSpark spec arm: "drafter", else the official checkpoint."""
+    return str(s.get('drafter') or F.dspark_default_dir())
+
+
+def target_for(s, pinned):
+    """The target of a DSpark spec arm: the pinned target, a target that a DFlash spec arm loaded with the same
+    adapter and checkpoint, or a new one (vd_v1_fullset.load_target; loaded once per (adapter, checkpoint))."""
+    tkey = model_key(s)[:2]
+    if tkey == (None, None):
+        return pinned[0]
+    for key, (t, _) in STATE['models'].items():
+        if key[:2] == tkey:
+            return t
+    if tkey not in STATE['targets']:
+        F.log(f"loading target for {s['name']}: adapter {tkey[0]} | checkpoint {tkey[1]}")
+        STATE['targets'][tkey] = F.load_target(*tkey)
+    return STATE['targets'][tkey]
+
+
+def dspark_models_for(s, pinned):
+    """(target, DSpark drafter) of a DSpark spec arm; one drafter per distinct (target, DSpark directory)."""
+    target = target_for(s, pinned)
+    key = (model_key(s)[:2], dspark_dir(s))
+    if key not in STATE['dspark']:
+        from dspark_model import load_dspark_shared
+        F.log(f"loading DSpark drafter for {s['name']}: {key[1]} (embedding and lm_head of the target of {key[0]})")
+        drafter = load_dspark_shared(key[1], target, device='cuda:0')
+        if drafter.block_size != F.DSPARK_DRAFTS:
+            raise RuntimeError(f'DSpark block size {drafter.block_size}, expected {F.DSPARK_DRAFTS}')
+        STATE['dspark'][key] = (target, drafter)
+    return STATE['dspark'][key]
+
+
 def models_for(s, pinned):
     """(target, drafter) of a spec arm. Each distinct (adapter, checkpoint, drafter) is loaded once."""
+    if is_dspark(s):
+        return dspark_models_for(s, pinned)
     key = model_key(s)
     if key == (None, None, None):
         return pinned
@@ -81,6 +137,15 @@ def make_arms(target, drafter, configs, stop_token_ids, **kwargs):
     for s in SPEC:
         cfg = configs[s['name']]
         t, d = models_for(s, (target, drafter))
+        if is_dspark(s):
+            from dspark_speculation import dspark_generate
+            hook = ADM.AdmissionHook(cfg) if cfg.enabled else None  # strict: the plain DSpark loop
+
+            def call(ids, n, t=t, d=d, hook=hook, generate=dspark_generate):
+                return generate(d, target=t, input_ids=ids, max_new_tokens=n, stop_token_ids=stop, temperature=0.0,
+                                block_size=DSPARK_BLOCK_SIZE, return_stats=True, admission=hook)
+            arms[s['name']] = S.Arm(s['name'], call, DSPARK_BLOCK_SIZE, hook)
+            continue
         if s.get('post_answer'):
             ctx = context()
             hook = ADM.PostAnswerHook(cfg, ctx['decode'], ctx['eos_ids'])
@@ -133,6 +198,12 @@ def build_manifest(*args, **kwargs):
                 e[k + '_identity'] = F.dir_identity(s[k], files)
         if s.get('post_answer'):
             e['hook'] = 'admission.PostAnswerHook (plan section 7)'
+        if is_dspark(s):  # only for DSpark arms, so a DFlash spec manifest stays as before
+            enabled = m['arms'][s['name']]['config'].get('enabled', True)
+            e['drafter_kind'] = 'dspark'
+            e['drafter_identity'] = F.dspark_identity(dspark_dir(s))
+            e['hook'] = 'admission.AdmissionHook(rule)' if enabled else 'none (strict rule: the plain DSpark loop)'
+            m['arms'][s['name']].update(decoder=DSPARK_DECODER, block_size=DSPARK_BLOCK_SIZE, hook=e['hook'])
         extra.append(e)
         m['arms'][s['name']]['b2_spec'] = e
     m['settings']['b2_spec'] = extra
@@ -141,6 +212,12 @@ def build_manifest(*args, **kwargs):
 
 
 def install(spec):
+    for s in spec:
+        kind = s.get('drafter_kind') or 'dflash'
+        if kind not in DRAFTER_KINDS:
+            raise SystemExit(f"spec arm {s.get('name')}: drafter_kind {kind!r} is not one of {DRAFTER_KINDS}")
+        if kind == 'dspark' and s.get('post_answer'):
+            raise SystemExit(f"spec arm {s.get('name')}: post_answer is not supported with the DSpark drafter")
     SPEC[:] = spec
     for s in spec:
         S.ARM_CONFIGS[s['name']] = s['rule']
@@ -161,6 +238,10 @@ def main(argv=None):
     if len(set(names)) != len(names) or any(n in S.ARMS for n in names):
         raise SystemExit(f'spec arm names must be distinct and new: {names}')
     install(spec)
+    for s in spec:
+        if is_dspark(s) and not all((Path(dspark_dir(s)) / f).is_file() for f in ('config.json', 'model.safetensors')):
+            raise SystemExit(f"spec arm {s['name']}: DSpark files missing in {dspark_dir(s)} (config.json, "
+                             'model.safetensors)')
     a = S.parse_args(rest)
     missing = [n for n in names if n not in a.arms]
     if missing:

@@ -1,0 +1,3 @@
+[2026-12-02 14:44:02 IST] parity main: rounds equal 26/64, tokens/round replay 4.6292 real 4.6484 ratio 0.9959, rounds ratio 0.9996 -> PASS (1 %)
+[2026-12-02 14:44:02 IST] drafts at real starts: token agreement 0.9702094033978664, full block 0.6505333860134335, matched prefix equal 0.9739233504543658
+[2026-12-02 14:44:02 IST] AR identity 0/0; teacher-forced agreement 0.9955909421685716; eos 41, cap 23; wrote /home/vipen/Documents/viplol/target-drift/results/draft-start-v1/parity-main.json

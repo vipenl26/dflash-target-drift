@@ -1,0 +1,302 @@
+{
+ "source": "results/levers-v1/block-replay/cache-dflash-32.json",
+ "rounds": 10218,
+ "committed": 55488,
+ "tokens_per_round": 5.430416911332942,
+ "misses": 9169,
+ "misses_gap_le4": 3730,
+ "classes": {
+  "word vs word (both word starts)": {
+   "count": 4062,
+   "share": 0.4430145053986258,
+   "share_gap_le4": 0.44165435745937964
+  },
+  "mixed (word vs punct/symbol/code)": {
+   "count": 1794,
+   "share": 0.19565928672701494,
+   "share_gap_le4": 0.39297658862876256
+  },
+  "number involved": {
+   "count": 1173,
+   "share": 0.12793107209074053,
+   "share_gap_le4": 0.2949701619778346
+  },
+  "word piece vs word piece": {
+   "count": 736,
+   "share": 0.08027047660595485,
+   "share_gap_le4": 0.33695652173913043
+  },
+  "space/newline vs text": {
+   "count": 525,
+   "share": 0.057258152470280294,
+   "share_gap_le4": 0.3238095238095238
+  },
+  "punct/symbol vs punct/symbol": {
+   "count": 334,
+   "share": 0.03642709128585451,
+   "share_gap_le4": 0.38323353293413176
+  },
+  "same word, split differently": {
+   "count": 289,
+   "share": 0.03151924964554477,
+   "share_gap_le4": 0.5986159169550173
+  },
+  "same text, space/case only": {
+   "count": 256,
+   "share": 0.027920165775984294,
+   "share_gap_le4": 0.6484375
+  }
+ },
+ "word_vs_word_share_per_set": {
+  "gsm8k": 0.33653846153846156,
+  "math500": 0.29214157168566285,
+  "humaneval": 0.45610804174340086,
+  "mbpp": 0.4157228514323784,
+  "mt-bench": 0.5804635761589404
+ },
+ "top_word_pairs": [
+  [
+   "the",
+   "a",
+   51
+  ],
+  [
+   "a",
+   "the",
+   25
+  ],
+  [
+   "it",
+   "the",
+   11
+  ],
+  [
+   "the",
+   "that",
+   10
+  ],
+  [
+   "all",
+   "the",
+   9
+  ],
+  [
+   "to",
+   "a",
+   9
+  ],
+  [
+   "the",
+   "it",
+   9
+  ],
+  [
+   "the",
+   "this",
+   8
+  ],
+  [
+   "is",
+   "has",
+   8
+  ],
+  [
+   "the",
+   "each",
+   8
+  ],
+  [
+   "of",
+   "is",
+   7
+  ],
+  [
+   "this",
+   "the",
+   7
+  ],
+  [
+   "and",
+   "to",
+   7
+  ],
+  [
+   "of",
+   "in",
+   7
+  ],
+  [
+   "The",
+   "This",
+   7
+  ],
+  [
+   "that",
+   "to",
+   7
+  ],
+  [
+   "Python",
+   "solution",
+   7
+  ],
+  [
+   "the",
+   "how",
+   6
+  ],
+  [
+   "we",
+   "the",
+   6
+  ],
+  [
+   "and",
+   "in",
+   6
+  ],
+  [
+   "the",
+   "all",
+   5
+  ],
+  [
+   "is",
+   "of",
+   5
+  ],
+  [
+   "in",
+   "of",
+   5
+  ],
+  [
+   "the",
+   "if",
+   5
+  ],
+  [
+   "the",
+   "and",
+   5
+  ],
+  [
+   "Example",
+   "Test",
+   5
+  ],
+  [
+   "is",
+   "should",
+   5
+  ],
+  [
+   "to",
+   "for",
+   5
+  ],
+  [
+   "is",
+   "in",
+   5
+  ],
+  [
+   "how",
+   "the",
+   4
+  ],
+  [
+   "can",
+   "is",
+   4
+  ],
+  [
+   "in",
+   "the",
+   4
+  ],
+  [
+   "that",
+   "the",
+   4
+  ],
+  [
+   "The",
+   "We",
+   4
+  ],
+  [
+   "the",
+   "in",
+   4
+  ],
+  [
+   "the",
+   "solves",
+   4
+  ],
+  [
+   "for",
+   "if",
+   4
+  ],
+  [
+   "work",
+   "pass",
+   4
+  ],
+  [
+   "given",
+   "problem",
+   4
+  ],
+  [
+   "if",
+   "whether",
+   4
+  ]
+ ],
+ "slips": {
+  "skip": {
+   "misses": 1055,
+   "share": 0.11506162067837278,
+   "extra_tokens": 2017
+  },
+  "repeat": {
+   "misses": 760,
+   "share": 0.08288799214745338,
+   "extra_tokens": 433
+  }
+ },
+ "shift_repair_bound": {
+  "all": 1.04415369088812,
+  "repeat_only": 1.007803489042676,
+  "per_set": {
+   "gsm8k": 1.0549368173056328,
+   "math500": 1.0336621783762165,
+   "humaneval": 1.0413079535581709,
+   "mbpp": 1.043218085106383,
+   "mt-bench": 1.054845186515904
+  },
+  "note": "tokens per round if every slip were repaired; skip needs the missing token guessed before the check, so it is an upper bound; repeat needs no guess"
+ },
+ "hand_labels": {
+  "gap_le4": {
+   "n": 60,
+   "other-wording": 0.55,
+   "same-meaning": 0.4,
+   "meaning-change": 0.03333333333333333,
+   "broken": 0.016666666666666666
+  },
+  "gap_gt4": {
+   "n": 60,
+   "same-meaning": 0.3333333333333333,
+   "meaning-change": 0.11666666666666667,
+   "other-wording": 0.3,
+   "broken": 0.25
+  },
+  "same_meaning_refused_by_delta4_share_of_all_misses": 0.08245173955720361,
+  "word_vs_word_gap_gt4": 2268,
+  "word_vs_word": 4062
+ }
+}

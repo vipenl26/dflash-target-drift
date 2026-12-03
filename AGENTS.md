@@ -24,3 +24,8 @@ the gpu also drives a desktop (xorg, remote desktop); disk is nearly full (about
 copy run outputs back to friday; do not keep a second master copy on harshajarvis
 
 document all experiments
+
+hard rule (from 2026-12-02): keep the drafter frozen
+use only the pinned dflash drafter (z-lab/Qwen3-4B-DFlash-b16, revision b74e3a3) with its original weights
+do not train or fine-tune the drafter; do not use a drafter that was trained in this project (for example the auf drafter)
+do not suggest drafter training or a trained drafter as a next step

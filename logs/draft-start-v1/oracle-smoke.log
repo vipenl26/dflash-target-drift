@@ -1,0 +1,6 @@
+[2026-12-02 14:39:56 IST] draft-start-v1 oracle: set smoke, table /home/vipen/Documents/viplol/data/target-drift/draft-start-v1/table-smoke.npz
+[2026-12-02 14:39:56 IST] 8 texts, block 16, sum N 2422
+[2026-12-02 14:39:56 IST] all: oracle_retained_small speed factor 1.037 [1.020, 1.059]
+[2026-12-02 14:39:56 IST] all: oracle_restart_full speed factor 1.034 [1.011, 1.067]
+[2026-12-02 14:39:56 IST] all: fixed_d1 speed factor 0.724 [0.705, 0.751]
+[2026-12-02 14:39:56 IST] wrote /home/vipen/Documents/viplol/target-drift/results/draft-start-v1/oracle-smoke.json and /home/vipen/Documents/viplol/target-drift/results/draft-start-v1/oracle-smoke.md

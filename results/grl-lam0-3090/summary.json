@@ -1,0 +1,173 @@
+{
+  "generated": "2026-12-01 20:04:10 IST",
+  "label": "grl-lam0-strict",
+  "adapter": "/home/vipen/Documents/viplol/models/target-drift/guarded-rl-v1/lam0-praj",
+  "fullset_complete": true,
+  "fullset_efficiency": {
+    "all": {
+      "n": 2240,
+      "tokens_per_round": 6.907051535710945,
+      "tokens_per_round_strict": 6.7733110192388155,
+      "tokens_per_round_ratio": 1.0197452200396904,
+      "tokens_per_round_ci": [
+        1.0099579449121912,
+        1.0300908193170848
+      ],
+      "rounds_ratio": 0.9856329378727388,
+      "rounds_ci": [
+        0.9695108305952815,
+        1.0019022973434442
+      ],
+      "length_ratio": 1.0049693286945935,
+      "length_ci": [
+        0.9865449891892656,
+        1.0240945429256836
+      ],
+      "committed_ratio": 1.0050944771094026,
+      "acceptance_factor": 0.9806371045907704
+    },
+    "both_completed": {
+      "n": 2143,
+      "tokens_per_round": 6.649700725898883,
+      "tokens_per_round_strict": 6.6066231515905995,
+      "tokens_per_round_ratio": 1.006520361964026,
+      "tokens_per_round_ci": [
+        1.0002969382225977,
+        1.0127818682952536
+      ],
+      "rounds_ratio": 0.9907390273034672,
+      "rounds_ci": [
+        0.9778977204085171,
+        1.0037893542395044
+      ],
+      "length_ratio": 0.9971820847978069,
+      "length_ci": [
+        0.9854440013170128,
+        1.0091352503854583
+      ],
+      "committed_ratio": 0.9971990043733727,
+      "acceptance_factor": 0.9935218777379697
+    },
+    "similar_length": {
+      "n": 1433,
+      "tokens_per_round": 6.768768143117074,
+      "tokens_per_round_strict": 6.743243429675105,
+      "tokens_per_round_ratio": 1.0037852279408515,
+      "tokens_per_round_ci": [
+        0.9983464978647063,
+        1.0091755363346815
+      ],
+      "rounds_ratio": 0.9932675726012279,
+      "rounds_ci": [
+        0.9870398247788937,
+        0.9994883214437403
+      ],
+      "length_ratio": 0.9969888414834264,
+      "length_ci": [
+        0.99402055697561,
+        0.9999199377908758
+      ],
+      "committed_ratio": 0.9970273167697797,
+      "acceptance_factor": 0.99622904597967
+    },
+    "identical_outputs": {
+      "n": 46,
+      "tokens_per_round": 8.374835309617918,
+      "tokens_per_round_strict": 8.374835309617918,
+      "tokens_per_round_ratio": 1.0,
+      "tokens_per_round_ci": [
+        1.0,
+        1.0
+      ],
+      "rounds_ratio": 1.0,
+      "rounds_ci": [
+        1.0,
+        1.0
+      ],
+      "length_ratio": 1.0,
+      "length_ci": [
+        1.0,
+        1.0
+      ],
+      "committed_ratio": 1.0,
+      "acceptance_factor": 1.0
+    }
+  },
+  "identical_outputs": {
+    "paired": 2240,
+    "identical": 46
+  },
+  "cap_hits": {
+    "strict": 67,
+    "grl-lam0-strict": 71
+  },
+  "accuracy": {
+    "strict": {
+      "gsm8k": 0.9203942380591357,
+      "math500": 0.788,
+      "humaneval": 0.8536585365853658,
+      "mbpp": 0.622568093385214,
+      "pooled": 0.8517857142857143
+    },
+    "grl-lam0-strict": {
+      "gsm8k": 0.9234268385140257,
+      "math500": 0.808,
+      "humaneval": 0.8353658536585366,
+      "mbpp": 0.6264591439688716,
+      "pooled": 0.8571428571428571
+    }
+  },
+  "accuracy_change_points": {
+    "gsm8k": {
+      "diff": 0.3032600454890068,
+      "ci": [
+        -0.7581501137225171,
+        1.3646702047005308
+      ],
+      "mcnemar_p": 0.6718110337653656,
+      "n": 1319
+    },
+    "math500": {
+      "diff": 2.0,
+      "ci": [
+        -0.8,
+        4.8
+      ],
+      "mcnemar_p": 0.22032849417661104,
+      "n": 500
+    },
+    "humaneval": {
+      "diff": -1.8292682926829267,
+      "ci": [
+        -7.317073170731707,
+        3.6585365853658534
+      ],
+      "mcnemar_p": 0.6636238098144531,
+      "n": 164
+    },
+    "mbpp": {
+      "diff": 0.38910505836575876,
+      "ci": [
+        -2.7237354085603114,
+        3.501945525291829
+      ],
+      "mcnemar_p": 1.0,
+      "n": 257
+    },
+    "pooled": {
+      "diff": 0.5357142857142857,
+      "ci": [
+        -0.49107142857142855,
+        1.5625
+      ],
+      "mcnemar_p": 0.3525838270722768,
+      "n": 2240
+    }
+  },
+  "adapter_check_ok": true,
+  "smoke_identity": {
+    "available": true,
+    "compared": 8,
+    "equal": 8
+  }
+}

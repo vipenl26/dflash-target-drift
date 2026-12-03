@@ -1,0 +1,195 @@
+{
+  "experiment_id": "draft-start-v1",
+  "stage": "table",
+  "plan_stages": "0 (smoke) and 1 (main)",
+  "set": "smoke",
+  "status": "completed",
+  "failure_reason": null,
+  "started": "2026-12-02 14:39:44 IST",
+  "ended": "2026-12-02 14:39:54 IST",
+  "duration_seconds": 10.2,
+  "command": [
+    "/home/vipen/.conda/envs/viplol/bin/python",
+    "scripts/draft_start_collect.py",
+    "table",
+    "--set",
+    "smoke"
+  ],
+  "settings": {
+    "data_root": "/home/vipen/Documents/viplol/data/target-drift/draft-start-v1",
+    "prompt_file": "/home/vipen/Documents/viplol/data/target-drift/draft-start-v1/prompts.jsonl",
+    "prompt_file_sha256": "a87fa2e6ee2581c36e03efcc495ca76f95d47e1c686dbe449025c69569881ee9",
+    "prompt_manifest_sha256": "d35bb84f6836e263fffe334d60f4662c866358b85d6cff13c31a9a4c2a3a631d",
+    "seed": 17,
+    "cap": 512,
+    "stop_ids": [
+      151643,
+      151645
+    ],
+    "mask_id": 151669,
+    "block_size": 16,
+    "temperature": 0.0,
+    "thinking": "off (prompts carry the chat template with enable_thinking False)",
+    "position_convention": "response-relative state i: x[i] is the pending token (anchor of normal DFlash); absolute position = P + i (P = prompt length); target KV holds positions < P+i; a draft at anchor a sees target context only at absolute positions < P+a; RoPE uses absolute positions",
+    "terminal_convention": "L = response length; N = L-1 if the response ends with a stop id, else N = L (cap); rounds at states i < N; proposals compared only with known positions <= L-1; j = min(N, i+m+1)",
+    "candidate_offsets": "not used in this stage (collection only)",
+    "stage_detail": "per-anchor proposal table from one full-text target forward",
+    "anchor_chunk": 128,
+    "responses_file": "/home/vipen/Documents/viplol/data/target-drift/draft-start-v1/responses-smoke.jsonl",
+    "responses_sha256": "9e30372d9676699d40a2236aa5470d698b9b9298b90ac31c877f23da29c04116",
+    "visibility": "anchor a of a text: drafter context = target features of absolute positions < P+a",
+    "features": "one target forward over prompt + response (causal), tapped layers of the drafter"
+  },
+  "previous_runs": [],
+  "models": {
+    "target": {
+      "repo_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "local_dir": "/home/vipen/Documents/viplol/models/Qwen3-4B",
+      "files": {
+        "model-00001-of-00003.safetensors": {
+          "size": 3957900840,
+          "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+          "download_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "model-00002-of-00003.safetensors": {
+          "size": 3987450520,
+          "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+          "download_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "model-00003-of-00003.safetensors": {
+          "size": 99630640,
+          "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+          "download_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "model.safetensors.index.json": {
+          "size": 32819,
+          "sha256": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+          "download_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "config.json": {
+          "size": 726,
+          "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+          "download_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        },
+        "generation_config.json": {
+          "size": 239,
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "download_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+        }
+      },
+      "download_revision_matches_pin": true
+    },
+    "drafter": {
+      "repo_id": "z-lab/Qwen3-4B-DFlash-b16",
+      "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+      "local_dir": "/home/vipen/Documents/viplol/models/Qwen3-4B-DFlash-b16",
+      "files": {
+        "model.safetensors": {
+          "size": 1074860568,
+          "sha256": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4",
+          "download_revision": "b74e3a329c4d963783143b1e970d95b002be72bd"
+        },
+        "config.json": {
+          "size": 1097,
+          "sha256": "2de97cdf48f429628074d229d024753f1ea02b575732983d6ed2bc882bbd63c8",
+          "download_revision": "b74e3a329c4d963783143b1e970d95b002be72bd"
+        }
+      },
+      "download_revision_matches_pin": true
+    },
+    "tokenizer": {
+      "path": "/home/vipen/Documents/viplol/models/Qwen3-4B",
+      "files": {
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "chat_template": "tokenizer_config.json chat_template (hash above); prompts are pre-tokenized"
+    }
+  },
+  "code": {
+    "commit": "6efb938b3a4703b736b8afda68f0aafc28ba2c87",
+    "files": {
+      "scripts/draft_start_collect.py": {
+        "sha256": "7b98f0a63012f3d38b8a3cd7100c1037682ac6993cccc67eaa198beaf179bd05",
+        "git_status": "?? scripts/draft_start_collect.py"
+      },
+      "scripts/ov_t_draftability.py": {
+        "sha256": "7feb68930b1987f551b2cdf93f5d338a9d92c279ba271975f00234626f08fc93",
+        "git_status": "clean"
+      },
+      "scripts/levers.py": {
+        "sha256": "8aa3bfaabd426f45c133b0ffeea95abd5a3b48b2d757c87bfdc3175127d5df2b",
+        "git_status": "clean"
+      },
+      "scripts/common.py": {
+        "sha256": "b3d33d6a45988d2d7e770ed2fd4dc763ec9110244eede58f7a95fd033e91c095",
+        "git_status": "clean"
+      },
+      "scripts/vd_v1_fullset.py": {
+        "sha256": "4e6fff3a5a1bd5ecc4911d646e7d7cdbf5491ce1fd2c5c16eb7abf3017b3aabe",
+        "git_status": "M scripts/vd_v1_fullset.py"
+      },
+      "scripts/grl_data.py": {
+        "sha256": "8e03159088a8c41e61ed21b10c2d3bb18c3d824d4f878559cc4014b9b5bc6aba",
+        "git_status": "?? scripts/grl_data.py"
+      },
+      "third_party/dflash/dflash/model.py": {
+        "sha256": "6dfb12d0eeebe085d78d23fc816a481a8b25257fd76891e939a41423c29c697b",
+        "git_status": "clean"
+      }
+    },
+    "vendored_dflash_revision": "94e4abc5e0c31b67bc1a9d30f1cc34ece28a8756"
+  },
+  "environment": {
+    "host": "friday",
+    "python": "3.12.15",
+    "executable": "/home/vipen/.conda/envs/viplol/bin/python",
+    "conda_env": null,
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "transformers": "4.57.6",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_total_gib": 23.56,
+    "nvidia_smi_gpu": [
+      "NVIDIA GeForce RTX 3090, 595.99.02, 24576 MiB, 867 MiB"
+    ],
+    "nvidia_smi_processes_at_start": [
+      "3331875, [Not Found], 638 MiB"
+    ],
+    "driver": "595.99.02"
+  },
+  "runtime": {
+    "loader": "vd_v1_fullset.load_models (vendored dflash.model.DFlashDraftModel; drafter frozen, original weights)",
+    "target_attention": "sdpa",
+    "drafter_attention": "sdpa",
+    "target_dtype": "torch.bfloat16",
+    "drafter_dtype": "torch.bfloat16",
+    "device": "cuda:0",
+    "taps": [
+      1,
+      9,
+      17,
+      25,
+      33
+    ],
+    "block_size": 16,
+    "mask_id": 151669
+  },
+  "outputs": {
+    "table-smoke.npz": {
+      "path": "/home/vipen/Documents/viplol/data/target-drift/draft-start-v1/table-smoke.npz",
+      "sha256": "f400c638ddd201bd5d70ba36f89297601512b047f8671dfbbb39e8a2c48c2403",
+      "rows": 2429,
+      "texts": 8
+    },
+    "table-smoke.json": {
+      "path": "/home/vipen/Documents/viplol/data/target-drift/draft-start-v1/table-smoke.json",
+      "sha256": "cb514ec8e05e65a9d27564e2ab45fc0fd79a3ea20c916a0910d179543e386a39"
+    }
+  },
+  "peak_memory_gib": 10.004
+}

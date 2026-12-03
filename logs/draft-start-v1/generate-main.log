@@ -1,0 +1,69 @@
+[2026-12-02 14:39:57 IST] generate main: 64 prompts, 0 done, 64 to do, ar_check=False
+[2026-12-02 14:39:57 IST] hashing checkpoint files (cached by path, size and mtime)
+[2026-12-02 14:39:58 IST] loading target and drafter (vd_v1_fullset.load_models)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 92.78it/s]
+[2026-12-02 14:40:05 IST] [1/64] math:train:precalculus:491 (math) P=141 L=512 rounds=69 tok/round=7.49 cap 2.8s
+[2026-12-02 14:40:07 IST] [2/64] math:train:prealgebra:926 (math) P=114 L=512 rounds=79 tok/round=6.57 cap 2.8s
+[2026-12-02 14:40:08 IST] [3/64] math:train:prealgebra:937 (math) P=63 L=284 rounds=26 tok/round=10.96 eos 0.9s
+[2026-12-02 14:40:11 IST] [4/64] math:train:counting_and_probability:79 (math) P=323 L=512 rounds=89 tok/round=5.84 cap 3.2s
+[2026-12-02 14:40:16 IST] [5/64] math:train:prealgebra:76 (math) P=94 L=503 rounds=118 tok/round=4.27 eos 4.2s
+[2026-12-02 14:40:19 IST] [6/64] math:train:number_theory:762 (math) P=194 L=512 rounds=96 tok/round=5.33 cap 3.4s
+[2026-12-02 14:40:22 IST] [7/64] math:train:counting_and_probability:366 (math) P=91 L=512 rounds=78 tok/round=6.56 cap 2.8s
+[2026-12-02 14:40:24 IST] [8/64] math:train:intermediate_algebra:18 (math) P=140 L=512 rounds=72 tok/round=7.17 cap 2.6s
+[2026-12-02 14:40:26 IST] [9/64] math:train:intermediate_algebra:995 (math) P=90 L=512 rounds=54 tok/round=9.72 cap 1.9s
+[2026-12-02 14:40:28 IST] [10/64] math:train:algebra:1010 (math) P=75 L=389 rounds=42 tok/round=9.29 eos 1.5s
+[2026-12-02 14:40:30 IST] [11/64] math:train:number_theory:838 (math) P=56 L=512 rounds=63 tok/round=8.21 cap 2.2s
+[2026-12-02 14:40:32 IST] [12/64] math:train:prealgebra:921 (math) P=78 L=417 rounds=62 tok/round=6.74 eos 2.3s
+[2026-12-02 14:40:34 IST] [13/64] gsm8k:train:4832 (gsm8k) P=76 L=291 rounds=39 tok/round=7.49 eos 1.4s
+[2026-12-02 14:40:37 IST] [14/64] gsm8k:train:2309 (gsm8k) P=119 L=448 rounds=81 tok/round=5.54 eos 2.9s
+[2026-12-02 14:40:38 IST] [15/64] gsm8k:train:7375 (gsm8k) P=75 L=190 rounds=38 tok/round=5.03 eos 1.4s
+[2026-12-02 14:40:40 IST] [16/64] gsm8k:train:4706 (gsm8k) P=83 L=271 rounds=45 tok/round=6.04 eos 1.6s
+[2026-12-02 14:40:44 IST] [17/64] gsm8k:train:3692 (gsm8k) P=131 L=512 rounds=132 tok/round=3.91 cap 4.7s
+[2026-12-02 14:40:46 IST] [18/64] gsm8k:train:6509 (gsm8k) P=87 L=306 rounds=39 tok/round=7.87 eos 1.4s
+[2026-12-02 14:40:48 IST] [19/64] gsm8k:train:6650 (gsm8k) P=126 L=363 rounds=58 tok/round=6.28 eos 2.1s
+[2026-12-02 14:40:49 IST] [20/64] gsm8k:train:605 (gsm8k) P=52 L=158 rounds=20 tok/round=7.95 eos 0.7s
+[2026-12-02 14:40:50 IST] [21/64] gsm8k:train:1208 (gsm8k) P=87 L=390 rounds=51 tok/round=7.67 eos 1.8s
+[2026-12-02 14:40:52 IST] [22/64] gsm8k:train:3367 (gsm8k) P=78 L=217 rounds=37 tok/round=5.89 eos 1.3s
+[2026-12-02 14:40:53 IST] [23/64] gsm8k:train:697 (gsm8k) P=77 L=231 rounds=47 tok/round=4.94 eos 1.7s
+[2026-12-02 14:40:55 IST] [24/64] gsm8k:train:6674 (gsm8k) P=83 L=348 rounds=52 tok/round=6.71 eos 1.9s
+[2026-12-02 14:40:57 IST] [25/64] mbpp-official:train:867 (mbpp) P=30 L=240 rounds=47 tok/round=5.13 eos 1.7s
+[2026-12-02 14:40:59 IST] [26/64] mbpp-official:train:901 (mbpp) P=26 L=418 rounds=63 tok/round=6.65 eos 2.2s
+[2026-12-02 14:41:01 IST] [27/64] mbpp-official:train:966 (mbpp) P=26 L=210 rounds=37 tok/round=5.70 eos 1.3s
+[2026-12-02 14:41:02 IST] [28/64] mbpp-official:train:865 (mbpp) P=25 L=224 rounds=49 tok/round=4.59 eos 1.7s
+[2026-12-02 14:41:04 IST] [29/64] mbpp-official:train:953 (mbpp) P=28 L=349 rounds=59 tok/round=5.93 eos 2.1s
+[2026-12-02 14:41:06 IST] [30/64] mbpp-official:train:821 (mbpp) P=24 L=221 rounds=40 tok/round=5.55 eos 1.4s
+[2026-12-02 14:41:08 IST] [31/64] mbpp-official:train:677 (mbpp) P=25 L=296 rounds=49 tok/round=6.06 eos 1.8s
+[2026-12-02 14:41:08 IST] [32/64] mbpp-official:train:667 (mbpp) P=25 L=202 rounds=23 tok/round=8.83 eos 0.8s
+[2026-12-02 14:41:10 IST] [33/64] mbpp-official:train:942 (mbpp) P=28 L=257 rounds=45 tok/round=5.73 eos 1.6s
+[2026-12-02 14:41:13 IST] [34/64] mbpp-official:train:706 (mbpp) P=26 L=394 rounds=73 tok/round=5.41 eos 2.6s
+[2026-12-02 14:41:14 IST] [35/64] mbpp-official:train:700 (mbpp) P=31 L=267 rounds=44 tok/round=6.09 eos 1.6s
+[2026-12-02 14:41:15 IST] [36/64] mbpp-official:train:812 (mbpp) P=30 L=158 rounds=32 tok/round=4.97 eos 1.1s
+[2026-12-02 14:41:19 IST] [37/64] mbpp-official:train:711 (mbpp) P=36 L=512 rounds=104 tok/round=4.95 cap 3.7s
+[2026-12-02 14:41:20 IST] [38/64] mbpp-official:train:848 (mbpp) P=26 L=284 rounds=34 tok/round=8.38 eos 1.2s
+[2026-12-02 14:41:23 IST] [39/64] mbpp-official:train:613 (mbpp) P=32 L=317 rounds=77 tok/round=4.13 eos 2.7s
+[2026-12-02 14:41:24 IST] [40/64] mbpp-official:train:963 (mbpp) P=22 L=228 rounds=36 tok/round=6.36 eos 1.3s
+[2026-12-02 14:41:27 IST] [41/64] mbpp-official:train:849 (mbpp) P=29 L=483 rounds=66 tok/round=7.30 eos 2.4s
+[2026-12-02 14:41:29 IST] [42/64] mbpp-official:train:683 (mbpp) P=33 L=407 rounds=53 tok/round=7.70 eos 1.9s
+[2026-12-02 14:41:31 IST] [43/64] mbpp-official:train:916 (mbpp) P=34 L=396 rounds=71 tok/round=5.59 eos 2.5s
+[2026-12-02 14:41:33 IST] [44/64] mbpp-official:train:927 (mbpp) P=25 L=257 rounds=39 tok/round=6.62 eos 1.4s
+[2026-12-02 14:41:34 IST] [45/64] mbpp-official:train:945 (mbpp) P=23 L=185 rounds=38 tok/round=4.89 eos 1.4s
+[2026-12-02 14:41:37 IST] [46/64] mbpp-official:train:854 (mbpp) P=31 L=340 rounds=76 tok/round=4.49 eos 2.7s
+[2026-12-02 14:41:40 IST] [47/64] mbpp-official:train:860 (mbpp) P=32 L=362 rounds=81 tok/round=4.48 eos 2.9s
+[2026-12-02 14:41:41 IST] [48/64] mbpp-official:train:710 (mbpp) P=28 L=205 rounds=32 tok/round=6.44 eos 1.2s
+[2026-12-02 14:41:48 IST] [49/64] nemotron-chat:abfe01cd-859c-4f8a-ac0f-b6697b202dcb (chat) P=50 L=512 rounds=199 tok/round=2.61 cap 7.0s
+[2026-12-02 14:41:48 IST] [50/64] nemotron-chat:1778ef87-c49d-4efd-9fa4-84fcd26d22f0 (chat) P=19 L=44 rounds=4 tok/round=11.25 eos 0.2s
+[2026-12-02 14:41:54 IST] [51/64] nemotron-chat:6c77e85f-50ab-43a7-bad3-b5fd25805f9e (chat) P=27 L=512 rounds=183 tok/round=2.80 cap 6.4s
+[2026-12-02 14:42:02 IST] [52/64] nemotron-chat:309b0363-2b5b-41ee-b179-88417fe19c7f (chat) P=116 L=512 rounds=208 tok/round=2.46 cap 7.3s
+[2026-12-02 14:42:06 IST] [53/64] nemotron-chat:c7228307-d860-436b-b29e-0fb67610beb2 (chat) P=101 L=512 rounds=136 tok/round=3.76 cap 4.8s
+[2026-12-02 14:42:13 IST] [54/64] nemotron-chat:6acae65e-db28-4876-9fa8-1b258f09eeb5 (chat) P=31 L=512 rounds=195 tok/round=2.64 cap 6.9s
+[2026-12-02 14:42:18 IST] [55/64] nemotron-chat:67ade5b7-cb17-4738-a9b3-269f6f2168a6 (chat) P=102 L=512 rounds=130 tok/round=3.94 cap 4.6s
+[2026-12-02 14:42:19 IST] [56/64] nemotron-chat:5ac80011-427a-44a9-99df-bb6920643bca (chat) P=49 L=82 rounds=17 tok/round=4.88 eos 0.6s
+[2026-12-02 14:42:24 IST] [57/64] nemotron-chat:80eb4c85-6298-4b8d-b1c4-a2154654b47c (chat) P=63 L=512 rounds=151 tok/round=3.39 cap 5.4s
+[2026-12-02 14:42:31 IST] [58/64] nemotron-chat:c626e28e-bbd7-448c-96b7-5c026e72cc01 (chat) P=21 L=512 rounds=200 tok/round=2.56 cap 7.0s
+[2026-12-02 14:42:35 IST] [59/64] nemotron-chat:065e6a82-63d3-4a7d-b6ba-93793f98d657 (chat) P=37 L=512 rounds=127 tok/round=4.05 cap 4.5s
+[2026-12-02 14:42:36 IST] [60/64] nemotron-chat:061b6fea-d679-425f-81a2-883d9b2a42b5 (chat) P=125 L=17 rounds=8 tok/round=2.25 eos 0.3s
+[2026-12-02 14:42:43 IST] [61/64] nemotron-chat:677e998a-c8eb-4573-8b23-147f9f747942 (chat) P=52 L=512 rounds=193 tok/round=2.65 cap 6.8s
+[2026-12-02 14:42:49 IST] [62/64] nemotron-chat:36007bca-8a30-4a64-a7ff-d3b062314ef3 (chat) P=99 L=512 rounds=169 tok/round=3.04 cap 6.0s
+[2026-12-02 14:42:55 IST] [63/64] nemotron-chat:61a39d82-66ab-4bce-9278-e52ed51981e5 (chat) P=23 L=512 rounds=168 tok/round=3.05 cap 5.9s
+[2026-12-02 14:43:02 IST] [64/64] nemotron-chat:107fe975-24cf-4b38-9834-53217be4699d (chat) P=49 L=512 rounds=219 tok/round=2.35 cap 7.7s
+[2026-12-02 14:43:02 IST] done: 64/64 records in /home/vipen/Documents/viplol/data/target-drift/draft-start-v1/responses-main.jsonl

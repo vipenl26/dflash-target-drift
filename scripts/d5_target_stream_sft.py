@@ -47,6 +47,22 @@ SIGTERM (or SIGINT): the script finishes the current step, writes ckpt-latest an
 Logs: <log-dir>/training-log.jsonl (one line per step, and one line per eval) and wandb (project target-drift,
 group d5-target-sft). WANDB_MODE=disabled or offline in the environment changes the wandb mode.
 All times in the logs are IST.
+
+Weighted loss (2026-11-26, user: "we will give more weigh to drafter-only tokens"; docs/dspark-ladder-plan-2026-11-24.md
+section 12). Without the new options below, the script works as before (the same code path).
+  --drafter-weight W   Response token i has weight W when it is a drafter-only token (an admitted draft token that
+                       is not the target argmax), else 1. Loss per optimizer step = sum(w_i * CE_i) / sum(w_i) over
+                       all response tokens of the group (weighted_sft_loss_chunked). W = 1 gives the same loss and
+                       gradients as the plain loss, bit for bit (a chunk without a weighted token uses the same call as
+                       levers_train.sft_loss_chunked). The step log also has drafter_tokens and weighted_loss; 'loss'
+                       stays the plain CE token mean. The eval also gives the argmax match of the adapted and the base
+                       model at the drafter-only positions (argmax = the drafter token of the rollout) and at the
+                       other positions.
+                       The positions come from the 'admissions' records of scripts/dr_v1_collect.py (mode delta4,
+                       --drafter-kind dspark; drafter_only_positions). A row without 'admissions' has none.
+  --drop-loops         Leave out rows whose last 512 output tokens have a distinct 32-gram ratio < 0.5
+                       (dflash_free_budget.is_loop: the loop rule of the ladder and sweep scripts). Also for eval rows.
+  --wandb-group        wandb group (default d5-target-sft).
 """
 import argparse
 import datetime as dt
@@ -68,6 +84,7 @@ from pathlib import Path
 import numpy as np
 
 import common
+from dflash_free_budget import is_loop
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 SEED = 17
@@ -154,8 +171,8 @@ def read_new_lines(path, offset):
     return rows, offset, bad
 
 
-def classify(row, prompts, max_context, drop_cut):
-    """One label for a rollout row: dev, missing, holdout, empty, context, cut or train.
+def classify(row, prompts, max_context, drop_cut, drop_loops=False):
+    """One label for a rollout row: dev, missing, holdout, empty, context, cut, loop or train.
 
     A held-out row gets 'holdout' before the length tests; use fits() to check it for the eval set.
     """
@@ -165,18 +182,39 @@ def classify(row, prompts, max_context, drop_cut):
         return 'missing'
     if is_holdout(row['prompt_id']):
         return 'holdout'
-    return fits(row, len(prompts[row['prompt_id']]), max_context, drop_cut) or 'train'
+    return fits(row, len(prompts[row['prompt_id']]), max_context, drop_cut, drop_loops) or 'train'
 
 
-def fits(row, n_prompt, max_context, drop_cut):
-    """None when the row can train (or evaluate); else the reason: empty, context or cut."""
+def fits(row, n_prompt, max_context, drop_cut, drop_loops=False):
+    """None when the row can train (or evaluate); else the reason: empty, context, cut or loop."""
     if not row['output_ids']:
         return 'empty'
     if n_prompt + len(row['output_ids']) > max_context:
         return 'context'
     if drop_cut and not row['completed']:
         return 'cut'
+    if drop_loops and is_loop(row['output_ids']):
+        return 'loop'
     return None
+
+
+def drafter_only_positions(row, n_prompt):
+    """Output indices (sorted) of the drafter-only tokens of a dr_v1_collect delta4 row.
+
+    Decoder: dspark_speculation.dspark_generate with admission.AdmissionHook. Each round record has `start`, the
+    absolute position of block slot 0 (the last committed token, prompt included). An admission at walk index t
+    (admission.walk_block) is the draft in block slot t + 1, thus at absolute position start + 1 + t and at output
+    index start + 1 + t - n_prompt. Every admission is a mismatch with the target argmax, and every accepted mismatch
+    is an admission, so these are the drafter-only tokens. The decoder cuts the output after the first stop id;
+    admissions at or after len(output_ids) are left out (as stats.drafter_only_positions of dspark_generate).
+    A row without 'admissions' (for example mode free) gives no positions.
+    """
+    n_out = len(row['output_ids'])
+    pos = sorted(r['start'] + 1 + a['t'] - n_prompt for r in row.get('admissions') or () for a in r['admissions'])
+    if pos and (pos[0] < 1 or len(set(pos)) != len(pos)):
+        raise ValueError(f"bad drafter-only positions in row {row.get('prompt_id')}: min {pos[0]}, "
+                         f"{len(pos) - len(set(pos))} repeated")
+    return [p for p in pos if p < n_out]
 
 
 def update_queue(queue, new_ids, rng):
@@ -222,9 +260,12 @@ class Stream:
 
     def __init__(self, shard_glob, prompts, max_context=3072, drop_cut=False, expected_rows=40000, epochs=2,
                  accum=8, chain_log=None, chain_after=CHAIN_AFTER, pull_log=None, settle_seconds=1800,
-                 poll_seconds=60, eval_size=64, seed=SEED, log=log, clock=time.time):
+                 poll_seconds=60, eval_size=64, seed=SEED, log=log, clock=time.time, drop_loops=False,
+                 track_positions=False):
         self.shard_glob, self.prompts = shard_glob, prompts
         self.max_context, self.drop_cut, self.expected_rows = max_context, drop_cut, expected_rows
+        self.drop_loops, self.track_positions = drop_loops, track_positions
+        self.positions = {}     # prompt_id -> drafter-only output indices (int32), only with track_positions
         self.epochs, self.accum = epochs, accum
         self.chain_log, self.chain_after, self.pull_log = chain_log, chain_after, pull_log
         self.settle_seconds, self.poll_seconds, self.eval_size = settle_seconds, poll_seconds, eval_size
@@ -274,11 +315,11 @@ class Stream:
                 self.seen.add(pid)
                 new_read += 1
                 self.stats['rows_read'] += 1
-                kind = classify(r, self.prompts, self.max_context, self.drop_cut)
+                kind = classify(r, self.prompts, self.max_context, self.drop_cut, self.drop_loops)
                 self.stats[kind] += 1
                 if kind == 'holdout':
                     if len(self.eval_ids) < self.eval_size and pid not in self.eval_ids and \
-                            fits(r, len(self.prompts[pid]), self.max_context, self.drop_cut) is None:
+                            fits(r, len(self.prompts[pid]), self.max_context, self.drop_cut, self.drop_loops) is None:
                         self.eval_ids.append(pid)
                     if pid in self.eval_ids:
                         self.rows[pid] = self._row(r)
@@ -287,6 +328,8 @@ class Stream:
                     continue
                 self.rows[pid] = self._row(r)
                 self.stats['response_tokens'] += len(r['output_ids'])
+                if self.track_positions:
+                    self.stats['drafter_tokens'] += len(self.positions[pid])
                 self.stats['cut_kept'] += not r['completed']
                 if pid in self.taken:
                     continue
@@ -304,7 +347,10 @@ class Stream:
         return new_read
 
     def _row(self, r):
-        return (self.prompts[r['prompt_id']], np.asarray(r['output_ids'], dtype=np.int32), bool(r['completed']))
+        inp = self.prompts[r['prompt_id']]
+        if self.track_positions:
+            self.positions[r['prompt_id']] = np.asarray(drafter_only_positions(r, len(inp)), dtype=np.int32)
+        return (inp, np.asarray(r['output_ids'], dtype=np.int32), bool(r['completed']))
 
     def available(self):
         return len(self.used) + len(self.queue)
@@ -385,8 +431,104 @@ def ids_tensor(row):
     return torch.from_numpy(np.concatenate([inp, out]).astype(np.int64))[None].cuda()
 
 
-def evaluate(model, rows, chunk=128):
-    """Response CE (nats/token), argmax match and KL(base || adapted) per response token, on the eval rows."""
+def weighted_sft_loss_chunked(model, ids, n_prompt, positions, weight, chunk=128):
+    """levers_train.sft_loss_chunked with token weights: weight `weight` at the response indices `positions`, else 1.
+
+    Returns (weighted CE sum: a tensor with grad, weight sum: float, plain CE sum: a detached tensor, argmax matches:
+    int). A chunk without a weighted token (all chunks when weight == 1) uses the same piece and the same
+    reduction='sum' call as sft_loss_chunked, so weight 1 gives its numbers bit for bit:
+    weighted sum / weight sum == sft_loss_chunked(...)[0] with the same autograd graph.
+    """
+    import torch
+    import torch.nn.functional as F
+    from torch.utils.checkpoint import checkpoint
+    import levers
+    base = levers.base_of(model)
+    hidden = base.model(ids, use_cache=False).last_hidden_state[0, n_prompt - 1:-1]
+    labels = ids[0, n_prompt:]
+    head = base.lm_head
+    n = labels.numel()
+    pos = np.asarray(positions if positions is not None else (), dtype=np.int64)
+    if pos.size and (pos.min() < 0 or pos.max() >= n or np.unique(pos).size != pos.size):
+        raise ValueError(f'positions out of range or repeated (n {n}, min {pos.min()}, max {pos.max()})')
+    weighted = float(weight) != 1.0 and pos.size > 0
+    w = None
+    if weighted:
+        w = torch.ones(n, dtype=torch.float32, device=labels.device)
+        w[torch.from_numpy(pos).to(labels.device)] = float(weight)
+
+    def piece(h, l):
+        logits = head(h).float()
+        return F.cross_entropy(logits, l, reduction='sum'), logits.argmax(-1).eq(l).sum()
+
+    def wpiece(h, l, wc):
+        logits = head(h).float()
+        ce = F.cross_entropy(logits, l, reduction='none')
+        return (ce * wc).sum(), ce.sum().detach(), logits.argmax(-1).eq(l).sum()
+
+    total = hidden.new_zeros((), dtype=torch.float32)
+    plain = hidden.new_zeros((), dtype=torch.float32)
+    matches = 0
+    for s in range(0, hidden.shape[0], chunk):
+        if weighted and bool(((pos >= s) & (pos < s + chunk)).any()):
+            loss_c, plain_c, match_c = checkpoint(wpiece, hidden[s:s + chunk], labels[s:s + chunk], w[s:s + chunk],
+                                                  use_reentrant=False)
+        else:
+            loss_c, match_c = checkpoint(piece, hidden[s:s + chunk], labels[s:s + chunk], use_reentrant=False)
+            plain_c = loss_c.detach()
+        total = total + loss_c
+        plain = plain + plain_c
+        matches += int(match_c)
+    wsum = float(n) + (float(weight) - 1.0) * pos.size if weighted else float(n)
+    return total, wsum, plain, matches
+
+
+def row_weight_sum(n, k, weight):
+    """Weight sum of one row: n response tokens, k of them drafter-only (the same formula as the loss function)."""
+    return float(n) + (float(weight) - 1.0) * k if float(weight) != 1.0 and k > 0 else float(n)
+
+
+def weighted_step(model, rows, positions, weight, to_ids):
+    """Forward and backward of one optimizer step with the weighted loss (gradients accumulate in the model).
+
+    Loss = sum over the rows of sum_i w_i * CE_i, divided by the sum of all w_i of the group. Each row does
+    backward((weighted sum / row weight sum) * (row weight sum / group weight sum)); with weight 1 this is the same
+    expression as the plain path, (CE sum / n) * (n / n_tokens), thus the same gradients bit for bit.
+    Returns (plain CE sum, argmax matches, log fields: drafter_tokens, weighted_loss).
+    """
+    wsums = [row_weight_sum(len(r[1]), len(q), weight) for r, q in zip(rows, positions)]
+    w_total = sum(wsums)
+    loss_sum = match = wloss = 0.0
+    for r, q, ws in zip(rows, positions, wsums):
+        ids = to_ids(r)
+        total, wsum, plain, m = weighted_sft_loss_chunked(model, ids, len(r[0]), q, weight)
+        if wsum != ws:
+            raise RuntimeError(f'row weight sum {wsum} differs from {ws}')
+        n = len(r[1])
+        ((total / wsum) * (wsum / w_total)).backward()
+        loss_sum += float(plain / n) * n
+        match += (m / n) * n
+        wloss += float(total.detach())
+        del total, plain, ids
+    extra = dict(drafter_tokens=int(sum(len(q) for q in positions)), weighted_loss=wloss / w_total,
+                 weight_sum=w_total)
+    return loss_sum, match, extra
+
+
+def drafter_mask(n, positions, device):
+    import torch
+    m = torch.zeros(n, dtype=torch.bool, device=device)
+    if positions is not None and len(positions):
+        m[torch.as_tensor(np.asarray(positions, dtype=np.int64), device=device)] = True
+    return m
+
+
+def evaluate(model, rows, chunk=128, positions=None):
+    """Response CE (nats/token), argmax match and KL(base || adapted) per response token, on the eval rows.
+
+    With `positions` (one list of drafter-only output indices per row), also the argmax match of the adapted and the
+    base model at the drafter-only positions and at the other positions.
+    """
     import torch
     import levers
     base = levers.base_of(model)
@@ -394,15 +536,17 @@ def evaluate(model, rows, chunk=128):
     model.eval()
     ce = kl = 0.0
     match = n = 0
+    dm = dm_base = d_n = om = om_base = 0
     started = time.time()
     with torch.no_grad():
-        for row in rows:
+        for i, row in enumerate(rows):
             ids = ids_tensor(row)
             p = len(row[0])
             labels = ids[0, p:]
             hidden = base.model(ids, use_cache=False).last_hidden_state[0, p - 1:-1]
             with model.disable_adapter():
                 ref_hidden = base.model(ids, use_cache=False).last_hidden_state[0, p - 1:-1]
+            mask = drafter_mask(labels.numel(), positions[i], labels.device) if positions is not None else None
             for s in range(0, labels.numel(), chunk):
                 lab = labels[s:s + chunk]
                 logp = base.lm_head(hidden[s:s + chunk]).float().log_softmax(-1)
@@ -410,13 +554,26 @@ def evaluate(model, rows, chunk=128):
                 ce -= float(logp.gather(1, lab[:, None]).sum())
                 match += int(logp.argmax(-1).eq(lab).sum())
                 kl += float((ref.exp() * (ref - logp)).sum())
+                if mask is not None:
+                    mc = mask[s:s + chunk]
+                    hit, hit_base = logp.argmax(-1).eq(lab), ref.argmax(-1).eq(lab)
+                    dm += int(hit[mc].sum())
+                    dm_base += int(hit_base[mc].sum())
+                    d_n += int(mc.sum())
+                    om += int(hit[~mc].sum())
+                    om_base += int(hit_base[~mc].sum())
                 del logp, ref
             n += labels.numel()
             del hidden, ref_hidden, ids
     if was_training:
         model.train()
-    return {'eval/ce': ce / max(n, 1), 'eval/token_match': match / max(n, 1), 'eval/kl': kl / max(n, 1),
-            'eval/rows': len(rows), 'eval/tokens': n, 'eval/seconds': round(time.time() - started, 1)}
+    res = {'eval/ce': ce / max(n, 1), 'eval/token_match': match / max(n, 1), 'eval/kl': kl / max(n, 1),
+           'eval/rows': len(rows), 'eval/tokens': n, 'eval/seconds': round(time.time() - started, 1)}
+    if positions is not None:
+        res.update({'eval/drafter_tokens': d_n, 'eval/match_drafter': dm / max(d_n, 1),
+                    'eval/match_drafter_base': dm_base / max(d_n, 1), 'eval/match_other': om / max(n - d_n, 1),
+                    'eval/match_other_base': om_base / max(n - d_n, 1)})
+    return res
 
 
 def find_checkpoint(out):
@@ -467,7 +624,7 @@ def trim_log(path, step):
 
 def init_wandb(a, config, run_id, log_dir):
     import wandb
-    run = wandb.init(project='target-drift', group='d5-target-sft', name=a.run_name, id=run_id, resume='allow',
+    run = wandb.init(project='target-drift', group=a.wandb_group, name=a.run_name, id=run_id, resume='allow',
                      config=config, dir=str(log_dir))
     wandb.define_metric('step')
     wandb.define_metric('*', step_metric='step')
@@ -499,20 +656,32 @@ def parse_args(argv=None):
     p.add_argument('--save-every', type=int, default=500)
     p.add_argument('--keep-every', type=int, default=2500)
     p.add_argument('--drop-cut', action='store_true', help='do not train rows with completed=False')
+    p.add_argument('--drop-loops', action='store_true',
+                   help='do not train (or evaluate) rows whose last 512 tokens have a distinct 32-gram ratio < 0.5')
+    p.add_argument('--drafter-weight', type=float,
+                   help='loss weight of the drafter-only tokens (others 1); not given = the old plain loss path')
+    p.add_argument('--wandb-group', default='d5-target-sft')
     p.add_argument('--max-steps', type=int, help='stop after this many optimizer steps (smoke tests)')
     p.add_argument('--no-save', action='store_true', help='smoke tests: write no checkpoint and no model')
     p.add_argument('--dry-run', action='store_true', help='read the data, print the counts, do not load the model')
     a = p.parse_args(argv)
     if not a.dry_run and (not a.out or not a.log_dir):
         p.error('--out and --log-dir are necessary (not for --dry-run)')
+    if a.drafter_weight is not None and not (math.isfinite(a.drafter_weight) and a.drafter_weight > 0):
+        p.error('--drafter-weight must be a positive number')
     return a
+
+
+def weighted(a):
+    """True when the run uses the weighted-loss path (--drafter-weight given, also 1.0)."""
+    return a.drafter_weight is not None
 
 
 def make_stream(a, prompts):
     return Stream(a.shards, prompts, max_context=a.max_context, drop_cut=a.drop_cut, expected_rows=a.expected_rows,
                   epochs=a.epochs, accum=a.accum, chain_log=a.chain_log, chain_after=a.chain_after,
                   pull_log=a.pull_log or None, settle_seconds=a.settle_seconds, poll_seconds=a.poll_seconds,
-                  eval_size=a.eval_rows)
+                  eval_size=a.eval_rows, drop_loops=a.drop_loops, track_positions=weighted(a))
 
 
 def dry_run(a):
@@ -530,6 +699,12 @@ def dry_run(a):
                   chain_ended=chain_ended(a.chain_log, a.chain_after), pull_stopped=pull_stopped(a.pull_log),
                   epoch1_complete=stream.epoch1_done, expected_trainable=expected_trainable(a.expected_rows),
                   total_steps=total_steps(a.expected_rows, a.epochs, a.accum, a.max_steps))
+    if a.drop_loops:
+        counts['dropped_loop'] = s['loop']
+    if weighted(a):
+        counts.update(drafter_weight=a.drafter_weight, drafter_tokens=s['drafter_tokens'],
+                      drafter_share=round(s['drafter_tokens'] / max(s['response_tokens'], 1), 5),
+                      eval_drafter_tokens=int(sum(len(stream.positions.get(p, ())) for p in stream.eval_ids)))
     log('dry run: ' + json.dumps(counts))
     return 0
 
@@ -617,6 +792,9 @@ def main(argv=None):
                   lora=lora_cfg, trainable_parameters=n_params, models_root=str(common.MODELS),
                   data_root=str(common.DATA), base=common.model_source('Qwen3-4B'), host=socket.gethostname(),
                   objective='plain token CE on response tokens, token mean per optimizer step')
+    if weighted(a):
+        config['objective'] = (f'token CE on response tokens, drafter-only tokens weight {a.drafter_weight:g}, others '
+                               f'1; weighted token mean per optimizer step (weighted_sft_loss_chunked)')
     wb = init_wandb(a, config, run_id, log_dir)
     log(f'wandb run {wb.name} id {run_id}: {getattr(wb, "url", None)}')
 
@@ -629,7 +807,11 @@ def main(argv=None):
         rows = [stream.rows[p] for p in stream.eval_ids]
         if not rows:
             return
-        res = dict(evaluate(model, rows), step=step, kind='eval', time=stamp())
+        if weighted(a):
+            res = dict(evaluate(model, rows, positions=[stream.positions[p] for p in stream.eval_ids]), step=step,
+                       kind='eval', time=stamp())
+        else:
+            res = dict(evaluate(model, rows), step=step, kind='eval', time=stamp())
         write(res)
         log('eval ' + json.dumps(res))
         return res
@@ -662,14 +844,19 @@ def main(argv=None):
         rows = [stream.rows[p] for p in group]
         n_tokens = sum(len(r[1]) for r in rows)
         loss_sum = match = 0.0
-        for r in rows:
-            ids = ids_tensor(r)
-            mean, rate = T.sft_loss_chunked(model, ids, len(r[0]))
-            n = len(r[1])
-            (mean * (n / n_tokens)).backward()
-            loss_sum += float(mean.detach()) * n
-            match += rate * n
-            del mean, ids
+        extra = {}
+        if not weighted(a):
+            for r in rows:
+                ids = ids_tensor(r)
+                mean, rate = T.sft_loss_chunked(model, ids, len(r[0]))
+                n = len(r[1])
+                (mean * (n / n_tokens)).backward()
+                loss_sum += float(mean.detach()) * n
+                match += rate * n
+                del mean, ids
+        else:
+            loss_sum, match, extra = weighted_step(model, rows, [stream.positions[p] for p in group],
+                                                   a.drafter_weight, ids_tensor)
         norm = float(torch.nn.utils.clip_grad_norm_(params, 1.0))
         if not math.isfinite(norm):
             raise RuntimeError(f'non-finite gradient norm at step {step}')
@@ -683,6 +870,7 @@ def main(argv=None):
                    eval_rows=len(stream.eval_ids), wait_seconds=round(waited, 1), wait_total=round(wait_total, 1),
                    peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2),
                    elapsed=round(elapsed_before + time.time() - started, 1), time=stamp())
+        rec.update(extra)
         write(rec)
         if step <= 20:
             first_losses.append(loss)
@@ -722,6 +910,12 @@ def main(argv=None):
                   seconds=round(elapsed_before + time.time() - started),
                   peak_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2),
                   base=common.model_source('Qwen3-4B'), wandb_id=run_id, finished=stamp())
+    if a.drop_loops:
+        record.update(drop_loops=True, dropped_loops=stream.stats['loop'])
+    if weighted(a):
+        record.update(drafter_weight=a.drafter_weight, objective=config['objective'],
+                      drafter_tokens_read=stream.stats['drafter_tokens'],
+                      response_tokens_read=stream.stats['response_tokens'])
     log('training done: ' + json.dumps({k: record[k] for k in ('optimizer_steps', 'rows_used', 'loss_first_20',
                                                                  'loss_last_20', 'seconds', 'peak_gib')}))
     wb.summary.update({f'final/{k}': v for k, v in record.items() if isinstance(v, (int, float))})

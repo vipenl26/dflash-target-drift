@@ -1,0 +1,15 @@
+[
+  {
+    "name": "grl-lam0-strict",
+    "rule": "strict",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": "/home/vipen/Documents/viplol/models/target-drift/guarded-rl-v1/lam0-praj",
+    "target_checkpoint": null,
+    "drafter": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-30: Qwen3-4B + guarded-rl-v1 LoRA (run main, praj, final step; merged with safe_merge), pinned DFlash drafter, strict rule (lossless)",
+    "compare_with": ["strict", "hook-strict"]
+  }
+]

@@ -1,0 +1,606 @@
+{
+ "rater": "Claude (Opus 5.5), one pass, 30 Nov 2026 01:40 IST; rule = the judge prompt in scripts/meaning_judge.py (a renamed variable or name counts as different)",
+ "sample": "seed 1: 60 rows of tier 3 (gap 4-8 nats), then 40 rows of tiers 0-2",
+ "rows": [
+  {
+   "prompt_id": "gsm8k:train:5183",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:2751",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:counting_and_probability:206",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:4500",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:913",
+   "cid": 10,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:845",
+   "cid": 21,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:880",
+   "cid": 6,
+   "label": "different",
+   "rename": true
+  },
+  {
+   "prompt_id": "mbpp-official:train:660",
+   "cid": 24,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:7219",
+   "cid": 1,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:3757",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:900",
+   "cid": 6,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1817",
+   "cid": 6,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:674",
+   "cid": 9,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:820",
+   "cid": 7,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1050",
+   "cid": 5,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:838",
+   "cid": 29,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:counting_and_probability:703",
+   "cid": 26,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:algebra:102",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:4002",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:number_theory:541",
+   "cid": 11,
+   "label": "different",
+   "rename": true
+  },
+  {
+   "prompt_id": "gsm8k:train:1864",
+   "cid": 7,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1663",
+   "cid": 0,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1765",
+   "cid": 3,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1319",
+   "cid": 0,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:663",
+   "cid": 9,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:74",
+   "cid": 17,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:761",
+   "cid": 13,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1820",
+   "cid": 24,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:962",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:790",
+   "cid": 1,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:830",
+   "cid": 0,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:913",
+   "cid": 12,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:algebra:1239",
+   "cid": 3,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:prealgebra:500",
+   "cid": 63,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:algebra:1103",
+   "cid": 22,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:7467",
+   "cid": 17,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:860",
+   "cid": 8,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:289",
+   "cid": 8,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1642",
+   "cid": 7,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:712",
+   "cid": 17,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:396",
+   "cid": 3,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:6450",
+   "cid": 3,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:573",
+   "cid": 10,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:4612",
+   "cid": 10,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:prealgebra:1192",
+   "cid": 7,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:919",
+   "cid": 2,
+   "label": "different",
+   "rename": true
+  },
+  {
+   "prompt_id": "mbpp-official:train:929",
+   "cid": 0,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:6596",
+   "cid": 5,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:860",
+   "cid": 25,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:1151",
+   "cid": 9,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:916",
+   "cid": 9,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:925",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:680",
+   "cid": 3,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1989",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:891",
+   "cid": 1,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:algebra:407",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:697",
+   "cid": 6,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:711",
+   "cid": 18,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:6192",
+   "cid": 1,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:634",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:262",
+   "cid": 6,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:888",
+   "cid": 21,
+   "label": "different",
+   "rename": true
+  },
+  {
+   "prompt_id": "mbpp-official:train:601",
+   "cid": 11,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:706",
+   "cid": 8,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:prealgebra:677",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:669",
+   "cid": 1,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:7197",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:2336",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:algebra:192",
+   "cid": 8,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:prealgebra:491",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:geometry:215",
+   "cid": 45,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:2663",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:709",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:3535",
+   "cid": 9,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:geometry:430",
+   "cid": 11,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:849",
+   "cid": 13,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:788",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:7129",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:counting_and_probability:481",
+   "cid": 9,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:663",
+   "cid": 19,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1420",
+   "cid": 10,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:algebra:822",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1669",
+   "cid": 17,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:6148",
+   "cid": 1,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:601",
+   "cid": 18,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:856",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:number_theory:605",
+   "cid": 14,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:number_theory:233",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:877",
+   "cid": 1,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:790",
+   "cid": 3,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:prealgebra:158",
+   "cid": 0,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:3707",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:3699",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:counting_and_probability:79",
+   "cid": 2,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:4790",
+   "cid": 4,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:1153",
+   "cid": 12,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:701",
+   "cid": 7,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "gsm8k:train:418",
+   "cid": 6,
+   "label": "different",
+   "rename": false
+  },
+  {
+   "prompt_id": "math:train:intermediate_algebra:1162",
+   "cid": 45,
+   "label": "same",
+   "rename": false
+  },
+  {
+   "prompt_id": "mbpp-official:train:921",
+   "cid": 1,
+   "label": "same",
+   "rename": false
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[2026-12-02 14:44:02 IST] draft-start-v1 oracle: set main, table /home/vipen/Documents/viplol/data/target-drift/draft-start-v1/table-main.npz
+[2026-12-02 14:44:02 IST] 64 texts, block 16, sum N 23384
+[2026-12-02 14:44:05 IST] pilot: oracle_retained_small speed factor 1.048 [1.041, 1.054]
+[2026-12-02 14:44:05 IST] pilot: oracle_restart_full speed factor 1.037 [1.029, 1.046]
+[2026-12-02 14:44:05 IST] pilot: fixed_d1 speed factor 0.745 [0.735, 0.757]
+[2026-12-02 14:44:05 IST] wrote /home/vipen/Documents/viplol/target-drift/results/draft-start-v1/oracle-main.json and /home/vipen/Documents/viplol/target-drift/results/draft-start-v1/oracle-main.md

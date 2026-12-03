@@ -1,0 +1,13 @@
+[2026-12-02 14:38:15 IST] generate smoke: 8 prompts, 0 done, 8 to do, ar_check=True
+[2026-12-02 14:38:15 IST] hashing checkpoint files (cached by path, size and mtime)
+[2026-12-02 14:38:16 IST] loading target and drafter (vd_v1_fullset.load_models)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 93.00it/s]
+[2026-12-02 14:38:28 IST] [1/8] math:train:algebra:1470 (math) P=78 L=237 rounds=23 tok/round=10.35 eos 1.2s ar_equal=True first_div=None
+[2026-12-02 14:38:42 IST] [2/8] math:train:number_theory:312 (math) P=45 L=455 rounds=61 tok/round=7.48 eos 2.2s ar_equal=True first_div=None
+[2026-12-02 14:38:56 IST] [3/8] gsm8k:train:1671 (gsm8k) P=109 L=427 rounds=72 tok/round=5.94 eos 2.5s ar_equal=False first_div=190
+[2026-12-02 14:39:03 IST] [4/8] mbpp-official:train:947 (mbpp) P=25 L=208 rounds=32 tok/round=6.53 eos 1.2s ar_equal=False first_div=164
+[2026-12-02 14:39:12 IST] [5/8] mbpp-official:train:917 (mbpp) P=30 L=272 rounds=53 tok/round=5.15 eos 1.9s ar_equal=False first_div=115
+[2026-12-02 14:39:21 IST] [6/8] mbpp-official:train:894 (mbpp) P=26 L=261 rounds=59 tok/round=4.44 eos 2.1s ar_equal=True first_div=None
+[2026-12-02 14:39:23 IST] [7/8] nemotron-chat:28d63cb0-8b76-491d-a111-d9462dfbd4da (chat) P=17 L=57 rounds=20 tok/round=2.90 eos 0.7s ar_equal=True first_div=None
+[2026-12-02 14:39:42 IST] [8/8] nemotron-chat:07d77735-e2de-4e2f-ad1b-eca7580d652d (chat) P=29 L=512 rounds=161 tok/round=3.20 cap 5.6s ar_equal=False first_div=16
+[2026-12-02 14:39:42 IST] done: 8/8 records in /home/vipen/Documents/viplol/data/target-drift/draft-start-v1/responses-smoke.jsonl

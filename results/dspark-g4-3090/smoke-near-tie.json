@@ -1,0 +1,243 @@
+{
+  "time": "2026-11-28 15:45:25 IST",
+  "run": "results/dspark-g4-3090-fullset-smoke/dspark-base-strict",
+  "reference": "results/vd-v1-3090-fullset/strict",
+  "limit": 2,
+  "max_margin": 1.0,
+  "dtype": "float32",
+  "device": "cpu",
+  "compared": 8,
+  "identical": 1,
+  "differ": 7,
+  "near_tie": 7,
+  "problems": 0,
+  "missing": [],
+  "max_margin_seen": 0.44564056396484375,
+  "cases": [
+    {
+      "dataset": "gsm8k",
+      "index": 1,
+      "tokens_ours": 150,
+      "tokens_reference": 173,
+      "first_difference": 53,
+      "kind": "near-tie",
+      "margin": 0.16586685180664062,
+      "logit_a": 32.40911102294922,
+      "logit_b": 32.24324417114258,
+      "top": [
+        [
+          785,
+          32.40911102294922,
+          "The"
+        ],
+        [
+          12,
+          32.24324417114258,
+          "-"
+        ],
+        [
+          1654,
+          31.264677047729492,
+          "We"
+        ]
+      ],
+      "token_ours": 785,
+      "token_reference": 12,
+      "text_ours": "The",
+      "text_reference": "-"
+    },
+    {
+      "dataset": "math500",
+      "index": 0,
+      "tokens_ours": 376,
+      "tokens_reference": 370,
+      "first_difference": 268,
+      "kind": "near-tie",
+      "margin": 0.10330581665039062,
+      "logit_a": 33.89865493774414,
+      "logit_b": 34.00196075439453,
+      "top": [
+        [
+          97219,
+          34.00196075439453,
+          "**,"
+        ],
+        [
+          334,
+          33.89865493774414,
+          "**"
+        ],
+        [
+          320,
+          26.561012268066406,
+          " ("
+        ]
+      ],
+      "token_ours": 334,
+      "token_reference": 97219,
+      "text_ours": "**",
+      "text_reference": "**,"
+    },
+    {
+      "dataset": "math500",
+      "index": 1,
+      "tokens_ours": 773,
+      "tokens_reference": 664,
+      "first_difference": 59,
+      "kind": "near-tie",
+      "margin": 0.169677734375,
+      "logit_a": 32.948272705078125,
+      "logit_b": 33.117950439453125,
+      "top": [
+        [
+          1447,
+          33.117950439453125,
+          ":\n\n"
+        ],
+        [
+          279,
+          32.948272705078125,
+          " the"
+        ],
+        [
+          323,
+          29.058692932128906,
+          " and"
+        ]
+      ],
+      "token_ours": 279,
+      "token_reference": 1447,
+      "text_ours": " the",
+      "text_reference": ":\n\n"
+    },
+    {
+      "dataset": "humaneval",
+      "index": 0,
+      "tokens_ours": 389,
+      "tokens_reference": 446,
+      "first_difference": 97,
+      "kind": "near-tie",
+      "margin": 0.21178817749023438,
+      "logit_a": 40.49589157104492,
+      "logit_b": 40.707679748535156,
+      "top": [
+        [
+          624,
+          40.707679748535156,
+          ".\n"
+        ],
+        [
+          382,
+          40.49589157104492,
+          ".\n\n"
+        ],
+        [
+          13,
+          34.30830383300781,
+          "."
+        ]
+      ],
+      "token_ours": 382,
+      "token_reference": 624,
+      "text_ours": ".\n\n",
+      "text_reference": ".\n"
+    },
+    {
+      "dataset": "humaneval",
+      "index": 1,
+      "tokens_ours": 422,
+      "tokens_reference": 387,
+      "first_difference": 221,
+      "kind": "near-tie",
+      "margin": 0.031566619873046875,
+      "logit_a": 40.10660934448242,
+      "logit_b": 40.13817596435547,
+      "top": [
+        [
+          198,
+          40.13817596435547,
+          "\n"
+        ],
+        [
+          271,
+          40.10660934448242,
+          "\n\n"
+        ],
+        [
+          1406,
+          37.941226959228516,
+          "\n\n\n"
+        ]
+      ],
+      "token_ours": 271,
+      "token_reference": 198,
+      "text_ours": "\n\n",
+      "text_reference": "\n"
+    },
+    {
+      "dataset": "mbpp",
+      "index": 0,
+      "tokens_ours": 276,
+      "tokens_reference": 277,
+      "first_difference": 119,
+      "kind": "near-tie",
+      "margin": 0.093597412109375,
+      "logit_a": 42.804107666015625,
+      "logit_b": 42.897705078125,
+      "top": [
+        [
+          320,
+          42.897705078125,
+          " ("
+        ],
+        [
+          28308,
+          42.804107666015625,
+          " inclusive"
+        ],
+        [
+          11,
+          38.17637634277344,
+          ","
+        ]
+      ],
+      "token_ours": 28308,
+      "token_reference": 320,
+      "text_ours": " inclusive",
+      "text_reference": " ("
+    },
+    {
+      "dataset": "mbpp",
+      "index": 1,
+      "tokens_ours": 228,
+      "tokens_reference": 321,
+      "first_difference": 39,
+      "kind": "near-tie",
+      "margin": 0.44564056396484375,
+      "logit_a": 38.75305938720703,
+      "logit_b": 39.198699951171875,
+      "top": [
+        [
+          3190,
+          39.198699951171875,
+          " \"\"\"\n"
+        ],
+        [
+          671,
+          38.75305938720703,
+          " #"
+        ],
+        [
+          4210,
+          28.688962936401367,
+          " \"\"\""
+        ]
+      ],
+      "token_ours": 671,
+      "token_reference": 3190,
+      "text_ours": " #",
+      "text_reference": " \"\"\"\n"
+    }
+  ],
+  "ok": true
+}

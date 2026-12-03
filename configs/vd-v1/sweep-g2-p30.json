@@ -1,0 +1,1 @@
+{"enabled": true, "max_gap": 2.0, "per_block": 16, "k_min": 0, "theta": 0.0, "budget_rate": 0.3, "budget_base": 2, "loop_guard": 8, "name": "sweep-g2-p30"}

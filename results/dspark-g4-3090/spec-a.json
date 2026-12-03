@@ -1,0 +1,30 @@
+[
+  {
+    "name": "dspark-base",
+    "rule": "strict",
+    "drafter_kind": "dspark",
+    "drafter": null,
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-28: pinned Qwen3-4B, official DSpark drafter (dspark_qwen3_4b_block7, embedding and lm_head shared with the target), strict rule (lossless), plain DSpark loop, verify block 8",
+    "compare_with": ["strict"]
+  },
+  {
+    "name": "dspark-w3",
+    "rule": "strict",
+    "drafter_kind": "dspark",
+    "drafter": null,
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": "/home/vipen/Documents/viplol/models/target-drift/dspark-g4-sft/w3",
+    "target_checkpoint": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-28: Qwen3-4B + dspark-g4-sft W3 LoRA (drafter-only token weight 3; safe_merge), official DSpark drafter shared with that target, strict rule (lossless), plain DSpark loop, verify block 8",
+    "compare_with": ["dspark-base", "strict"]
+  }
+]

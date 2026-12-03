@@ -1,0 +1,1 @@
+{"enabled": true, "max_gap": 1000.0, "per_block": 16, "k_min": 0, "theta": 0.0, "budget_rate": 0.2, "budget_base": 2, "loop_guard": 8, "name": "ladder-p20"}

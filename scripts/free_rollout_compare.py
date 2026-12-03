@@ -35,6 +35,8 @@ from pathlib import Path
 import torch
 from transformers import AutoModel, DynamicCache
 
+from dspark_model import load_dspark_shared  # moved to dspark_model.py on 2026-11-23 (same code)
+
 REQUEST = ('user 2026-11-21: dspark vs dflash free rollouts on a couple of samples for a slide; then '
            '"run the rollout on praj, and copy the data" (256 pilot train prompts)')
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -64,38 +66,6 @@ def loop_stats(ids, window=512, n=32, threshold=0.5):
             break
         seen[key] = i
     return dict(distinct_32gram_ratio=round(ratio, 4), loop=ratio < threshold, first_repeat_16gram=first)
-
-
-def load_dspark_shared(path, target, device='cuda:0'):
-    """load_dspark, but embed_tokens and lm_head use the target's tensors (saves 1.55 GB on a shared GPU).
-
-    The DSpark checkpoint stores both as copies of the Qwen3-4B tied embedding; this is checked bit for bit
-    before sharing (on 2026-11-21 both were equal). The state is read on the CPU, so the GPU holds one copy only.
-    """
-    from pathlib import Path
-    from safetensors.torch import load_file
-    from dspark_model import DSparkDraft, dspark_config, Qwen3RotaryEmbedding
-    config = dspark_config(path)
-    config._attn_implementation = 'sdpa'
-    state = load_file(str(Path(path) / 'model.safetensors'), device='cpu')
-    shared = target.model.embed_tokens.weight
-    assert target.lm_head.weight.data_ptr() == shared.data_ptr(), 'target embeddings are not tied'
-    reference = shared.detach().cpu()
-    for key in ('embed_tokens.weight', 'lm_head.weight'):
-        assert torch.equal(state.pop(key), reference), f'{key} differs from the target embedding'
-    del reference
-    with torch.device('meta'):
-        model = DSparkDraft(config)
-    embed, head = model.embed_tokens, model.lm_head
-    model.embed_tokens, model.lm_head = torch.nn.Identity(), torch.nn.Identity()
-    model = model.to_empty(device=device)
-    missing, unexpected = model.load_state_dict(state, strict=False)
-    assert not missing and not unexpected, (missing, unexpected)
-    model = model.to(torch.bfloat16)
-    del embed, head
-    model.embed_tokens, model.lm_head = target.model.embed_tokens, target.lm_head
-    model.rotary_emb = Qwen3RotaryEmbedding(config, device=device)
-    return model.eval().requires_grad_(False)
 
 
 @torch.inference_mode()

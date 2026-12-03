@@ -153,11 +153,16 @@ class DSparkDraft(nn.Module):
             hidden = layer(hidden, context, pe, past_key_values)
         return self.norm(hidden)
 
-    def propose(self, context_features, current_token, start, position_ids, past_key_values):
-        """Greedy draft block. Returns (draft_ids [1, block_size], confidence [block_size] or None).
+    def propose(self, context_features, current_token, start, position_ids, past_key_values, temperature=0.0,
+                generator=None):
+        """Draft block. Returns (draft_ids [1, block_size], confidence [block_size] or None).
 
         context_features: target features for positions not yet in the draft cache
         (cache length .. start). The cache is cropped back to `start` after the call.
+        temperature 0 (default): greedy, the argmax at each step (the code path before 2026-11-24, unchanged).
+        temperature T > 0 (2026-11-24, docs/dspark-ladder-plan-2026-11-24.md): each step samples one token from
+        softmax((logits + Markov bias(previous token)) / T) with torch.multinomial(generator=generator). The next
+        step's Markov bias uses the sampled token.
         """
         bs = self.block_size
         block = torch.full((1, bs), self.mask_token_id, dtype=torch.long, device=current_token.device)
@@ -168,9 +173,16 @@ class DSparkDraft(nn.Module):
         base = self.lm_head(hidden[:, :bs])
         prev = block[:, 0]
         drafts = []
-        for i in range(bs):
-            prev = (base[:, i] + self.markov_head.bias(prev)).argmax(-1)
-            drafts.append(prev)
+        if temperature > 0:
+            for i in range(bs):
+                step = (base[:, i] + self.markov_head.bias(prev)).float() / float(temperature)
+                probs = torch.softmax(step, -1)
+                prev = torch.multinomial(probs, 1, generator=generator)[:, 0]
+                drafts.append(prev)
+        else:
+            for i in range(bs):
+                prev = (base[:, i] + self.markov_head.bias(prev)).argmax(-1)
+                drafts.append(prev)
         drafts = torch.stack(drafts, 1)
         confidence = None
         if self.confidence_head is not None:
@@ -212,5 +224,35 @@ def load_dspark(path, device='cuda', dtype=torch.bfloat16, attn='sdpa'):
     model = model.to(dtype)
     # rotary inv_freq is a non-persistent buffer: rebuild it on the real device
     # after the dtype cast so it stays float32 (as from_pretrained keeps it).
+    model.rotary_emb = Qwen3RotaryEmbedding(config, device=device)
+    return model.eval().requires_grad_(False)
+
+
+def load_dspark_shared(path, target, device='cuda:0'):
+    """load_dspark, but embed_tokens and lm_head use the target's tensors (saves 1.55 GB on a shared GPU).
+
+    The DSpark checkpoint stores both as copies of the Qwen3-4B tied embedding; this is checked bit for bit
+    before sharing (on 2026-11-21 both were equal). The state is read on the CPU, so the GPU holds one copy only.
+    """
+    from safetensors.torch import load_file
+    config = dspark_config(path)
+    config._attn_implementation = 'sdpa'
+    state = load_file(str(Path(path) / 'model.safetensors'), device='cpu')
+    shared = target.model.embed_tokens.weight
+    assert target.lm_head.weight.data_ptr() == shared.data_ptr(), 'target embeddings are not tied'
+    reference = shared.detach().cpu()
+    for key in ('embed_tokens.weight', 'lm_head.weight'):
+        assert torch.equal(state.pop(key), reference), f'{key} differs from the target embedding'
+    del reference
+    with torch.device('meta'):
+        model = DSparkDraft(config)
+    embed, head = model.embed_tokens, model.lm_head
+    model.embed_tokens, model.lm_head = torch.nn.Identity(), torch.nn.Identity()
+    model = model.to_empty(device=device)
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    assert not missing and not unexpected, (missing, unexpected)
+    model = model.to(torch.bfloat16)
+    del embed, head
+    model.embed_tokens, model.lm_head = target.model.embed_tokens, target.lm_head
     model.rotary_emb = Qwen3RotaryEmbedding(config, device=device)
     return model.eval().requires_grad_(False)

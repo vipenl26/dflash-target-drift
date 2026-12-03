@@ -44,6 +44,25 @@ Overnight 2026-10-29 options (all optional; without them the run is as before):
                           overrides), so different models can share one --output-dir. With labels,
                           --identity-arms names rules: the label folder is compared with
                           <identity-dir>/<rule>.
+
+DSpark drafter (2026-11-28, results/dspark-g4-3090; all optional, without them the run is as before):
+--drafter-kind dspark     the official DSpark drafter (deepseek-ai/dspark_qwen3_4b_block7) in place of the DFlash
+                          drafter. The script loads the target (with --target-adapter merged as before), then the
+                          DSpark drafter with the embedding and lm_head of that target
+                          (dspark_model.load_dspark_shared; checked bit for bit). The decoder is
+                          dspark_speculation.dspark_generate (the official DFlash loop with DSpark proposals; the
+                          same hook and record contract). A round verifies the current token + 7 drafts, so the
+                          block size is 8. --drafter-checkpoint names the DSpark directory (default: the official
+                          checkpoint, configs/model-sources.json 'dspark_qwen3_4b_block7'). The manifest records
+                          settings.drafter_kind 'dspark', settings.block_size 8, models.drafter (the DSpark repo and
+                          revision) and dspark_drafter (path, sha256 of model.safetensors, source). A resume with
+                          the other drafter kind thus stops (ManifestMismatch). --drafter-kind dflash (the default)
+                          writes the same manifest as before (no new key).
+--identity-max-mismatches N  the identity check (--identity-dir) accepts up to N outputs that differ (default 0, as
+                          before). A missing output still stops. For the DSpark smoke against the DFlash records:
+                          the verify width differs (8 against 16), thus the BF16 rounding differs, and long greedy
+                          outputs can differ at a near-tie of the two best target tokens (28 Nov smoke: 7 of 8
+                          differ, all near-ties; scripts/dspark_near_tie_check.py checks this).
 """
 import common
 import argparse
@@ -86,6 +105,36 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 # Manifest keys of the overnight options (absent in older manifests, so older runs still resume).
 MANIFEST_KEYS = MANIFEST_KEYS + ('arm_labels', 'target_override', 'drafter_override')
+# DSpark drafter (2026-11-28): present only with --drafter-kind dspark, so DFlash manifests stay as before.
+MANIFEST_KEYS = MANIFEST_KEYS + ('dspark_drafter',)
+DRAFTER_KINDS = ('dflash', 'dspark')
+DSPARK_SOURCE = 'dspark_qwen3_4b_block7'  # configs/model-sources.json key of the official DSpark checkpoint
+DSPARK_DRAFTS = 7  # drafts per round of the released checkpoint
+DSPARK_BLOCK_SIZE = DSPARK_DRAFTS + 1  # verify block: the current token + 7 drafts
+DSPARK_DECODER = 'dspark_speculation.dspark_generate (official DFlash loop, DSpark proposals, + admission hook)'
+DSPARK_SHARED = 'embed_tokens and lm_head of the target (dspark_model.load_dspark_shared, checked bit for bit)'
+
+
+def dspark_default_dir():
+    """The local directory of the official DSpark checkpoint."""
+    return common.model_source(DSPARK_SOURCE)['local_dir']
+
+
+def drafter_kind_of(a):
+    return getattr(a, 'drafter_kind', None) or 'dflash'
+
+
+def block_size_of(a):
+    """The verify block size of the run: 16 for DFlash (as before), 8 for DSpark."""
+    return DSPARK_BLOCK_SIZE if drafter_kind_of(a) == 'dspark' else BLOCK_SIZE
+
+
+def dspark_identity(path):
+    """The manifest record of a DSpark drafter directory: path, sha256 of model.safetensors, the official source."""
+    source = common.model_source(DSPARK_SOURCE)
+    return dict(kind='dspark', decoder=DSPARK_DECODER, drafts_per_round=DSPARK_DRAFTS, block_size=DSPARK_BLOCK_SIZE,
+                shared=DSPARK_SHARED, **dir_identity(path, ('model.safetensors',)),
+                source=dict(repo_id=source['repo_id'], revision=source['revision']))
 
 
 class ManifestMismatch(RuntimeError):
@@ -233,6 +282,11 @@ def identity_check(output_dir, identity_dir, arms, prompts, reference_arms=None)
                 first = next((i for i, (x, y) in enumerate(zip(a[1], b[1])) if x != y), min(len(a[1]), len(b[1])))
                 out['mismatches'].append([arm, dataset, p['index'], first, len(a[1]), len(b[1])])
     return out
+
+
+def identity_passes(res, max_mismatches=0):
+    """identity_check result is good: something compared, no output missing, at most max_mismatches outputs differ."""
+    return res['compared'] > 0 and not res['missing'] and len(res['mismatches']) <= max_mismatches
 
 
 def load_turns(name):
@@ -474,7 +528,9 @@ def model_overrides(a):
             target['adapter_config'] = json.loads(cfg.read_text())
     elif a.target_checkpoint:
         target = dict(kind='full-checkpoint', **dir_identity(a.target_checkpoint, ('*.safetensors',)))
-    if a.drafter_checkpoint:
+    # With --drafter-kind dspark, --drafter-checkpoint names the DSpark directory; build_manifest records it as
+    # dspark_drafter (not as a DFlash drafter override).
+    if a.drafter_checkpoint and drafter_kind_of(a) == 'dflash':
         drafter = dict(kind='drafter-checkpoint', **dir_identity(a.drafter_checkpoint, ('model.safetensors',)))
     return target, drafter
 
@@ -482,16 +538,22 @@ def model_overrides(a):
 def build_manifest(a, arms, sets, stop_token_ids, vendor_revision, judges_info=None):
     from importlib.metadata import version
     label_rules = dict(zip(a.arm_labels, a.arms)) if getattr(a, 'arm_labels', None) else {}
-    sources = {role: common.model_source(name) for role, name in (('target', 'Qwen3-4B'), ('drafter', 'Qwen3-4B-DFlash-b16'))}
+    dspark = drafter_kind_of(a) == 'dspark'
+    drafter_name = DSPARK_SOURCE if dspark else 'Qwen3-4B-DFlash-b16'
+    sources = {role: common.model_source(name) for role, name in (('target', 'Qwen3-4B'), ('drafter', drafter_name))}
     settings = dict(datasets=list(a.datasets), arms=list(a.arms), max_new_tokens=a.max_new_tokens,
-                    num_shards=a.num_shards, limit=a.limit, block_size=BLOCK_SIZE, temperature=0.0,
+                    num_shards=a.num_shards, limit=a.limit, block_size=block_size_of(a), temperature=0.0,
                     enable_thinking=False, stop_token_ids=list(stop_token_ids), attention_implementation=ATTENTION,
                     dtype='bfloat16', order='prompt-major', shard_rule='index % num_shards',
                     prompts='all cache lines, first turn, no shuffle')
     extra = {}
+    if dspark:  # only for DSpark, so a DFlash manifest stays as before
+        settings['drafter_kind'] = 'dspark'
+        extra['dspark_drafter'] = dspark_identity(a.drafter_checkpoint or dspark_default_dir())
+        sources['drafter'] = dict(sources['drafter'], local_dir=extra['dspark_drafter']['path'])
     if judges_info:  # only with a judge arm, so a manifest without judges stays as before
         settings['token_class'] = TOKEN_CLASS
-        extra = dict(judges=judges_info)
+        extra['judges'] = judges_info
     # Overnight options: only present when used, so a default manifest stays as before.
     if getattr(a, 'arm_labels', None):
         settings['arm_labels'] = list(a.arm_labels)
@@ -530,8 +592,19 @@ def load_models(target_adapter=None, target_checkpoint=None, drafter_checkpoint=
     target_checkpoint: a full target directory instead of the pinned target. drafter_checkpoint: a drafter
     directory instead of the pinned drafter. All None: the pinned models (as before).
     """
-    from transformers import AutoModelForCausalLM
     from dflash.model import DFlashDraftModel
+    target = load_target(target_adapter, target_checkpoint)
+    drafter = DFlashDraftModel.from_pretrained(str(drafter_checkpoint or common.DRAFT), attn_implementation=ATTENTION,
+                                               dtype=torch.bfloat16).to(torch.device('cuda:0')).eval()
+    if drafter.block_size != BLOCK_SIZE:
+        raise RuntimeError(f'Drafter block size {drafter.block_size}, expected {BLOCK_SIZE}')
+    return target, drafter
+
+
+def load_target(target_adapter=None, target_checkpoint=None):
+    """The target of load_models, without a drafter (2026-11-28: split out of load_models, same steps: seeds,
+    cuDNN flags, bfloat16, cuda:0, sdpa, LoRA merged with safe_merge)."""
+    from transformers import AutoModelForCausalLM
     random.seed(0)
     np.random.seed(0)
     torch.manual_seed(0)
@@ -550,10 +623,18 @@ def load_models(target_adapter=None, target_checkpoint=None, drafter_checkpoint=
         target = adapted.merge_and_unload(safe_merge=True).eval()
         if any('.lora_' in n for n, _ in target.named_parameters()):
             raise RuntimeError('LoRA layers remain after the merge')
-    drafter = DFlashDraftModel.from_pretrained(str(drafter_checkpoint or common.DRAFT), attn_implementation=ATTENTION,
-                                               dtype=torch.bfloat16).to(device).eval()
-    if drafter.block_size != BLOCK_SIZE:
-        raise RuntimeError(f'Drafter block size {drafter.block_size}, expected {BLOCK_SIZE}')
+    return target
+
+
+def load_dspark_models(target_adapter=None, target_checkpoint=None, dspark_dir=None):
+    """The target as load_models loads it (LoRA merged with safe_merge), then the DSpark drafter with the embedding
+    and lm_head of that target (dspark_model.load_dspark_shared, checked bit for bit). dspark_dir None: the official
+    checkpoint (dspark_default_dir)."""
+    from dspark_model import load_dspark_shared
+    target = load_target(target_adapter, target_checkpoint)
+    drafter = load_dspark_shared(str(dspark_dir or dspark_default_dir()), target, device='cuda:0')
+    if drafter.block_size != DSPARK_DRAFTS:
+        raise RuntimeError(f'DSpark block size {drafter.block_size}, expected {DSPARK_DRAFTS}')
     return target, drafter
 
 
@@ -576,6 +657,11 @@ def parse_args(argv=None):
     p.add_argument('--drafter-checkpoint', help='Drafter directory (config.json, model.safetensors) instead of the '
                                                 'pinned drafter')
     p.add_argument('--arm-labels', nargs='+', help='Output arm folder name for each --arms entry (same order)')
+    p.add_argument('--drafter-kind', choices=DRAFTER_KINDS, default='dflash',
+                   help='dflash (default, as before) or dspark (the DSpark drafter, block 8; --drafter-checkpoint is '
+                        'then the DSpark directory, default the official checkpoint)')
+    p.add_argument('--identity-max-mismatches', type=int, default=0,
+                   help='--identity-dir: accept up to N outputs that differ (default 0)')
     a = p.parse_args(argv)
     if a.max_new_tokens < 1 or (a.limit is not None and a.limit < 1):
         p.error('--max-new-tokens and --limit must be positive')
@@ -586,6 +672,8 @@ def parse_args(argv=None):
             p.error(f'{name} has a repeated name')
     if bool(a.identity_dir) != bool(a.identity_arms):
         p.error('--identity-dir and --identity-arms go together')
+    if a.identity_max_mismatches < 0:
+        p.error('--identity-max-mismatches must be 0 or more')
     if any(x not in a.arms for x in a.identity_arms):
         p.error('--identity-arms must be in --arms')
     if a.identity_dir and Path(a.identity_dir).resolve() == Path(a.output_dir).resolve():
@@ -599,6 +687,9 @@ def parse_args(argv=None):
     if a.drafter_checkpoint and not all((Path(a.drafter_checkpoint) / f).is_file()
                                         for f in ('config.json', 'model.safetensors')):
         p.error(f'drafter checkpoint files missing in {a.drafter_checkpoint} (config.json, model.safetensors)')
+    if a.drafter_kind == 'dspark' and not a.drafter_checkpoint and not all(
+            (Path(dspark_default_dir()) / f).is_file() for f in ('config.json', 'model.safetensors')):
+        p.error(f'DSpark checkpoint files missing in {dspark_default_dir()} (config.json, model.safetensors)')
     if a.arm_labels is not None:
         if len(a.arm_labels) != len(a.arms) or len(set(a.arm_labels)) != len(a.arm_labels):
             p.error('--arm-labels needs one distinct label per --arms entry')
@@ -624,8 +715,10 @@ def main(argv=None):
     tokenizer = AutoTokenizer.from_pretrained(str(common.BASE))
     stop_token_ids = [tokenizer.eos_token_id]
     token_class = ADM.token_class_fn(tokenizer) if judges_info else None
-    log(f'vd-v1 full set | vendor {vendor_revision} | max_new_tokens {a.max_new_tokens} | block {BLOCK_SIZE} | '
-        f'stop ids {stop_token_ids} | shard {a.shard}/{a.num_shards} | limit {a.limit} | output {output}')
+    block_size = block_size_of(a)
+    log(f'vd-v1 full set | vendor {vendor_revision} | max_new_tokens {a.max_new_tokens} | block {block_size} | '
+        f'stop ids {stop_token_ids} | shard {a.shard}/{a.num_shards} | limit {a.limit} | output {output}'
+        + (f' | drafter DSpark {a.drafter_checkpoint or dspark_default_dir()}' if a.drafter_kind == 'dspark' else ''))
     if a.target_adapter or a.target_checkpoint or a.drafter_checkpoint or rules:
         log(f'overrides: target adapter {a.target_adapter} | target checkpoint {a.target_checkpoint} | drafter '
             f'{a.drafter_checkpoint} | arm labels {rules}')
@@ -680,11 +773,18 @@ def main(argv=None):
     else:
         ensure_manifest(output / 'manifest.json', manifest)
     log(f'GPU {torch.cuda.get_device_name(0)}; loading models')
-    target, drafter = load_models(a.target_adapter, a.target_checkpoint, a.drafter_checkpoint)
+    generate = None  # run_loop default: admission.generate_with_admission (DFlash)
+    if a.drafter_kind == 'dspark':
+        from dspark_speculation import dspark_generate as generate
+        target, drafter = load_dspark_models(a.target_adapter, a.target_checkpoint, a.drafter_checkpoint)
+        log(f'DSpark drafter loaded: {drafter.block_size} drafts per round, verify block {block_size}, embedding and '
+            'lm_head shared with the target')
+    else:
+        target, drafter = load_models(a.target_adapter, a.target_checkpoint, a.drafter_checkpoint)
     log(f'models loaded; allocated {torch.cuda.memory_allocated() / 2**30:.2f} GiB')
     written = run_loop(target, drafter, prompts, arms, output, max_new_tokens=a.max_new_tokens,
                        stop_token_ids=stop_token_ids, shard=a.shard, num_shards=a.num_shards, judges=judges,
-                       token_class=token_class, rules=rules)
+                       token_class=token_class, rules=rules, block_size=block_size, generate=generate)
     log(f'shard {a.shard}/{a.num_shards} complete: {sum(written.values())} lines written by this start; '
         f'peak allocated {torch.cuda.max_memory_allocated() / 2**30:.2f} GiB')
     if a.identity_arms:
@@ -694,8 +794,9 @@ def main(argv=None):
         else:
             res = identity_check(output, common.ROOT / a.identity_dir, a.identity_arms, mine)
         log(f"identity against {a.identity_dir} ({', '.join(a.identity_arms)}): {res['equal']}/{res['compared']} "
-            f"outputs equal | missing {len(res['missing'])} | mismatches {res['mismatches'][:10]}")
-        if res['mismatches'] or res['missing'] or res['compared'] == 0:
+            f"outputs equal | missing {len(res['missing'])} | mismatches {res['mismatches'][:10]}"
+            + (f" | allowed mismatches {a.identity_max_mismatches}" if a.identity_max_mismatches else ''))
+        if not identity_passes(res, a.identity_max_mismatches):
             log('STOP: the outputs differ from the earlier run (or nothing was compared); the numerics or the '
                 'setup changed')
             sys.exit(EXIT_IDENTITY)

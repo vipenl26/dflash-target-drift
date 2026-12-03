@@ -1,0 +1,260 @@
+{
+ "made": "2026-11-24 22:32:50 IST",
+ "seed": 20261124,
+ "prompts": [
+  "nemotron-chat:66518194-e693-4aa5-9e01-f7557e152683",
+  "nemotron-chat:949fa8b8-7639-4fc0-b3c7-c38d39711d51",
+  "nemotron-chat:a88383ec-b436-4ee1-8664-2ac6fa46d0eb",
+  "nemotron-stem:3aeb67fd-7284-43f9-9ec9-6b6d7d7efc50",
+  "nemotron-stem:0090ce96-b3c2-45d9-aa61-a19265f1960e",
+  "nemotron-math:8d2f4643-51ed-4f0f-9240-3f56653ede73",
+  "nemotron-math:d4e735f3-9c97-4e2f-b515-2dd72560a78f",
+  "nemotron-code:bff201f2-2488-4c0e-88aa-c0c07e65a498",
+  "nemotron-code:bbf00286-0764-4e14-9d38-ad0d1a5ae488",
+  "mbpp:train:54",
+  "gsm8k:train:7434",
+  "alpaca:train:51189"
+ ],
+ "key": {
+  "g001": {
+   "arm": "G8-10",
+   "id": "nemotron-stem:0090ce96-b3c2-45d9-aa61-a19265f1960e"
+  },
+  "g002": {
+   "arm": "G4-10",
+   "id": "nemotron-code:bbf00286-0764-4e14-9d38-ad0d1a5ae488"
+  },
+  "g003": {
+   "arm": "G8-20",
+   "id": "nemotron-math:d4e735f3-9c97-4e2f-b515-2dd72560a78f"
+  },
+  "g004": {
+   "arm": "G4-20",
+   "id": "nemotron-math:d4e735f3-9c97-4e2f-b515-2dd72560a78f"
+  },
+  "g005": {
+   "arm": "G4-20",
+   "id": "nemotron-code:bff201f2-2488-4c0e-88aa-c0c07e65a498"
+  },
+  "g006": {
+   "arm": "G8-20",
+   "id": "nemotron-chat:66518194-e693-4aa5-9e01-f7557e152683"
+  },
+  "g007": {
+   "arm": "G4-10",
+   "id": "alpaca:train:51189"
+  },
+  "g008": {
+   "arm": "G8-20",
+   "id": "nemotron-chat:949fa8b8-7639-4fc0-b3c7-c38d39711d51"
+  },
+  "g009": {
+   "arm": "G4-10",
+   "id": "nemotron-stem:3aeb67fd-7284-43f9-9ec9-6b6d7d7efc50"
+  },
+  "g010": {
+   "arm": "G8-10",
+   "id": "nemotron-chat:a88383ec-b436-4ee1-8664-2ac6fa46d0eb"
+  },
+  "g011": {
+   "arm": "G4-10",
+   "id": "nemotron-chat:949fa8b8-7639-4fc0-b3c7-c38d39711d51"
+  },
+  "g012": {
+   "arm": "G4-10",
+   "id": "gsm8k:train:7434"
+  },
+  "g013": {
+   "arm": "G8-10",
+   "id": "nemotron-code:bff201f2-2488-4c0e-88aa-c0c07e65a498"
+  },
+  "g014": {
+   "arm": "G4-10",
+   "id": "nemotron-math:d4e735f3-9c97-4e2f-b515-2dd72560a78f"
+  },
+  "g015": {
+   "arm": "L0",
+   "id": "gsm8k:train:7434"
+  },
+  "g016": {
+   "arm": "G8-10",
+   "id": "mbpp:train:54"
+  },
+  "g017": {
+   "arm": "G8-10",
+   "id": "nemotron-code:bbf00286-0764-4e14-9d38-ad0d1a5ae488"
+  },
+  "g018": {
+   "arm": "G4-20",
+   "id": "nemotron-chat:a88383ec-b436-4ee1-8664-2ac6fa46d0eb"
+  },
+  "g019": {
+   "arm": "G8-20",
+   "id": "nemotron-chat:a88383ec-b436-4ee1-8664-2ac6fa46d0eb"
+  },
+  "g020": {
+   "arm": "G4-20",
+   "id": "mbpp:train:54"
+  },
+  "g021": {
+   "arm": "G4-20",
+   "id": "alpaca:train:51189"
+  },
+  "g022": {
+   "arm": "G8-20",
+   "id": "nemotron-math:8d2f4643-51ed-4f0f-9240-3f56653ede73"
+  },
+  "g023": {
+   "arm": "G4-10",
+   "id": "nemotron-code:bff201f2-2488-4c0e-88aa-c0c07e65a498"
+  },
+  "g024": {
+   "arm": "G8-10",
+   "id": "nemotron-chat:949fa8b8-7639-4fc0-b3c7-c38d39711d51"
+  },
+  "g025": {
+   "arm": "G4-20",
+   "id": "nemotron-stem:0090ce96-b3c2-45d9-aa61-a19265f1960e"
+  },
+  "g026": {
+   "arm": "G4-10",
+   "id": "nemotron-math:8d2f4643-51ed-4f0f-9240-3f56653ede73"
+  },
+  "g027": {
+   "arm": "G8-20",
+   "id": "alpaca:train:51189"
+  },
+  "g028": {
+   "arm": "G4-10",
+   "id": "mbpp:train:54"
+  },
+  "g029": {
+   "arm": "G8-20",
+   "id": "nemotron-stem:0090ce96-b3c2-45d9-aa61-a19265f1960e"
+  },
+  "g030": {
+   "arm": "L0",
+   "id": "nemotron-chat:a88383ec-b436-4ee1-8664-2ac6fa46d0eb"
+  },
+  "g031": {
+   "arm": "G4-10",
+   "id": "nemotron-stem:0090ce96-b3c2-45d9-aa61-a19265f1960e"
+  },
+  "g032": {
+   "arm": "G4-20",
+   "id": "nemotron-math:8d2f4643-51ed-4f0f-9240-3f56653ede73"
+  },
+  "g033": {
+   "arm": "G4-20",
+   "id": "nemotron-stem:3aeb67fd-7284-43f9-9ec9-6b6d7d7efc50"
+  },
+  "g034": {
+   "arm": "G8-10",
+   "id": "gsm8k:train:7434"
+  },
+  "g035": {
+   "arm": "L0",
+   "id": "nemotron-chat:949fa8b8-7639-4fc0-b3c7-c38d39711d51"
+  },
+  "g036": {
+   "arm": "G8-20",
+   "id": "mbpp:train:54"
+  },
+  "g037": {
+   "arm": "G8-10",
+   "id": "nemotron-stem:3aeb67fd-7284-43f9-9ec9-6b6d7d7efc50"
+  },
+  "g038": {
+   "arm": "G4-10",
+   "id": "nemotron-chat:66518194-e693-4aa5-9e01-f7557e152683"
+  },
+  "g039": {
+   "arm": "G4-20",
+   "id": "gsm8k:train:7434"
+  },
+  "g040": {
+   "arm": "L0",
+   "id": "mbpp:train:54"
+  },
+  "g041": {
+   "arm": "L0",
+   "id": "nemotron-code:bbf00286-0764-4e14-9d38-ad0d1a5ae488"
+  },
+  "g042": {
+   "arm": "G8-20",
+   "id": "nemotron-code:bbf00286-0764-4e14-9d38-ad0d1a5ae488"
+  },
+  "g043": {
+   "arm": "G8-10",
+   "id": "nemotron-chat:66518194-e693-4aa5-9e01-f7557e152683"
+  },
+  "g044": {
+   "arm": "L0",
+   "id": "alpaca:train:51189"
+  },
+  "g045": {
+   "arm": "G8-20",
+   "id": "nemotron-code:bff201f2-2488-4c0e-88aa-c0c07e65a498"
+  },
+  "g046": {
+   "arm": "G8-20",
+   "id": "nemotron-stem:3aeb67fd-7284-43f9-9ec9-6b6d7d7efc50"
+  },
+  "g047": {
+   "arm": "G4-20",
+   "id": "nemotron-chat:949fa8b8-7639-4fc0-b3c7-c38d39711d51"
+  },
+  "g048": {
+   "arm": "L0",
+   "id": "nemotron-math:d4e735f3-9c97-4e2f-b515-2dd72560a78f"
+  },
+  "g049": {
+   "arm": "G4-20",
+   "id": "nemotron-code:bbf00286-0764-4e14-9d38-ad0d1a5ae488"
+  },
+  "g050": {
+   "arm": "G4-10",
+   "id": "nemotron-chat:a88383ec-b436-4ee1-8664-2ac6fa46d0eb"
+  },
+  "g051": {
+   "arm": "L0",
+   "id": "nemotron-math:8d2f4643-51ed-4f0f-9240-3f56653ede73"
+  },
+  "g052": {
+   "arm": "G8-10",
+   "id": "nemotron-math:d4e735f3-9c97-4e2f-b515-2dd72560a78f"
+  },
+  "g053": {
+   "arm": "G4-20",
+   "id": "nemotron-chat:66518194-e693-4aa5-9e01-f7557e152683"
+  },
+  "g054": {
+   "arm": "L0",
+   "id": "nemotron-stem:3aeb67fd-7284-43f9-9ec9-6b6d7d7efc50"
+  },
+  "g055": {
+   "arm": "L0",
+   "id": "nemotron-code:bff201f2-2488-4c0e-88aa-c0c07e65a498"
+  },
+  "g056": {
+   "arm": "G8-10",
+   "id": "nemotron-math:8d2f4643-51ed-4f0f-9240-3f56653ede73"
+  },
+  "g057": {
+   "arm": "L0",
+   "id": "nemotron-stem:0090ce96-b3c2-45d9-aa61-a19265f1960e"
+  },
+  "g058": {
+   "arm": "L0",
+   "id": "nemotron-chat:66518194-e693-4aa5-9e01-f7557e152683"
+  },
+  "g059": {
+   "arm": "G8-10",
+   "id": "alpaca:train:51189"
+  },
+  "g060": {
+   "arm": "G8-20",
+   "id": "gsm8k:train:7434"
+  }
+ }
+}

@@ -47,6 +47,13 @@ the record "source" field and in the shard settings (default drafter-rollouts-v1
 Smoke: --limit L takes the first L train rows of each shard (the run name gets "-smoke" unless --run is given).
 --dry-run loads no model and writes nothing: it prints the plan and the counts.
 
+DSpark drafter (2026-11-23, docs/dspark-rollouts-plan-2026-11-23.md): --drafter-kind dspark with --drafter <DSpark
+directory> (official deepseek-ai/dspark_qwen3_4b_block7) runs modes delta4 and free with
+dspark_speculation.dspark_generate (the official DFlash loop with DSpark proposals; same hooks). The drafter shares the
+target's embedding and lm_head (dspark_model.load_dspark_shared, checked bit for bit). A round verifies the current token +
+7 drafts, so the settings have block_size 8 and drafter_kind "dspark". Free mode: 7 drafter + 1 target token per round.
+--drafter-kind dflash (the default) keeps every old command and its shard settings byte for byte.
+
 Decode injection (tests): collect_rows() takes a decode function row -> record fields; collect_sample() takes
 a sample function (list of prompt id lists, seed) -> [(tokens, complete)]. make_dflash_decode() builds the
 delta4 and free decode functions around any `generate` with the admission= protocol of
@@ -66,6 +73,8 @@ import common
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 MODES = ('sample', 'delta4', 'free')
+DRAFTER_KINDS = ('dflash', 'dspark')
+DSPARK_DRAFTS = 7  # drafts per round of the released DSpark checkpoint (verify block 8)
 SOURCE_RUN = 'co-align-v1'
 STOP_IDS = (151645, 151643)  # <|im_end|>, <|endoftext|>: the co-align-v1 collect stop ids (generation_config eos)
 MAX_NEW_TOKENS = 512
@@ -80,7 +89,7 @@ EXPERIMENT_ID = 'drafter-rollouts-v1'
 PROGRESS_EVERY = 50
 # Settings that must agree between the shards of one run (and on a resume).
 META_KEYS = ('mode', 'source_run', 'max_new_tokens', 'stop_ids', 'num_shards', 'limit', 'block_size', 'temperature',
-             'top_p', 'seed', 'batch_prompts', 'drafter', 'rule')
+             'top_p', 'seed', 'batch_prompts', 'drafter', 'rule', 'drafter_kind')  # drafter_kind: absent for dflash
 
 
 def stamp():
@@ -387,6 +396,11 @@ def settings(a, drafter_info=None, rule_info=None):
         s.update(temperature=a.temperature, top_p=a.top_p, seed=a.seed, batch_prompts=a.batch_prompts,
                  decoder='scripts/ov_t_sampler.py (plain temperature sampling; top-p 1.0 = no truncation)',
                  seed_rule='per batch: seed x 1000003 + int(sha256(first prompt id)[:8], 16); fixed batch plan')
+    elif getattr(a, 'drafter_kind', 'dflash') == 'dspark':
+        s.update(drafter_kind='dspark', block_size=DSPARK_DRAFTS + 1, temperature=0.0,
+                 decoder='dspark_speculation.dspark_generate (official DFlash loop, DSpark proposals, + admission hook)',
+                 hook='admission.AdmissionHook(rule)' if a.mode == 'delta4' else
+                 f'dr_v1_collect.FreeHook (every draft position accepted; {DSPARK_DRAFTS} drafter + 1 target token per round)')
     else:
         s.update(block_size=BLOCK_SIZE, temperature=0.0,
                  decoder='admission.generate_with_admission (pinned official DFlash decoder + admission hook)',
@@ -402,12 +416,24 @@ def rule_info(path):
     return cfg, dict(file=str(path), sha256=file_sha256(p), config=cfg.to_dict())
 
 
-def drafter_info(path, with_hash=True):
+def drafter_info(path, with_hash=True, kind='dflash'):
     p = Path(path)
     d = dict(path=str(p.resolve()))
     if with_hash:
         d['sha256'] = file_sha256(p / 'model.safetensors')
+    if kind == 'dspark':  # the official checkpoint identity (configs/model-sources.json); dflash records stay as before
+        d['source'] = {k: v for k, v in common.model_source('dspark_qwen3_4b_block7').items() if k != 'local_dir'}
     return d
+
+
+def load_dspark_pair(path):
+    """The pinned target (load_target_only) and the DSpark drafter with the target's embedding and lm_head."""
+    from dspark_model import load_dspark_shared
+    target = load_target_only()
+    drafter = load_dspark_shared(str(path), target)
+    if drafter.block_size != DSPARK_DRAFTS:
+        raise SystemExit(f'DSpark block size {drafter.block_size}, expected {DSPARK_DRAFTS}')
+    return target, drafter
 
 
 # ---------------------------------------------------------------- merge
@@ -508,6 +534,8 @@ def parse_args(argv=None):
     p.add_argument('--source-run', default=SOURCE_RUN)
     p.add_argument('--data-root', help='data root (default: common.DATA)')
     p.add_argument('--drafter', default=str(DEFAULT_DRAFTER), help='drafter directory (delta4, free)')
+    p.add_argument('--drafter-kind', choices=DRAFTER_KINDS, default='dflash',
+                   help='dflash (default, the old commands) or dspark (--drafter = the DSpark directory; delta4, free)')
     p.add_argument('--rule', default=DEFAULT_RULE, help='admission config (delta4)')
     p.add_argument('--max-new-tokens', type=int, default=MAX_NEW_TOKENS)
     p.add_argument('--temperature', type=float, default=TEMPERATURE, help='sample mode')
@@ -530,6 +558,8 @@ def parse_args(argv=None):
         p.error('only --top-p 1.0 is supported (the sampler has no top-p)')
     if a.mode == 'sample' and not a.temperature > 0:
         p.error('sample mode needs --temperature > 0')
+    if a.drafter_kind == 'dspark' and a.mode == 'sample':
+        p.error('--drafter-kind dspark needs --mode delta4 or free')
     if a.run is None:
         a.run = f'dr-v1-{a.mode}' + ('-smoke' if a.limit else '')
     if not a.run or '/' in a.run or a.run in ('.', '..', a.source_run):
@@ -565,7 +595,8 @@ def main(argv=None):
             f'{sum(1 for _, _, rs in plan if any(r["id"] not in done for r in rs))}')
     else:
         d = Path(a.drafter)
-        log(f'{a.mode}: drafter {d} (model.safetensors {"found" if (d / "model.safetensors").is_file() else "MISSING"})'
+        log(f'{a.mode}: drafter {a.drafter_kind} {d} '
+            f'(model.safetensors {"found" if (d / "model.safetensors").is_file() else "MISSING"})'
             + (f' | rule {a.rule}' if a.mode == 'delta4' else ' | rule: accept every draft position'))
     if a.dry_run:
         log('dry run: no model load, nothing written')
@@ -583,7 +614,7 @@ def main(argv=None):
     if a.mode in ('delta4', 'free'):
         if not (Path(a.drafter) / 'model.safetensors').is_file():
             raise SystemExit(f'drafter weights missing: {a.drafter}/model.safetensors')
-        d_info = drafter_info(a.drafter)
+        d_info = drafter_info(a.drafter, kind=a.drafter_kind)
     from importlib.metadata import version
     meta = dict(run=a.run, shard=a.shard, settings=settings(a, d_info, r_info), source=src, host=socket.gethostname(),
                 gpu=torch.cuda.get_device_name(0), versions={x: version(x) for x in ('torch', 'transformers')},
@@ -597,6 +628,13 @@ def main(argv=None):
         log(f'target loaded; pad id {pad}')
         n = collect_sample(plan, done, make_sampler(model, pad, a.temperature, a.max_new_tokens, STOP_IDS), out,
                            STOP_IDS, a.max_new_tokens, experiment_id=a.experiment_id)
+    elif a.drafter_kind == 'dspark':
+        from dspark_speculation import dspark_generate
+        target, drafter = load_dspark_pair(a.drafter)
+        log(f'models loaded; DSpark drafter sha256 {d_info["sha256"][:12]}, {drafter.block_size} drafts per round')
+        decode = make_dflash_decode(a.mode, target, drafter, cfg=cfg, generate=dspark_generate,
+                                    max_new_tokens=a.max_new_tokens, block_size=DSPARK_DRAFTS + 1)
+        n = collect_rows(todo, decode, out, a.mode, STOP_IDS, experiment_id=a.experiment_id)
     else:
         import vd_v1_fullset as F
         target, drafter = F.load_models(drafter_checkpoint=a.drafter)

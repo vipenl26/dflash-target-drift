@@ -1,0 +1,267 @@
+{
+ "made": "2026-11-26 03:11:21 IST",
+ "run": "/home/vipen/Documents/viplol/data/target-drift/dspark-gapsweep",
+ "calib_shares": {},
+ "arms": {
+  "L0": {
+   "level": 0.0,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.0,
+   "loops": 0.0123,
+   "completed": 0.9479,
+   "mean_output_tokens": 563.4,
+   "correct": 135,
+   "graded_rows": 182,
+   "correct_dev": "21/32",
+   "paired_l0": null,
+   "correct_by_kind": {
+    "gsm8k": "55/58",
+    "math": "45/58",
+    "mbpp": "35/66"
+   },
+   "math_agree_l0": null,
+   "nll_mean": 0.1013,
+   "nll_drafter_only": null,
+   "rare_rate": 0.0,
+   "grade_mean": 3.667,
+   "grade_low": 0.25,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.667 < 4.0",
+    "graded 1-2 0.25 > 0.1"
+   ]
+  },
+  "S2": {
+   "level": 0.3,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.0558,
+   "loops": 0.0215,
+   "completed": 0.954,
+   "mean_output_tokens": 553.9,
+   "correct": 138,
+   "graded_rows": 182,
+   "correct_dev": "21/32",
+   "paired_l0": {
+    "n": 182,
+    "both": 130,
+    "l0_only": 5,
+    "arm_only": 8,
+    "neither": 39
+   },
+   "correct_by_kind": {
+    "gsm8k": "54/58",
+    "math": "47/58",
+    "mbpp": "37/66"
+   },
+   "math_agree_l0": "4/17",
+   "nll_mean": 0.1446,
+   "nll_drafter_only": 1.4219,
+   "rare_rate": 0.0,
+   "grade_mean": 3.417,
+   "grade_low": 0.333,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.417 < 4.0",
+    "graded 1-2 0.333 > 0.1"
+   ]
+  },
+  "S4": {
+   "level": 0.3,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.0782,
+   "loops": 0.0245,
+   "completed": 0.9479,
+   "mean_output_tokens": 565.4,
+   "correct": 135,
+   "graded_rows": 182,
+   "correct_dev": "22/32",
+   "paired_l0": {
+    "n": 182,
+    "both": 130,
+    "l0_only": 5,
+    "arm_only": 5,
+    "neither": 42
+   },
+   "correct_by_kind": {
+    "gsm8k": "54/58",
+    "math": "45/58",
+    "mbpp": "36/66"
+   },
+   "math_agree_l0": "3/14",
+   "nll_mean": 0.2108,
+   "nll_drafter_only": 1.909,
+   "rare_rate": 0.0,
+   "grade_mean": 3.167,
+   "grade_low": 0.333,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.167 < 4.0",
+    "graded 1-2 0.333 > 0.1"
+   ]
+  },
+  "S6": {
+   "level": 0.3,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.0924,
+   "loops": 0.0368,
+   "completed": 0.9417,
+   "mean_output_tokens": 574.2,
+   "correct": 129,
+   "graded_rows": 182,
+   "correct_dev": "18/32",
+   "paired_l0": {
+    "n": 182,
+    "both": 126,
+    "l0_only": 9,
+    "arm_only": 3,
+    "neither": 44
+   },
+   "correct_by_kind": {
+    "gsm8k": "54/58",
+    "math": "44/58",
+    "mbpp": "31/66"
+   },
+   "math_agree_l0": "5/17",
+   "nll_mean": 0.2851,
+   "nll_drafter_only": 2.3626,
+   "rare_rate": 0.00015,
+   "grade_mean": 3.333,
+   "grade_low": 0.417,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.333 < 4.0",
+    "graded 1-2 0.417 > 0.1",
+    "correct 129 < L0 135 - 3"
+   ]
+  },
+  "S8": {
+   "level": 0.3,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.1016,
+   "loops": 0.046,
+   "completed": 0.9264,
+   "mean_output_tokens": 606.0,
+   "correct": 124,
+   "graded_rows": 182,
+   "correct_dev": "18/32",
+   "paired_l0": {
+    "n": 182,
+    "both": 122,
+    "l0_only": 13,
+    "arm_only": 2,
+    "neither": 45
+   },
+   "correct_by_kind": {
+    "gsm8k": "54/58",
+    "math": "39/58",
+    "mbpp": "31/66"
+   },
+   "math_agree_l0": "3/19",
+   "nll_mean": 0.3602,
+   "nll_drafter_only": 2.8114,
+   "rare_rate": 0.00772,
+   "grade_mean": 2.917,
+   "grade_low": 0.5,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 2.917 < 4.0",
+    "graded 1-2 0.5 > 0.1",
+    "correct 124 < L0 135 - 3"
+   ]
+  },
+  "S12": {
+   "level": 0.3,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.1062,
+   "loops": 0.0736,
+   "completed": 0.8896,
+   "mean_output_tokens": 644.0,
+   "correct": 133,
+   "graded_rows": 182,
+   "correct_dev": "19/32",
+   "paired_l0": {
+    "n": 182,
+    "both": 124,
+    "l0_only": 11,
+    "arm_only": 9,
+    "neither": 38
+   },
+   "correct_by_kind": {
+    "gsm8k": "53/58",
+    "math": "43/58",
+    "mbpp": "37/66"
+   },
+   "math_agree_l0": "1/18",
+   "nll_mean": 0.4728,
+   "nll_drafter_only": 3.4877,
+   "rare_rate": 0.01969,
+   "grade_mean": 2.833,
+   "grade_low": 0.5,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 2.833 < 4.0",
+    "graded 1-2 0.5 > 0.1"
+   ]
+  },
+  "S16": {
+   "level": 0.3,
+   "temperature": 0.0,
+   "rows": 326,
+   "share": 0.1088,
+   "loops": 0.1227,
+   "completed": 0.8313,
+   "mean_output_tokens": 714.4,
+   "correct": 122,
+   "graded_rows": 182,
+   "correct_dev": "17/32",
+   "paired_l0": {
+    "n": 182,
+    "both": 117,
+    "l0_only": 18,
+    "arm_only": 5,
+    "neither": 42
+   },
+   "correct_by_kind": {
+    "gsm8k": "53/58",
+    "math": "39/58",
+    "mbpp": "30/66"
+   },
+   "math_agree_l0": "1/9",
+   "nll_mean": 0.5994,
+   "nll_drafter_only": 4.1107,
+   "rare_rate": 0.02813,
+   "grade_mean": 2.0,
+   "grade_low": 0.75,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "loops 0.123 > 0.1",
+    "completed 0.831 < 0.85",
+    "grade mean 2.0 < 4.0",
+    "graded 1-2 0.75 > 0.1",
+    "correct 122 < L0 135 - 3"
+   ]
+  }
+ },
+ "best_level": null,
+ "best_arms": [],
+ "rule": {
+  "loops_max": 0.1,
+  "completed_min": 0.85,
+  "grade_mean_min": 4.0,
+  "grade_low_max": 0.1,
+  "correct_slack": 3
+ }
+}

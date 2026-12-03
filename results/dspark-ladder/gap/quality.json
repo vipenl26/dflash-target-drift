@@ -1,0 +1,156 @@
+{
+ "made": "2026-11-24 22:32:52 IST",
+ "run": "/home/vipen/Documents/viplol/data/target-drift/dspark-ladder-gap",
+ "calib_shares": {},
+ "arms": {
+  "L0": {
+   "level": 0.0,
+   "temperature": 0.0,
+   "rows": 176,
+   "share": 0.0,
+   "loops": 0.017,
+   "completed": 0.9545,
+   "mean_output_tokens": 674.8,
+   "correct": 20,
+   "graded_rows": 32,
+   "correct_by_kind": {
+    "gsm8k": "7/8",
+    "math": "6/8",
+    "mbpp": "7/16"
+   },
+   "math_agree_l0": null,
+   "nll_mean": 0.1328,
+   "nll_drafter_only": null,
+   "rare_rate": 0.0,
+   "grade_mean": 3.833,
+   "grade_low": 0.167,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.833 < 4.0",
+    "graded 1-2 0.167 > 0.1"
+   ]
+  },
+  "G4-10": {
+   "level": 0.1,
+   "temperature": 0.0,
+   "rows": 176,
+   "share": 0.0762,
+   "loops": 0.0455,
+   "completed": 0.9205,
+   "mean_output_tokens": 704.0,
+   "correct": 21,
+   "graded_rows": 32,
+   "correct_by_kind": {
+    "gsm8k": "7/8",
+    "math": "6/8",
+    "mbpp": "8/16"
+   },
+   "math_agree_l0": "6/18",
+   "nll_mean": 0.2603,
+   "nll_drafter_only": 2.0886,
+   "rare_rate": 0.0,
+   "grade_mean": 3.667,
+   "grade_low": 0.167,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.667 < 4.0",
+    "graded 1-2 0.167 > 0.1"
+   ]
+  },
+  "G4-20": {
+   "level": 0.2,
+   "temperature": 0.0,
+   "rows": 176,
+   "share": 0.0965,
+   "loops": 0.0455,
+   "completed": 0.9318,
+   "mean_output_tokens": 689.2,
+   "correct": 21,
+   "graded_rows": 32,
+   "correct_by_kind": {
+    "gsm8k": "7/8",
+    "math": "6/8",
+    "mbpp": "8/16"
+   },
+   "math_agree_l0": "7/18",
+   "nll_mean": 0.2957,
+   "nll_drafter_only": 2.1156,
+   "rare_rate": 0.0,
+   "grade_mean": 3.5,
+   "grade_low": 0.417,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.5 < 4.0",
+    "graded 1-2 0.417 > 0.1"
+   ]
+  },
+  "G8-10": {
+   "level": 0.1,
+   "temperature": 0.0,
+   "rows": 176,
+   "share": 0.0826,
+   "loops": 0.0455,
+   "completed": 0.9205,
+   "mean_output_tokens": 704.5,
+   "correct": 19,
+   "graded_rows": 32,
+   "correct_by_kind": {
+    "gsm8k": "7/8",
+    "math": "5/8",
+    "mbpp": "7/16"
+   },
+   "math_agree_l0": "1/16",
+   "nll_mean": 0.3823,
+   "nll_drafter_only": 3.1793,
+   "rare_rate": 0.007,
+   "grade_mean": 3.667,
+   "grade_low": 0.167,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.667 < 4.0",
+    "graded 1-2 0.167 > 0.1"
+   ]
+  },
+  "G8-20": {
+   "level": 0.2,
+   "temperature": 0.0,
+   "rows": 176,
+   "share": 0.1232,
+   "loops": 0.0398,
+   "completed": 0.9261,
+   "mean_output_tokens": 703.9,
+   "correct": 20,
+   "graded_rows": 32,
+   "correct_by_kind": {
+    "gsm8k": "7/8",
+    "math": "6/8",
+    "mbpp": "7/16"
+   },
+   "math_agree_l0": "1/19",
+   "nll_mean": 0.5061,
+   "nll_drafter_only": 3.2184,
+   "rare_rate": 0.0111,
+   "grade_mean": 3.333,
+   "grade_low": 0.25,
+   "grade_n": 12,
+   "passed": false,
+   "fail_reasons": [
+    "grade mean 3.333 < 4.0",
+    "graded 1-2 0.25 > 0.1"
+   ]
+  }
+ },
+ "best_level": null,
+ "best_arms": [],
+ "rule": {
+  "loops_max": 0.1,
+  "completed_min": 0.85,
+  "grade_mean_min": 4.0,
+  "grade_low_max": 0.1,
+  "correct_slack": 3
+ }
+}

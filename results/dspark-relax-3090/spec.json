@@ -1,0 +1,57 @@
+[
+  {
+    "name": "auf-delta4",
+    "rule": "delta-4-k1-m2-ledger",
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "drafter": "/home/vipen/Documents/viplol/models/target-drift/co-align-v1/drafter-auf/checkpoint-006280",
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 baseline of the stack (2026-11-11): AUF drafter + delta-4 rule (copy of results/stack-3090/spec.json); the bar of the dspark-relax-3090 evaluation",
+    "compare_with": ["strict", "delta-4"]
+  },
+  {
+    "name": "dspark-base",
+    "rule": "strict",
+    "drafter_kind": "dspark",
+    "drafter": null,
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-29: pinned Qwen3-4B, official DSpark drafter (dspark_qwen3_4b_block7, embedding and lm_head shared with the target), strict rule (lossless), plain DSpark loop, verify block 8",
+    "compare_with": ["strict"]
+  },
+  {
+    "name": "dspark-g4",
+    "rule": "sweep-g4-p30",
+    "drafter_kind": "dspark",
+    "drafter": null,
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-29: pinned Qwen3-4B, official DSpark drafter, relaxed rule sweep-g4-p30 (gap 4 nats, per_block 16, k_min 0, budget 30 %, loop guard 8; the rule of the DSpark gap-4 rollouts), verify block 8",
+    "compare_with": ["auf-delta4", "strict", "dspark-base", "dspark-d4"]
+  },
+  {
+    "name": "dspark-d4",
+    "rule": "delta-4-k1-m2-ledger",
+    "drafter_kind": "dspark",
+    "drafter": null,
+    "reference": null,
+    "post_answer": false,
+    "target_adapter": null,
+    "target_checkpoint": null,
+    "gate": null,
+    "post_hoc": false,
+    "stack": "3090 evaluation 2026-11-29: pinned Qwen3-4B, official DSpark drafter, relaxed rule delta-4-k1-m2-ledger (gap 4 nats, 2 per block, k_min 1, ledger 2.8 %; the rule of the best stack), verify block 8",
+    "compare_with": ["auf-delta4", "strict", "dspark-base", "delta-4"]
+  }
+]
