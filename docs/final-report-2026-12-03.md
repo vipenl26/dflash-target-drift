@@ -142,7 +142,7 @@ verification rule. "Analysis" = no new decode.
 | 13 | 18-20 Nov | target | SFT LoRA on 10 % drafter-only rollouts (g8k0) | x1.035 tokens per round, -1.34 pt | costs accuracy |
 | 9b | 20 Nov | target | F1 full finetune on the 3090 | x1.054, -3.35 pt; + delta-4 x1.194, -5.36 pt | FAIL |
 | 14 | 14-18 Nov | drafter | drafter D5 on 40 K delta-4 rollouts | x1.010 against AUF + delta-4 (n.s.) | no gain |
-| 15 | 20-30 Nov | target + other drafter | DSpark pair: port, rollouts, W1/W3 LoRA, relaxed rule | W1 -1.43 pt x1.015; W3 -2.05 pt x1.000; relaxed gain only on MT-Bench | FAIL |
+| 15 | 20-30 Nov | target + other drafter | DSpark pair: port, rollouts, W1/W3 LoRA, relaxed rule | drafter share ladder: 10 % already 13/32 vs 20/32 correct; W1 -1.43 pt x1.015; W3 -2.05 pt x1.000; DSpark + gap-4 rule x1.236 vs strict DFlash at +0.09 pt, but below its pre-set bar (x0.867 of the AUF stack on the graded sets) and much of the gain on ungraded chat (MT-Bench x1.601) | FAIL |
 | 16 | 30 Nov-2 Dec | target | guarded RL LoRA (this report, section 4) | x1.039 throughput, +0.18 pt; + delta-4 x1.159, -0.40 pt | **PASS** |
 | - | 2 Dec | decoder | draft-start-v1: earlier drafter start | oracle x1.048; best online rule x0.959 | NO-GO |
 | - | 17 Nov | analysis | failure cases | 60 % of misses at word starts; 53 fragile prompts | input to 13-16 |
@@ -266,6 +266,12 @@ adapter path in the script to the downloaded folder.
 Format from the course announcement (2 Dec): recap 1 slide, literature and novelty
 1 slide, method and results 4 to 5 slides, takeaways and future 1 slide, 10 slides
 maximum.
+
+Deck (built 3 Dec 2026, Slides artifact, private, with speaker notes):
+https://claude.ai/artifact/5qkvE582xkEPrbwEiqF8Rd. The built deck differs from the
+outline below in small points: slide 6 is a speed-against-accuracy chart of all
+frozen-drafter systems, slide 7 holds the lam = 0 control and the weak sets, and
+slide 8 lists six failed ideas with one reason each.
 
 | # | Slide | Content |
 |---|---|---|
