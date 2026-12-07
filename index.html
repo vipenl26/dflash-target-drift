@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target Drift</title>
+<meta name="description" content="Make speculative decoding faster by training the target model with guarded reinforcement learning, with the DFlash drafter kept frozen. Course project, IIIT Hyderabad, 2026.">
+<meta property="og:title" content="Target Drift: make the big model easier to guess">
+<meta property="og:description" content="Guarded RL on Qwen3-4B with a frozen DFlash drafter: x1.039 throughput at +0.18 accuracy points (lossless check), x1.159 at -0.40 points (relaxed check).">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c232c; --mute:#5b6571; --faint:#8a939d; --line:#dfe2e6;
+  --accent:#1d5cc0; --accent-ink:#ffffff; --accent-wash:#e6eefb; --warn:#c0531a; --warn-wash:#fbe9dd;
+  --code:#f2f1ec; --shadow:0 1px 2px rgba(20,30,40,.06); --ra:#d3e2f9; --rb:#eef1f5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13161a; --panel:#1a1e23; --ink:#e5e8eb; --mute:#a1aab4; --faint:#6f7883; --line:#2d333a;
+    --accent:#72a5f2; --accent-ink:#0f1620; --accent-wash:#1b2a40; --warn:#f0975c; --warn-wash:#3a2518;
+    --code:#20252b; --shadow:none; --ra:#25406a; --rb:#262c33; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13161a; --panel:#1a1e23; --ink:#e5e8eb; --mute:#a1aab4; --faint:#6f7883; --line:#2d333a;
+  --accent:#72a5f2; --accent-ink:#0f1620; --accent-wash:#1b2a40; --warn:#f0975c; --warn-wash:#3a2518;
+  --code:#20252b; --shadow:none; --ra:#25406a; --rb:#262c33; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}
+h2{font-size:30px;margin:64px 0 14px;padding-top:8px}
+h3{font-size:21px;margin:34px 0 8px}
+p{margin:0 0 14px}
+code,kbd,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+p code,li code,td code{background:var(--code);padding:1px 5px;border-radius:4px}
+small,.small{font-size:14px;color:var(--mute)}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0}
+
+/* hero */
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,7vw,62px);letter-spacing:-.01em}
+.hero .sub{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(19px,2.6vw,23px);color:var(--mute);max-width:720px;margin:14px auto 18px;line-height:1.4}
+.author{font-size:18px;font-weight:600;margin:0}
+.affil{font-size:15px;color:var(--mute);margin:2px 0 22px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.btn svg{width:17px;height:17px;fill:currentColor}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.private-note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.btn.todo{opacity:.55;border:1px dashed var(--faint);background:transparent;color:var(--ink)}
+
+/* tl;dr */
+.tldr{margin:40px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 24px 20px;box-shadow:var(--shadow)}
+.tldr .lead{font-size:18px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-top:3px solid var(--line);padding:10px 2px 0}
+.stat.hi{border-top-color:var(--accent)}
+.stat > b{display:block;font:700 34px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.stat.hi > b{color:var(--accent)}
+.stat span{display:block;font-size:14px;color:var(--mute);line-height:1.45;margin-top:4px}
+@media(max-width:640px){.stats{grid-template-columns:minmax(0,1fr)}}
+
+/* callout */
+.question{border-left:4px solid var(--accent);background:var(--accent-wash);padding:14px 18px;border-radius:0 10px 10px 0;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.4;margin:20px 0}
+.note{border-left:4px solid var(--warn);background:var(--warn-wash);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0;font-size:15.5px}
+
+/* figures */
+figure{margin:26px 0 30px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:640px}
+.fig-hint{display:none;font-size:13px;color:var(--faint);margin-top:6px}
+@media(max-width:700px){.fig-hint{display:block}}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;line-height:1.55}
+figcaption b{color:var(--ink)}
+svg text{font-family:Inter,system-ui,sans-serif}
+svg .t-ink{fill:var(--ink)} svg .t-mute{fill:var(--mute)} svg .t-faint{fill:var(--faint)}
+svg .t-acc{fill:var(--accent)} svg .t-warn{fill:var(--warn)}
+svg .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+svg .b-known{fill:var(--ink)} svg .b-guess{fill:var(--accent-wash);stroke:var(--accent);stroke-width:1}
+svg .b-own{fill:var(--warn-wash);stroke:var(--warn);stroke-width:1.6}
+svg .b-gone{fill:none;stroke:var(--line);stroke-dasharray:3 3}
+svg .b-done{fill:var(--line)}
+svg .box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+svg .box-hi{fill:var(--accent-wash);stroke:var(--accent);stroke-width:1.6}
+svg .box-fix{fill:var(--code);stroke:var(--faint);stroke-width:1.2;stroke-dasharray:5 4}
+svg .arrow{stroke:var(--mute);stroke-width:1.6;fill:none}
+svg .ah{fill:var(--mute)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .zero{stroke:var(--faint);stroke-width:1.3}
+svg .gate{stroke:var(--warn);stroke-width:1.3;stroke-dasharray:6 5}
+svg .ci{stroke:var(--faint);stroke-width:1.5;opacity:.75}
+svg .ci-hi{stroke:var(--accent);stroke-width:2}
+svg .pt{fill:var(--mute);stroke:var(--panel);stroke-width:1.5}
+svg .pt-hi{fill:var(--accent);stroke:var(--panel);stroke-width:1.5}
+
+/* speed bars */
+.bars{display:grid;gap:10px;margin:4px 0 2px}
+.bar{display:grid;grid-template-columns:200px minmax(0,1fr) 64px;align-items:center;gap:12px;font-size:15px}
+.bar .track{height:22px;background:var(--code);border-radius:5px;overflow:hidden}
+.bar .fill{height:100%;background:var(--faint);border-radius:5px}
+.bar.hi .fill{background:var(--accent)}
+.bar.hi .lbl{font-weight:600}
+.bar .val{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+@media(max-width:640px){.bar{grid-template-columns:minmax(0,1fr) 56px;grid-template-areas:"l v" "t t";gap:4px 10px}.bar .lbl{grid-area:l}.bar .val{grid-area:v}.bar .track{grid-area:t}}
+
+/* tables */
+.tbl{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.res-tbl td:nth-child(2){white-space:nowrap}
+.res-tbl td:first-child{min-width:150px}
+td.n{text-align:right;white-space:nowrap}
+th.n{text-align:right}
+tr.hi td{background:var(--accent-wash)}
+.ci-txt{color:var(--mute);font-size:12.5px;display:block}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.chip.pass{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip.cost{background:var(--warn-wash);color:var(--warn);border-color:var(--warn)}
+
+/* setup grid */
+.kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 18px;margin:16px 0;font-size:15.5px}
+.kv dt{font-weight:600}
+.kv dd{margin:0}
+@media(max-width:640px){.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:10px}}
+
+/* steps */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 10px 42px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--accent-wash);color:var(--accent);font-weight:700;font-size:14px;display:grid;place-items:center}
+.formula{font-family:"Source Serif 4",Georgia,serif;font-size:24px;text-align:center;margin:18px 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.formula i{font-style:italic}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 4px;font-size:16px}
+.card .res{font-weight:600;color:var(--warn);font-size:15px;margin:0 0 6px}
+.card p{font-size:14.5px;color:var(--mute);margin:0}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+ol.take{padding-left:22px}
+ol.take li{margin-bottom:10px}
+ol.take b{color:var(--ink)}
+
+/* example */
+.ex-q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px;margin:12px 0}
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-width:0}
+.ex.hi{border-color:var(--accent)}
+.ex h4{margin:0;padding:10px 14px 2px;font-size:15.5px}
+.ex .m{padding:0 14px 8px;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ex .txt{padding:10px 14px 14px;font:13px/1.85 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);max-height:420px;overflow:auto}
+.ex .r{border-radius:3px;padding:1px 0}
+.ex .r.a{background:var(--ra)}
+.ex .r.b{background:var(--rb)}
+.ex .strip{padding:0 14px 10px}
+.ex .strip svg{display:block;width:100%;height:34px}
+.ex .strip rect{fill:var(--faint)}
+.ex.hi .strip rect{fill:var(--accent)}
+.ex .own{box-shadow:inset 0 -2px 0 var(--warn)}
+.ex-legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:10px}
+.ex-legend .sw{display:inline-block;width:26px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;margin:12px 0 18px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:16px 0}
+details summary{cursor:pointer;padding:12px 0;font-weight:600}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .tbl{border:0;border-radius:0;margin:0 -16px;background:transparent}
+ul.refs{padding-left:20px;font-size:15px}
+ul.refs li{margin-bottom:6px}
+footer{margin:64px 0 0;padding:24px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:28px 0 0;font-size:14.5px}
+.toc a{color:var(--mute);text-decoration:none}
+.toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Course project M26CS3.406 · IIIT Hyderabad · October to December 2026</div>
+  <h1>Target Drift</h1>
+  <p class="sub">Speculative decoding is fast when the drafter guesses right. We keep the drafter frozen and train the big model to be easier to guess, with a reward that is zero for a wrong answer.</p>
+  <p class="author">Vipen Loka</p>
+  <p class="affil">IIIT Hyderabad</p>
+  <nav class="buttons" aria-label="Project links">
+    <span class="btn todo" title="Link to the final presentation: to be added">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM11 16h2v3h4v2H7v-2h4z"/></svg>Slides (soon)</span>
+    <span class="btn todo" title="Link to the video: to be added">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video (soon)</span>
+    <a class="btn" href="https://github.com/vipenl26/dflash-target-drift">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code 🔒</a>
+    <a class="btn ghost" href="https://huggingface.co/vipenl26/dflash-target-drift">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.7 3.7L12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Weights 🔒</a>
+    <a class="btn ghost" href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h10v1.6H8zm0 3.4h10V17H8zm0 3.4h7v1.6H8z"/></svg>Full report 🔒</a>
+  </nav>
+  <p class="private-note">🔒 The code, weights and full report are in private repositories for now.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#setup">Setup</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#example">Example</a><a href="#failed">What failed</a><a href="#takeaways">Take-aways</a><a href="#code">Code</a>
+  </nav>
+</header>
+
+<section class="tldr" aria-label="Summary">
+  <p class="lead"><b>In short.</b> We changed the target model, not the drafter. A small LoRA adapter on Qwen3-4B, trained with reinforcement learning, makes the target write text that the frozen DFlash drafter guesses more often. A wrong answer gets zero reward, so the model cannot buy speed with errors.</p>
+  <div class="stats">
+    <div class="stat hi"><b>x1.039</b><span>throughput with the strict (lossless) check. Accuracy <b>+0.18</b> points, not significant.</span></div>
+    <div class="stat hi"><b>x1.159</b><span>throughput with our relaxed check (delta-4). Accuracy <b>−0.40</b> points, not significant.</span></div>
+    <div class="stat"><b>4.6×</b><span>faster than plain decoding: 170.8 against 37.0 tokens per second on one RTX 3090.</span></div>
+  </div>
+</section>
+
+<!-- ============================ PROBLEM ============================ -->
+<h2 id="problem">The problem</h2>
+<p>A large language model writes one token at a time. Each token needs one full pass through the model. <b>Speculative decoding</b> makes this faster. A small <b>drafter</b> guesses a block of next tokens. The large <b>target</b> model checks the whole block in one pass. The target keeps the guesses up to the first wrong guess, and then writes one token of its own. With the strict check, the output is exactly the output of the target alone.</p>
+<p><a href="https://arxiv.org/abs/2602.06036">DFlash</a> is a recent block drafter. It guesses 15 tokens in one call. On our RTX 3090, DFlash with Qwen3-4B is <b>3.97 times</b> as fast as plain decoding. But one wrong guess ends the block. Many wrong guesses are not errors: the drafter picked a different word that is equally good, for example “×” where the target writes “times”.</p>
+<p>Normal practice trains the drafter to match the target. This project asks the reverse question:</p>
+<div class="question">Can we change the <b>target</b> so that a fixed drafter guesses it better, without loss of accuracy?</div>
+<p>This is useful when the drafter is fixed: for example, when you use a published drafter and you cannot train it, or you do not want to. In all our final results, the drafter stays frozen with its original weights.</p>
+
+<figure>
+<div class="fig">
+<svg viewBox="0 0 810 232" role="img" aria-label="One round of speculative decoding: the drafter guesses 15 tokens, the target accepts the first 4, rejects the 5th and writes its own token, and the other guesses are thrown away.">
+  <text x="5" y="16" class="t-ink" font-size="14" font-weight="600">1 · The drafter guesses 15 tokens in one call</text>
+  <g font-size="11.5" class="mono" text-anchor="middle">
+    <rect x="5" y="26" width="46" height="34" rx="5" class="b-known"/><text x="28" y="47" fill="var(--bg)" style="fill:var(--bg)">So</text>
+    <rect x="55" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="78" y="47" class="t-ink">the</text>
+    <rect x="105" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="128" y="47" class="t-ink">cost</text>
+    <rect x="155" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="178" y="47" class="t-ink">is</text>
+    <rect x="205" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="228" y="47" class="t-ink">6</text>
+    <rect x="255" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="278" y="47" class="t-ink">×</text>
+    <rect x="305" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="328" y="47" class="t-ink">7</text>
+    <rect x="355" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="378" y="47" class="t-ink">=</text>
+    <rect x="405" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="428" y="47" class="t-ink">42</text>
+    <rect x="455" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="478" y="47" class="t-ink">.</text>
+    <rect x="505" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="528" y="47" class="t-ink">The</text>
+    <rect x="555" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="578" y="47" class="t-ink">total</text>
+    <rect x="605" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="628" y="47" class="t-ink">is</text>
+    <rect x="655" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="678" y="47" class="t-ink">$</text>
+    <rect x="705" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="728" y="47" class="t-ink">42</text>
+    <rect x="755" y="26" width="46" height="34" rx="5" class="b-guess"/><text x="778" y="47" class="t-ink">.</text>
+  </g>
+  <text x="5" y="88" class="t-ink" font-size="14" font-weight="600">2 · The target checks all 15 guesses in one pass</text>
+  <g font-size="17" text-anchor="middle" font-weight="700">
+    <text x="78" y="112" class="t-acc">✓</text><text x="128" y="112" class="t-acc">✓</text><text x="178" y="112" class="t-acc">✓</text><text x="228" y="112" class="t-acc">✓</text>
+    <text x="278" y="112" class="t-warn">✗</text>
+  </g>
+  <g font-size="15" text-anchor="middle" class="t-faint">
+    <text x="328" y="111">–</text><text x="378" y="111">–</text><text x="428" y="111">–</text><text x="478" y="111">–</text><text x="528" y="111">–</text><text x="578" y="111">–</text><text x="628" y="111">–</text><text x="678" y="111">–</text><text x="728" y="111">–</text><text x="778" y="111">–</text>
+  </g>
+  <text x="290" y="128" font-size="12" class="t-warn">the target wants “times” here</text>
+  <text x="5" y="160" class="t-ink" font-size="14" font-weight="600">3 · This round commits 4 guesses + 1 target token = 5 tokens. The other 10 guesses are thrown away.</text>
+  <g font-size="11.5" class="mono" text-anchor="middle">
+    <rect x="5" y="170" width="46" height="34" rx="5" class="b-done"/><text x="28" y="191" class="t-mute">So</text>
+    <rect x="55" y="170" width="46" height="34" rx="5" class="b-guess"/><text x="78" y="191" class="t-ink">the</text>
+    <rect x="105" y="170" width="46" height="34" rx="5" class="b-guess"/><text x="128" y="191" class="t-ink">cost</text>
+    <rect x="155" y="170" width="46" height="34" rx="5" class="b-guess"/><text x="178" y="191" class="t-ink">is</text>
+    <rect x="205" y="170" width="46" height="34" rx="5" class="b-guess"/><text x="228" y="191" class="t-ink">6</text>
+    <rect x="255" y="170" width="46" height="34" rx="5" class="b-own"/><text x="278" y="191" class="t-warn" font-weight="600">times</text>
+    <rect x="305" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="328" y="191" class="t-faint">7</text>
+    <rect x="355" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="378" y="191" class="t-faint">=</text>
+    <rect x="405" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="428" y="191" class="t-faint">42</text>
+    <rect x="455" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="478" y="191" class="t-faint">.</text>
+    <rect x="505" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="528" y="191" class="t-faint">The</text>
+    <rect x="555" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="578" y="191" class="t-faint">total</text>
+    <rect x="605" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="628" y="191" class="t-faint">is</text>
+    <rect x="655" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="678" y="191" class="t-faint">$</text>
+    <rect x="705" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="728" y="191" class="t-faint">42</text>
+    <rect x="755" y="170" width="46" height="34" rx="5" class="b-gone"/><text x="778" y="191" class="t-faint">.</text>
+  </g>
+  <text x="5" y="226" font-size="12.5" class="t-mute">Blue: drafter guesses that the target keeps. Orange: the token that the target writes itself. Dashed: guesses after the first miss.</text>
+</svg>
+</div>
+<div class="fig-hint">Swipe the figure sideways to see all of it.</div>
+<figcaption><b>Figure 1. One round of speculative decoding (illustration).</b> The drafter guesses 15 tokens. The target checks them in one pass. It keeps the guesses before the first miss and adds its own token. Here the round commits 5 tokens. If the target wrote “×” instead of “times”, the same round would keep up to 15 guesses. Our idea: where both words are correct, teach the target to write the word that the drafter guesses.</figcaption>
+</figure>
+
+<!-- ============================ SETUP ============================ -->
+<h2 id="setup">Setup</h2>
+<dl class="kv">
+  <dt>Target</dt><dd><a href="https://huggingface.co/Qwen/Qwen3-4B">Qwen/Qwen3-4B</a> (revision 1cfa9a7), BF16, greedy decoding, thinking mode off.</dd>
+  <dt>Drafter (frozen)</dt><dd><a href="https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16">z-lab/Qwen3-4B-DFlash-b16</a> (revision b74e3a3), original weights. Block 16: 1 known token and 15 guesses.</dd>
+  <dt>Decoder</dt><dd>The official DFlash loop (commit 94e4abc).</dd>
+  <dt>Accuracy</dt><dd>Full test sets, 2,240 problems: GSM8K (1,319), MATH-500 (500), HumanEval (164), MBPP (257). Math: last boxed answer. Code: unit tests in a sandbox. Answer limit 2,048 tokens.</dd>
+  <dt>Speed</dt><dd>160 prompts (5 sets × 32, MT-Bench included), 3 timed passes, one RTX 3090 with no other GPU jobs. Throughput = output tokens per second.</dd>
+  <dt>Statistics</dt><dd>Paired bootstrap 95 % intervals (10,000 resamples). Exact McNemar test for accuracy. “Not significant” means the interval includes 0.</dd>
+  <dt>Tokens per round</dt><dd>Tokens committed per target pass. Higher means fewer target passes. We always report answer length too, because shorter answers also cut passes.</dd>
+</dl>
+<p>We use two checks. <b>Strict</b> is the original DFlash check. It is lossless: the output is the greedy output of the target. <b>delta-4</b> is a relaxed check from earlier in this project. At the first miss of a block, it keeps the drafter's token when the target's log-probability gap is at most 4 nats, a later guess agrees with the target, and a per-answer budget has room. It is lossy, so we always measure its accuracy cost.</p>
+
+<!-- ============================ APPROACH ============================ -->
+<h2 id="approach">Approach</h2>
+<p>We tried 16 lines of work in eight weeks. The final method came from two failures. Each failure told us what the next attempt must fix.</p>
+
+<h3>Step 1 · Teach the target with fixed text (failed)</h3>
+<p>We first trained small LoRA adapters with teacher forcing. The loss pushed the target toward the drafter's token at places where the two tokens were nearly tied. On training text, this worked: up to 29 % of the near-ties flipped. On new prompts, it did not. The blocks we gained and the blocks we lost were equal (best net change +0.4 %). More data, more rank, a wider scope and a protective loss did not change this. <b>Lesson:</b> a change at one token changes the text after it, so fixed text cannot show the model what its own new outputs will look like.</p>
+
+<h3>Step 2 · Train on text that the drafter helped to write (faster, but less accurate)</h3>
+<p>Next, we let the drafter lead. We made 40,000 answers in which about 10 % of the tokens came from the drafter only, and fine-tuned the target on them (SFT). Acceptance went up: <b>x1.035 tokens per round</b>. But accuracy went down: <b>−1.34 points</b>. A full fine-tune was worse: −3.35 points. <b>Lesson:</b> the target learned the drafter's style and also some of its mistakes. Nothing in the loss checked that the answers stayed correct.</p>
+
+<h3>Step 3 · Guarded reinforcement learning (final method)</h3>
+<p>The final method trains the target on its <b>own</b> answers, and it checks each answer for correctness before it gives any reward for speed.</p>
+
+<figure>
+<div class="fig">
+<svg viewBox="0 0 815 250" role="img" aria-label="Guarded RL loop: prompt, the target with LoRA writes 8 answers, a grader checks them, the frozen drafter replays each answer to measure tokens per round, the reward is correct times one plus log tokens per round, and the LoRA is updated with a group baseline and a KL penalty.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ah"/></marker></defs>
+  <rect x="5" y="20" width="140" height="112" rx="10" class="box"/>
+  <text x="75" y="46" text-anchor="middle" font-size="14.5" font-weight="700" class="t-ink">Prompt</text>
+  <g font-size="12" text-anchor="middle" class="t-mute"><text x="75" y="70">math or code task</text><text x="75" y="88">from the MATH,</text><text x="75" y="106">GSM8K, MBPP train</text></g>
+
+  <rect x="171" y="20" width="140" height="112" rx="10" class="box-hi"/>
+  <text x="241" y="46" text-anchor="middle" font-size="14.5" font-weight="700" class="t-acc">Target + LoRA</text>
+  <g font-size="12" text-anchor="middle" class="t-ink"><text x="241" y="70">writes 8 answers</text><text x="241" y="88">per prompt</text><text x="241" y="106">(temperature 1.0)</text></g>
+
+  <rect x="337" y="20" width="140" height="112" rx="10" class="box"/>
+  <text x="407" y="46" text-anchor="middle" font-size="14.5" font-weight="700" class="t-ink">Grader</text>
+  <g font-size="12" text-anchor="middle" class="t-mute"><text x="407" y="70">boxed answer (math)</text><text x="407" y="88">unit tests (code)</text><text x="407" y="106">correct = 1 or 0</text></g>
+
+  <rect x="503" y="20" width="140" height="112" rx="10" class="box-fix"/>
+  <text x="573" y="46" text-anchor="middle" font-size="14.5" font-weight="700" class="t-ink">Frozen drafter</text>
+  <g font-size="12" text-anchor="middle" class="t-mute"><text x="573" y="70">replays the answer</text><text x="573" y="88">in DFlash blocks</text><text x="573" y="106">→ tokens per round</text></g>
+
+  <rect x="669" y="20" width="140" height="112" rx="10" class="box"/>
+  <text x="739" y="46" text-anchor="middle" font-size="14.5" font-weight="700" class="t-ink">Reward</text>
+  <g font-size="12" text-anchor="middle" class="t-mute"><text x="739" y="70">correct ×</text><text x="739" y="88">(1 + ln tpr)</text><text x="739" y="106" class="t-warn" style="fill:var(--warn)">wrong answer → 0</text></g>
+
+  <g class="arrow"><path d="M145 76H169" marker-end="url(#ah)"/><path d="M311 76H335" marker-end="url(#ah)"/><path d="M477 76H501" marker-end="url(#ah)"/><path d="M643 76H667" marker-end="url(#ah)"/>
+  <path d="M739 132V180H241V134" marker-end="url(#ah)"/></g>
+  <text x="490" y="203" text-anchor="middle" font-size="13" font-weight="600" class="t-ink">Update the LoRA: group baseline (GRPO style) + KL penalty to the original target</text>
+  <text x="490" y="226" text-anchor="middle" font-size="12.5" class="t-mute">Blue box: the only trained part (7.3 M parameters in layers 34–35). Dashed box: fixed, original weights.</text>
+</svg>
+</div>
+<div class="fig-hint">Swipe the figure sideways to see all of it.</div>
+<figcaption><b>Figure 2. Guarded RL.</b> The target writes answers, a grader checks them, and the frozen drafter measures how easy each answer is to guess. Only correct answers earn a reward, and easier-to-guess correct answers earn more.</figcaption>
+</figure>
+
+<div class="formula">reward = <i>correct</i> × (1 + ln <i>tpr</i>)</div>
+<ol class="steps">
+  <li><b>Start</b> from the SFT adapter of step 2. It already has the acceptance gain, but it lost accuracy.</li>
+  <li><b>Sample.</b> For each of 8 prompts, the target writes 8 answers at temperature 1.0.</li>
+  <li><b>Grade.</b> A math answer is correct when its last boxed answer matches. A code answer is correct when it passes the unit tests.</li>
+  <li><b>Measure.</b> The frozen drafter replays each answer in DFlash blocks. This gives the tokens per round (<i>tpr</i>) of that answer.</li>
+  <li><b>Reward.</b> correct × (1 + ln <i>tpr</i>). A wrong or cut-off answer gets 0. The model gets no reward for text that is easy to guess but wrong. That is the “guard”.</li>
+  <li><b>Update</b> the LoRA with a group baseline (GRPO style, no division by the standard deviation), plus a KL penalty that keeps the model near the original target.</li>
+</ol>
+<div class="tbl"><table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Adapter</td><td>LoRA rank 64, alpha 128, all linear modules of layers 34 and 35 (7.34 M parameters)</td></tr>
+  <tr><td>Training</td><td>300 steps × 8 prompts × 8 answers; AdamW, learning rate 2e-5; KL weight 0.02 (k3 estimator)</td></tr>
+  <tr><td>Data</td><td>MATH train 4,773, GSM8K train 7,441, MBPP train 218 prompts (test overlap removed); mix 0.40 / 0.35 / 0.25</td></tr>
+  <tr><td>Compute</td><td>3.5 hours on one RTX PRO 6000 (96 GB); evaluation on one RTX 3090</td></tr>
+  <tr><td>Checkpoint</td><td>The final step (300), chosen before we saw any test result</td></tr>
+  <tr><td>Pass rule</td><td>Written before the runs: tokens per round interval above x1.00, and accuracy change −0.5 points or better with an interval that includes 0</td></tr>
+</table></div>
+
+<!-- ============================ RESULTS ============================ -->
+<h2 id="results">Results</h2>
+<p>All rows use the pinned DFlash drafter with its original weights. The reference is strict DFlash with the original target. Accuracy is on 2,240 problems; speed is on 160 prompts with 3 passes.</p>
+<div class="tbl"><table class="res-tbl">
+  <tr><th>System</th><th>Check</th><th class="n">Throughput</th><th class="n">Wall time</th><th class="n">Tokens / round</th><th class="n">Accuracy change</th><th>Verdict</th></tr>
+  <tr><td>Original target (reference)</td><td>strict</td><td class="n">x1.000</td><td class="n">x1.000</td><td class="n">6.773</td><td class="n">0 <span class="ci-txt">85.18 %</span></td><td><span class="chip">baseline</span></td></tr>
+  <tr><td>Original target</td><td>delta-4</td><td class="n">x1.096 <span class="ci-txt">[1.063, 1.132]</span></td><td class="n">x0.934</td><td class="n">x1.132</td><td class="n">−0.85 <span class="ci-txt">[−1.96, +0.31]</span></td><td><span class="chip">lossy rule alone</span></td></tr>
+  <tr class="hi"><td><b>Guarded RL</b></td><td>strict</td><td class="n"><b>x1.039</b> <span class="ci-txt">[1.005, 1.075]</span></td><td class="n"><b>x0.937</b></td><td class="n"><b>x1.030</b> <span class="ci-txt">[1.021, 1.039]</span></td><td class="n"><b>+0.18</b> <span class="ci-txt">[−0.89, +1.21]</span></td><td><span class="chip pass">pass</span></td></tr>
+  <tr class="hi"><td><b>Guarded RL</b></td><td>delta-4</td><td class="n"><b>x1.159</b> <span class="ci-txt">[1.111, 1.209]</span></td><td class="n"><b>x0.853</b></td><td class="n"><b>x1.148</b></td><td class="n"><b>−0.40</b> <span class="ci-txt">[−1.52, +0.71]</span></td><td><span class="chip pass">pass, best trade</span></td></tr>
+  <tr><td>SFT start (step 2)</td><td>strict</td><td class="n">x1.107 <span class="ci-txt">[1.043, 1.180]</span></td><td class="n">x0.970</td><td class="n">x1.035</td><td class="n">−1.34 <span class="ci-txt">[−2.41, −0.31]</span></td><td><span class="chip cost">costs accuracy</span></td></tr>
+  <tr><td>SFT start (step 2)</td><td>delta-4</td><td class="n">x1.185 <span class="ci-txt">[1.129, 1.245]</span></td><td class="n">x0.861</td><td class="n">x1.161</td><td class="n">−2.90 <span class="ci-txt">[−4.15, −1.65]</span></td><td><span class="chip cost">costs accuracy</span></td></tr>
+  <tr><td>Full fine-tune</td><td>strict</td><td class="n">x1.054 <span class="ci-txt">[1.010, 1.101]</span></td><td class="n">x0.902</td><td class="n">x1.034</td><td class="n">−3.35 <span class="ci-txt">[−4.78, −1.92]</span></td><td><span class="chip cost">fail</span></td></tr>
+  <tr><td>Full fine-tune</td><td>delta-4</td><td class="n">x1.194 <span class="ci-txt">[1.147, 1.239]</span></td><td class="n">x0.807</td><td class="n">x1.155</td><td class="n">−5.36 <span class="ci-txt">[−6.88, −3.84]</span></td><td><span class="chip cost">fail</span></td></tr>
+</table></div>
+<p class="small">Wall time = time per answer against the reference (below 1 = less time). Guarded RL cuts wall time by 6.3 % (strict) and 14.7 % (delta-4). The SFT start writes longer answers (x1.073), so part of its throughput gain is not a time gain.</p>
+
+<figure>
+<div class="fig">
+<svg viewBox="0 0 760 485" role="img" aria-label="Scatter plot of throughput against accuracy change for eight systems. Guarded RL with the strict check is at x1.039 and plus 0.18 points; guarded RL with delta-4 is at x1.159 and minus 0.40 points. Both are above the minus 0.5 point gate. The SFT start and the full fine-tune are faster but lose 1.3 to 5.4 points.">
+  <!-- grid: x 0.98..1.26 -> 80..720 ; y +2..-7.2 -> 30..400 -->
+  <g class="grid">
+    <line x1="125.7" y1="30" x2="125.7" y2="400"/><line x1="240" y1="30" x2="240" y2="400"/><line x1="354.3" y1="30" x2="354.3" y2="400"/><line x1="468.6" y1="30" x2="468.6" y2="400"/><line x1="582.9" y1="30" x2="582.9" y2="400"/><line x1="697.1" y1="30" x2="697.1" y2="400"/>
+    <line x1="80" y1="30" x2="720" y2="30"/><line x1="80" y1="70.2" x2="720" y2="70.2"/><line x1="80" y1="150.7" x2="720" y2="150.7"/><line x1="80" y1="190.9" x2="720" y2="190.9"/><line x1="80" y1="231.1" x2="720" y2="231.1"/><line x1="80" y1="271.3" x2="720" y2="271.3"/><line x1="80" y1="311.5" x2="720" y2="311.5"/><line x1="80" y1="351.7" x2="720" y2="351.7"/><line x1="80" y1="391.9" x2="720" y2="391.9"/>
+  </g>
+  <line x1="80" y1="110.4" x2="720" y2="110.4" class="zero"/>
+  <line x1="80" y1="130.5" x2="720" y2="130.5" class="gate"/>
+  <g font-size="12" class="t-mute" text-anchor="end">
+    <text x="72" y="34">+2</text><text x="72" y="74">+1</text><text x="72" y="114">0</text><text x="72" y="155">−1</text><text x="72" y="195">−2</text><text x="72" y="235">−3</text><text x="72" y="275">−4</text><text x="72" y="315">−5</text><text x="72" y="356">−6</text><text x="72" y="396">−7</text>
+  </g>
+  <g font-size="12" class="t-mute" text-anchor="middle">
+    <text x="125.7" y="420">x1.00</text><text x="240" y="420">x1.05</text><text x="354.3" y="420">x1.10</text><text x="468.6" y="420">x1.15</text><text x="582.9" y="420">x1.20</text><text x="697.1" y="420">x1.25</text>
+  </g>
+  <text x="400" y="446" text-anchor="middle" font-size="13" class="t-ink">Throughput against the reference (higher is faster)</text>
+  <text transform="translate(22 215) rotate(-90)" text-anchor="middle" font-size="13" class="t-ink">Accuracy change (points)</text>
+  <text x="716" y="146" text-anchor="end" font-size="12" class="t-warn">accuracy gate (−0.5 points)</text>
+  <text x="716" y="48" text-anchor="end" font-size="12.5" font-style="italic" class="t-mute">better ↗</text>
+
+  <!-- whiskers: others -->
+  <g class="ci">
+    <line x1="269.7" y1="144.6" x2="427.4" y2="144.6"/><line x1="345.1" y1="98" x2="345.1" y2="189.3"/>
+    <line x1="224" y1="164.3" x2="537.1" y2="164.3"/><line x1="370.3" y1="122.9" x2="370.3" y2="207.4"/>
+    <line x1="420.6" y1="227.1" x2="685.7" y2="227.1"/><line x1="548.6" y1="176.8" x2="548.6" y2="277.3"/>
+    <line x1="148.6" y1="245.2" x2="356.6" y2="245.2"/><line x1="249.1" y1="187.7" x2="249.1" y2="302.7"/>
+    <line x1="461.7" y1="326" x2="672" y2="326"/><line x1="569.1" y1="264.9" x2="569.1" y2="387.1"/>
+  </g>
+  <!-- whiskers: guarded RL -->
+  <g class="ci-hi">
+    <line x1="137.1" y1="103.2" x2="297.1" y2="103.2"/><line x1="214.9" y1="61.8" x2="214.9" y2="146.2"/>
+    <line x1="379.4" y1="126.5" x2="603.4" y2="126.5"/><line x1="489.1" y1="81.9" x2="489.1" y2="171.6"/>
+  </g>
+  <!-- points: circle = strict, diamond = delta-4 -->
+  <circle cx="125.7" cy="110.4" r="6.5" class="pt"/>
+  <path d="M345.1 136.6l8 8-8 8-8-8z" class="pt"/>
+  <circle cx="370.3" cy="164.3" r="6.5" class="pt"/>
+  <path d="M548.6 219.1l8 8-8 8-8-8z" class="pt"/>
+  <circle cx="249.1" cy="245.2" r="6.5" class="pt"/>
+  <path d="M569.1 318l8 8-8 8-8-8z" class="pt"/>
+  <circle cx="214.9" cy="103.2" r="7.5" class="pt-hi"/>
+  <path d="M489.1 117.5l9 9-9 9-9-9z" class="pt-hi"/>
+  <!-- labels -->
+  <g font-size="12.5" class="t-ink">
+    <text x="133" y="125" class="t-mute">Reference</text>
+    <text x="224" y="80" font-weight="700" class="t-acc">Guarded RL, strict</text>
+    <text x="489" y="72" text-anchor="middle" font-weight="700" class="t-acc">Guarded RL + delta-4</text>
+    <text x="336" y="158" text-anchor="end">Original + delta-4</text>
+    <text x="380" y="183">SFT start</text>
+    <text x="561" y="218">SFT start + delta-4</text>
+    <text x="257" y="238">Full fine-tune</text>
+    <text x="579" y="319">Full fine-tune + delta-4</text>
+  </g>
+  <!-- legend -->
+  <g font-size="12.5" class="t-mute">
+    <circle cx="150" cy="470" r="6" class="pt"/><text x="162" y="474">strict check (lossless)</text>
+    <path d="M330 463l7 7-7 7-7-7z" class="pt"/><text x="344" y="474">delta-4 check (lossy)</text>
+    <circle cx="510" cy="470" r="6" class="pt-hi"/><text x="522" y="474">guarded RL (ours, final)</text>
+  </g>
+</svg>
+</div>
+<div class="fig-hint">Swipe the figure sideways to see all of it.</div>
+<figcaption><b>Figure 3. Speed against accuracy, frozen drafter, RTX 3090.</b> Bars are 95 % intervals. The dashed line is the accuracy gate that we set before the runs. The supervised methods (SFT start, full fine-tune) are fast but fall below the gate. Guarded RL is the only target-side method that gains speed and stays above the gate with both checks.</figcaption>
+</figure>
+
+<h3>Speed in tokens per second</h3>
+<div class="bars" role="img" aria-label="Tokens per second on one RTX 3090: plain decoding 37.0, DFlash strict 147.5, guarded RL strict 153.2, DFlash with delta-4 161.6, guarded RL with delta-4 170.8.">
+  <div class="bar"><span class="lbl">Plain decoding (no drafter)</span><span class="track"><span class="fill" style="display:block;width:20.6%"></span></span><span class="val">37.0</span></div>
+  <div class="bar"><span class="lbl">DFlash, strict</span><span class="track"><span class="fill" style="display:block;width:81.9%"></span></span><span class="val">147.5</span></div>
+  <div class="bar hi"><span class="lbl">Guarded RL, strict</span><span class="track"><span class="fill" style="display:block;width:85.1%"></span></span><span class="val">153.2</span></div>
+  <div class="bar"><span class="lbl">DFlash + delta-4</span><span class="track"><span class="fill" style="display:block;width:89.8%"></span></span><span class="val">161.6</span></div>
+  <div class="bar hi"><span class="lbl">Guarded RL + delta-4</span><span class="track"><span class="fill" style="display:block;width:94.9%"></span></span><span class="val">170.8</span></div>
+</div>
+<p class="small">Output tokens per second over 160 prompts, median of 3 passes. The DFlash rows come from one GPU window (2 December 2026); plain decoding comes from the 30 November 2026 window.</p>
+
+<h3>The control: where does the gain come from?</h3>
+<p>Our RL starts from the SFT adapter, which already has an acceptance gain. So is the gain from the draft term in the reward, or only from the start? We ran the same RL with the draft term off (lam = 0: reward = correct only).</p>
+<figure>
+<div class="fig">
+<svg viewBox="0 0 760 196" role="img" aria-label="Dot plot. Tokens per round change: SFT start plus 3.5 percent, RL without the draft term plus 2.0 percent, guarded RL plus 3.0 percent. Accuracy change: SFT start minus 1.34 points, RL without the draft term plus 0.54, guarded RL plus 0.18.">
+  <text x="250" y="22" font-size="13" font-weight="600" class="t-ink">Tokens per round (strict check)</text>
+  <text x="520" y="22" font-size="13" font-weight="600" class="t-ink">Accuracy change (points)</text>
+  <g class="grid">
+    <line x1="250" y1="36" x2="250" y2="156"/><line x1="294" y1="36" x2="294" y2="156"/><line x1="338" y1="36" x2="338" y2="156"/><line x1="382" y1="36" x2="382" y2="156"/><line x1="426" y1="36" x2="426" y2="156"/><line x1="470" y1="36" x2="470" y2="156"/>
+    <line x1="520" y1="36" x2="520" y2="156"/><line x1="562" y1="36" x2="562" y2="156"/><line x1="604" y1="36" x2="604" y2="156"/><line x1="688" y1="36" x2="688" y2="156"/><line x1="730" y1="36" x2="730" y2="156"/>
+  </g>
+  <line x1="646" y1="36" x2="646" y2="156" class="zero"/>
+  <g font-size="11.5" class="t-mute" text-anchor="middle">
+    <text x="250" y="174">0 %</text><text x="294" y="174">+1 %</text><text x="338" y="174">+2 %</text><text x="382" y="174">+3 %</text><text x="426" y="174">+4 %</text><text x="470" y="174">+5 %</text>
+    <text x="520" y="174">−3</text><text x="562" y="174">−2</text><text x="604" y="174">−1</text><text x="646" y="174">0</text><text x="688" y="174">+1</text><text x="730" y="174">+2</text>
+  </g>
+  <g font-size="12.5" class="t-ink">
+    <text x="4" y="64">SFT start (step 2)</text>
+    <text x="4" y="100">RL, draft term off (lam = 0)</text>
+    <text x="4" y="136" font-weight="700" class="t-acc">Guarded RL (final)</text>
+  </g>
+  <g class="ci"><line x1="355.6" y1="60" x2="452.4" y2="60"/><line x1="294" y1="96" x2="382" y2="96"/>
+    <line x1="544.8" y1="60" x2="633" y2="60"/><line x1="625.4" y1="96" x2="711.5" y2="96"/></g>
+  <g class="ci-hi"><line x1="342.4" y1="132" x2="421.6" y2="132"/><line x1="608.6" y1="132" x2="700.8" y2="132"/></g>
+  <circle cx="404" cy="60" r="6" class="pt"/><circle cx="338" cy="96" r="6" class="pt"/><circle cx="382" cy="132" r="7" class="pt-hi"/>
+  <circle cx="589.7" cy="60" r="6" class="pt"/><circle cx="668.7" cy="96" r="6" class="pt"/><circle cx="653.6" cy="132" r="7" class="pt-hi"/>
+  <g font-size="11.5" class="t-mute">
+    <text x="457" y="56">+3.5 %</text><text x="386" y="92">+2.0 %</text><text x="426" y="128" class="t-acc" font-weight="600">+3.0 %</text>
+    <text x="589.7" y="50" text-anchor="middle">−1.34</text><text x="715" y="92">+0.54</text><text x="705" y="128" class="t-acc" font-weight="600">+0.18</text>
+  </g>
+</svg>
+</div>
+<div class="fig-hint">Swipe the figure sideways to see all of it.</div>
+<figcaption><b>Figure 4. The lam = 0 control.</b> All three are measured against the original target on 2,240 problems; bars are 95 % intervals. Guarded RL against the control: <b>x1.010</b> tokens per round [1.0002, 1.020]. So the draft term adds about one third of the x1.030 gain. The other two thirds come from the SFT start. The RL keeps that gain (x0.995 against the SFT start) and wins back <b>+1.52 accuracy points</b> [+0.49, +2.59], McNemar p = 0.006.</figcaption>
+</figure>
+
+<h3>Per test set</h3>
+<div class="tbl"><table>
+  <tr><th>Set</th><th class="n">Accuracy, strict</th><th class="n">Throughput, strict</th><th class="n">Accuracy, + delta-4</th><th class="n">Throughput, + delta-4</th></tr>
+  <tr><td>GSM8K</td><td class="n">+0.15 <span class="ci-txt">[−1.06, +1.36]</span></td><td class="n">x0.975 <span class="ci-txt">[0.951, 0.999]</span></td><td class="n">−0.15 <span class="ci-txt">[−1.29, +0.99]</span></td><td class="n">x1.126 <span class="ci-txt">[1.086, 1.167]</span></td></tr>
+  <tr><td>MATH-500</td><td class="n">+1.00 <span class="ci-txt">[−1.60, +3.60]</span></td><td class="n">x1.013 <span class="ci-txt">[0.975, 1.051]</span></td><td class="n">+0.20 <span class="ci-txt">[−3.00, +3.40]</span></td><td class="n">x1.116 <span class="ci-txt">[1.073, 1.158]</span></td></tr>
+  <tr><td>HumanEval</td><td class="n">−3.05 <span class="ci-txt">[−7.93, +1.83]</span></td><td class="n">x1.025 <span class="ci-txt">[0.990, 1.063]</span></td><td class="n">−4.88 <span class="ci-txt">[−10.37, 0.00]</span></td><td class="n">x1.112 <span class="ci-txt">[1.061, 1.164]</span></td></tr>
+  <tr><td>MBPP</td><td class="n">+0.78 <span class="ci-txt">[−2.33, +3.89]</span></td><td class="n">x1.020 <span class="ci-txt">[0.972, 1.066]</span></td><td class="n">0.00 <span class="ci-txt">[−3.50, +3.50]</span></td><td class="n">x1.277 <span class="ci-txt">[1.109, 1.515]</span></td></tr>
+  <tr><td>MT-Bench (chat)</td><td class="n">not graded</td><td class="n">x1.049 <span class="ci-txt">[0.961, 1.120]</span></td><td class="n">not graded</td><td class="n">x1.165 <span class="ci-txt">[1.048, 1.263]</span></td></tr>
+</table></div>
+<p>All changes are against strict DFlash with the original target. <b>HumanEval is the weak set</b>: −3 to −5 points, not significant. The delta-4 check alone also loses 3.05 points there. On GSM8K the strict throughput is slightly lower (x0.975), although tokens per round go up; this is the one set where the speed interval does not include 1.</p>
+
+<!-- ============================ EXAMPLE ============================ -->
+<h2 id="example">A real example</h2>
+<!--EXAMPLE-START-->
+<p>Here is one GSM8K answer from the test run, decoded with the strict check. The bars show the tokens that each round committed (a full bar = 16). In the text, each shaded span is one round: the drafter guesses that the target kept, then one token that the target wrote itself (orange underline). Fewer, longer spans mean fewer passes of the target.</p>
+<div class="ex-q"><b>Question (GSM8K test, problem 495).</b> Charisma works for 8 hours every day. She has a timer to remind her to get up and walk for 5 minutes every hour she’s at work. After 5 days at the office, how many minutes has she walked? <span class="small">Correct answer: 200. Both models answer correctly.</span></div>
+<div class="ex-grid">
+<div class="ex"><h4>Original target</h4><div class="m">207 tokens · 36 rounds · <b>5.75</b> tokens per round · 2 full blocks of 16</div><div class="strip"><svg viewBox="0 0 360 32" preserveAspectRatio="none" role="img" aria-label="Tokens committed in each of 36 rounds"><rect x="1" y="15.1" width="8" height="16.9"/><rect x="11" y="28.2" width="8" height="3.8"/><rect x="21" y="24.5" width="8" height="7.5"/><rect x="31" y="26.4" width="8" height="5.6"/><rect x="41" y="30.1" width="8" height="1.9"/><rect x="51" y="24.5" width="8" height="7.5"/><rect x="61" y="28.2" width="8" height="3.8"/><rect x="71" y="28.2" width="8" height="3.8"/><rect x="81" y="2.0" width="8" height="30.0"/><rect x="91" y="28.2" width="8" height="3.8"/><rect x="101" y="24.5" width="8" height="7.5"/><rect x="111" y="24.5" width="8" height="7.5"/><rect x="121" y="30.1" width="8" height="1.9"/><rect x="131" y="20.8" width="8" height="11.2"/><rect x="141" y="30.1" width="8" height="1.9"/><rect x="151" y="18.9" width="8" height="13.1"/><rect x="161" y="22.6" width="8" height="9.4"/><rect x="171" y="24.5" width="8" height="7.5"/><rect x="181" y="15.1" width="8" height="16.9"/><rect x="191" y="24.5" width="8" height="7.5"/><rect x="201" y="13.2" width="8" height="18.8"/><rect x="211" y="24.5" width="8" height="7.5"/><rect x="221" y="28.2" width="8" height="3.8"/><rect x="231" y="20.8" width="8" height="11.2"/><rect x="241" y="9.5" width="8" height="22.5"/><rect x="251" y="22.6" width="8" height="9.4"/><rect x="261" y="15.1" width="8" height="16.9"/><rect x="271" y="11.4" width="8" height="20.6"/><rect x="281" y="26.4" width="8" height="5.6"/><rect x="291" y="18.9" width="8" height="13.1"/><rect x="301" y="30.1" width="8" height="1.9"/><rect x="311" y="28.2" width="8" height="3.8"/><rect x="321" y="20.8" width="8" height="11.2"/><rect x="331" y="2.0" width="8" height="30.0"/><rect x="341" y="15.1" width="8" height="16.9"/><rect x="351" y="7.6" width="8" height="24.4"/></svg></div><div class="txt"><span class="own">Let</span><span class="r a"><span>&#x27;s</span><span> break</span><span> this</span><span> down</span><span> step</span><span> by</span><span> step</span><span>.
+
+</span><span class="own">---
+
+</span></span><span class="r b"><span>###</span><span class="own"> Step</span></span><span class="r a"><span> </span><span>1</span><span>:</span><span class="own"> Determine</span></span><span class="r b"><span> how</span><span> many</span><span class="own"> hours</span></span><span class="r a"><span class="own"> Char</span></span><span class="r b"><span>isma</span><span> works</span><span> in</span><span class="own"> a</span></span><span class="r a"><span> day</span><span class="own">
+</span></span><span class="r b"><span>Char</span><span class="own">isma</span></span><span class="r a"><span> works</span><span> **</span><span>8</span><span> hours</span><span> every</span><span> day</span><span>**</span><span>.
+
+</span><span>---
+
+</span><span>###</span><span> Step</span><span> </span><span>2</span><span>:</span><span> Determine</span><span class="own"> how</span></span><span class="r b"><span> many</span><span class="own"> times</span></span><span class="r a"><span> she</span><span> walks</span><span> in</span><span class="own"> a</span></span><span class="r b"><span> day</span><span>
+</span><span>She</span><span class="own"> walks</span></span><span class="r a"><span class="own"> **</span></span><span class="r b"><span>5</span><span> minutes</span><span> every</span><span> hour</span><span>**</span><span class="own"> she</span></span><span class="r a"><span class="own">&#x27;s</span></span><span class="r b"><span> at</span><span> work</span><span>.
+
+</span><span>So</span><span>,</span><span> in</span><span class="own"> </span></span><span class="r a"><span>8</span><span> hours</span><span>,</span><span> she</span><span class="own"> walks</span></span><span class="r b"><span>:
+
+</span><span>$$</span><span>
+</span><span class="own">8</span></span><span class="r a"><span> \</span><span>text</span><span>{</span><span> hours</span><span>}</span><span> \</span><span>times</span><span> </span><span class="own">1</span></span><span class="r b"><span> \</span><span>text</span><span>{</span><span class="own"> walk</span></span><span class="r a"><span> per</span><span> hour</span><span>}</span><span> =</span><span> </span><span>8</span><span> \</span><span>text</span><span>{</span><span class="own"> walks</span></span><span class="r b"><span>}
+</span><span>$$</span><span>
+
+</span><span class="own">Each</span></span><span class="r a"><span> walk</span><span class="own"> is</span></span><span class="r b"><span> **</span><span>5</span><span> minutes</span><span>**,</span><span> so</span><span class="own">:
+
+</span></span><span class="r a"><span>$$</span><span>
+</span><span>8</span><span> \</span><span>text</span><span>{</span><span> walks</span><span>}</span><span> \</span><span>times</span><span> </span><span class="own">5</span></span><span class="r b"><span> \</span><span>text</span><span>{</span><span> minutes</span><span class="own">}</span></span><span class="r a"><span> =</span><span> </span><span>4</span><span>0</span><span> \</span><span>text</span><span>{</span><span> minutes</span><span class="own"> per</span></span><span class="r b"><span> day</span><span>}
+</span><span>$$</span><span>
+
+</span><span>---
+
+</span><span>###</span><span> Step</span><span> </span><span>3</span><span>:</span><span class="own"> Determine</span></span><span class="r a"><span> how</span><span> many</span><span class="own"> minutes</span></span><span class="r b"><span> she</span><span> walks</span><span> in</span><span> </span><span>5</span><span> days</span><span class="own">
+</span></span><span class="r a"><span class="own">$$</span></span><span class="r b"><span>
+</span><span class="own">4</span></span><span class="r a"><span>0</span><span> \</span><span>text</span><span>{</span><span> minutes</span><span class="own">/day</span></span><span class="r b"><span>}</span><span> \</span><span>times</span><span> </span><span>5</span><span> \</span><span>text</span><span>{</span><span> days</span><span>}</span><span> =</span><span> </span><span>2</span><span>0</span><span>0</span><span class="own"> \</span></span><span class="r a"><span>text</span><span>{</span><span> minutes</span><span>}
+</span><span>$$</span><span>
+
+</span><span>---
+
+</span><span>###</span><span class="own"> Final</span></span><span class="r b"><span> Answer</span><span>:
+</span><span>$$</span><span>
+</span><span>\</span><span>boxed</span><span>{</span><span>2</span><span>0</span><span>0</span><span>}
+</span><span>$$</span></span></div></div>
+<div class="ex hi"><h4>Guarded RL target</h4><div class="m">220 tokens · 35 rounds · <b>6.29</b> tokens per round · 2 full blocks of 16</div><div class="strip"><svg viewBox="0 0 360 32" preserveAspectRatio="none" role="img" aria-label="Tokens committed in each of 35 rounds"><rect x="1" y="26.4" width="8" height="5.6"/><rect x="11" y="13.2" width="8" height="18.8"/><rect x="21" y="24.5" width="8" height="7.5"/><rect x="31" y="26.4" width="8" height="5.6"/><rect x="41" y="30.1" width="8" height="1.9"/><rect x="51" y="24.5" width="8" height="7.5"/><rect x="61" y="28.2" width="8" height="3.8"/><rect x="71" y="26.4" width="8" height="5.6"/><rect x="81" y="28.2" width="8" height="3.8"/><rect x="91" y="2.0" width="8" height="30.0"/><rect x="101" y="24.5" width="8" height="7.5"/><rect x="111" y="30.1" width="8" height="1.9"/><rect x="121" y="22.6" width="8" height="9.4"/><rect x="131" y="30.1" width="8" height="1.9"/><rect x="141" y="20.8" width="8" height="11.2"/><rect x="151" y="30.1" width="8" height="1.9"/><rect x="161" y="15.1" width="8" height="16.9"/><rect x="171" y="17.0" width="8" height="15.0"/><rect x="181" y="17.0" width="8" height="15.0"/><rect x="191" y="24.5" width="8" height="7.5"/><rect x="201" y="13.2" width="8" height="18.8"/><rect x="211" y="24.5" width="8" height="7.5"/><rect x="221" y="28.2" width="8" height="3.8"/><rect x="231" y="20.8" width="8" height="11.2"/><rect x="241" y="9.5" width="8" height="22.5"/><rect x="251" y="9.5" width="8" height="22.5"/><rect x="261" y="24.5" width="8" height="7.5"/><rect x="271" y="9.5" width="8" height="22.5"/><rect x="281" y="26.4" width="8" height="5.6"/><rect x="291" y="15.1" width="8" height="16.9"/><rect x="301" y="28.2" width="8" height="3.8"/><rect x="311" y="20.8" width="8" height="11.2"/><rect x="321" y="2.0" width="8" height="30.0"/><rect x="331" y="9.5" width="8" height="22.5"/><rect x="341" y="5.8" width="8" height="26.2"/></svg></div><div class="txt"><span class="own">Let</span><span class="r a"><span>&#x27;s</span><span> break</span><span class="own"> down</span></span><span class="r b"><span> the</span><span> problem</span><span> step</span><span> by</span><span> step</span><span>.
+
+</span><span>---
+
+</span><span>###</span><span> **</span><span class="own">Step</span></span><span class="r a"><span> </span><span>1</span><span>:</span><span class="own"> Determine</span></span><span class="r b"><span> how</span><span> many</span><span class="own"> hours</span></span><span class="r a"><span class="own"> Char</span></span><span class="r b"><span>isma</span><span> works</span><span> in</span><span class="own"> a</span></span><span class="r a"><span> day</span><span class="own">.</span></span><span class="r b"><span>**
+
+</span><span>Char</span><span class="own">isma</span></span><span class="r a"><span> works</span><span class="own"> **</span></span><span class="r b"><span>8</span><span> hours</span><span> every</span><span> day</span><span>**</span><span>.
+
+</span><span>---
+
+</span><span>###</span><span> **</span><span>Step</span><span> </span><span>2</span><span>:</span><span> Determine</span><span> how</span><span class="own"> many</span></span><span class="r a"><span> times</span><span> she</span><span> walks</span><span class="own"> in</span></span><span class="r b"><span class="own"> a</span></span><span class="r a"><span> day</span><span>.</span><span>**
+
+</span><span>She</span><span class="own"> walks</span></span><span class="r b"><span class="own"> **</span></span><span class="r a"><span>5</span><span> minutes</span><span> every</span><span> hour</span><span>**</span><span class="own"> she</span></span><span class="r b"><span class="own"> is</span></span><span class="r a"><span> at</span><span> work</span><span>.
+
+</span><span>So</span><span>,</span><span> in</span><span> **</span><span>8</span><span class="own"> hours</span></span><span class="r b"><span>**,</span><span> she</span><span> walks</span><span>:
+
+</span><span>$$</span><span>
+</span><span>8</span><span class="own"> \</span></span><span class="r a"><span>text</span><span>{</span><span> hours</span><span>}</span><span> \</span><span>times</span><span> </span><span class="own">1</span></span><span class="r b"><span> \</span><span>text</span><span>{</span><span class="own"> walk</span></span><span class="r a"><span> per</span><span> hour</span><span>}</span><span> =</span><span> </span><span>8</span><span> \</span><span>text</span><span>{</span><span class="own"> walks</span></span><span class="r b"><span>}
+</span><span>$$</span><span>
+
+</span><span class="own">Each</span></span><span class="r a"><span> walk</span><span class="own"> is</span></span><span class="r b"><span> **</span><span>5</span><span> minutes</span><span>**,</span><span> so</span><span class="own">:
+
+</span></span><span class="r a"><span>$$</span><span>
+</span><span>8</span><span> \</span><span>text</span><span>{</span><span> walks</span><span>}</span><span> \</span><span>times</span><span> </span><span class="own">5</span></span><span class="r b"><span> \</span><span>text</span><span>{</span><span> minutes</span><span> per</span><span> walk</span><span>}</span><span> =</span><span> </span><span>4</span><span>0</span><span class="own"> \</span></span><span class="r a"><span>text</span><span>{</span><span> minutes</span><span class="own"> per</span></span><span class="r b"><span> day</span><span>}
+</span><span>$$</span><span>
+
+</span><span>---
+
+</span><span>###</span><span> **</span><span>Step</span><span> </span><span>3</span><span>:</span><span class="own"> Determine</span></span><span class="r a"><span> how</span><span> many</span><span class="own"> minutes</span></span><span class="r b"><span> she</span><span> walks</span><span> in</span><span> </span><span>5</span><span> days</span><span>.</span><span>**
+
+</span><span class="own">$$</span></span><span class="r a"><span>
+</span><span class="own">4</span></span><span class="r b"><span>0</span><span> \</span><span>text</span><span>{</span><span> minutes</span><span class="own">/day</span></span><span class="r a"><span>}</span><span> \</span><span>times</span><span> </span><span>5</span><span> \</span><span>text</span><span>{</span><span> days</span><span>}</span><span> =</span><span> </span><span>2</span><span>0</span><span>0</span><span class="own"> \</span></span><span class="r b"><span>text</span><span>{</span><span> minutes</span><span>}
+</span><span>$$</span><span>
+
+</span><span>---
+
+</span><span>###</span><span> ✅</span><span> **</span><span class="own">Final</span></span><span class="r a"><span> Answer</span><span>:</span><span>**
+
+</span><span>$$</span><span>
+</span><span>\</span><span>boxed</span><span>{</span><span>2</span><span>0</span><span>0</span><span>}
+</span><span>$$</span></span></div></div>
+</div>
+<div class="ex-legend"><span><span class="sw" style="background:var(--ra)"></span><span class="sw" style="background:var(--rb)"></span>one round each</span><span><span class="sw" style="box-shadow:inset 0 -3px 0 var(--warn)"></span>token that the target wrote itself</span></div>
+<p class="small" style="margin-top:12px">The guarded RL answer is 13 tokens longer, but it needs 1 round fewer (3% fewer). Tokens per round: x1.093. How we picked this answer: a fixed rule over 210 GSM8K problems where both answers are correct and have a similar length; the rule takes the problem at the 75th percentile of the gain. So this gain is larger than the average gain on GSM8K (x1.027 over all 1,319 problems). Source: <code>site/assets/example-rounds.json</code>, made by <code>scripts/project_page_example.py</code>.</p>
+<!--EXAMPLE-END-->
+
+<!-- ============================ FAILED ============================ -->
+<h2 id="failed">What did not work</h2>
+<p>Most lines of work failed. We report them, because each one shaped the final method.</p>
+<div class="cards">
+  <div class="card"><h4>Teacher-forced near-tie training</h4><p class="res">gained blocks = lost blocks</p><p>Six variants of fixed-text training of the target (margin loss, prefix loss, distillation, sequence-level and feature-side losses). Best net change +0.4 % on new prompts.</p></div>
+  <div class="card"><h4>SFT on drafter-written text</h4><p class="res">x1.035 tokens / round, −1.34 points</p><p>Faster, but the target copied some of the drafter's mistakes. It became the start point of the final RL.</p></div>
+  <div class="card"><h4>Full fine-tune</h4><p class="res">x1.194 throughput, −5.36 points</p><p>The fastest stack, but most of the speed came from shorter answers, and accuracy fell far below the gate.</p></div>
+  <div class="card"><h4>Learned judges for the relaxed check</h4><p class="res">no safety signal (AUC 0.45–0.64)</p><p>Judges, meaning checks and fragility gates could not tell safe from harmful relaxed tokens. The harm is a property of the prompt: about 53 prompts change with any small text change.</p></div>
+  <div class="card"><h4>Start the drafter earlier</h4><p class="res">best online rule x0.959</p><p>An oracle start gave x1.048, but no rule that runs without the answer came close. NO-GO.</p></div>
+  <div class="card"><h4>Another drafter pair (DSpark)</h4><p class="res">−1.4 to −2.1 points</p><p>Target SFT on DSpark rollouts lost accuracy. Its relaxed-rule gain was mostly on ungraded chat prompts.</p></div>
+</div>
+
+<!-- ============================ TAKEAWAYS ============================ -->
+<h2 id="takeaways">Take-aways</h2>
+<ol class="take">
+  <li><b>Check correctness on the model's own output during training.</b> The guarded reward (wrong answer = 0) was the first target-side method that passed the accuracy gate. It won back +1.5 points and kept the speed gain.</li>
+  <li><b>Fixed-text training of the target does not generalize.</b> It flips tokens on training text, but on new prompts it loses as many blocks as it gains.</li>
+  <li><b>Run the control.</b> Without the lam = 0 run, we would credit the full x1.030 to the draft term. The true share is about one third.</li>
+  <li><b>Measure rounds, length and wall time, not only acceptance.</b> Shorter or longer answers change the speed numbers. The full fine-tune looked fastest because its answers were shorter.</li>
+  <li><b>Small development sets mislead.</b> 96 development prompts showed −4.2 points for the final adapter. The 2,240-problem test showed +0.18. Pass rules that we wrote before the runs kept the claims honest.</li>
+  <li><b>Relaxed checks are lossy, and the harm depends on the prompt.</b> No judge that we trained could predict it.</li>
+</ol>
+
+<h3>Limits</h3>
+<ul>
+  <li>All results use greedy decoding. We did not test sampling (temperature above 0).</li>
+  <li>MT-Bench (chat) is timed, but not graded. Only the KL penalty protects chat quality.</li>
+  <li>HumanEval loses 3 to 5 points (not significant). We did not set a per-set gate.</li>
+  <li>We did not run RL from the original target (without the SFT start).</li>
+  <li>We did not compare against lossless draft trees for DFlash (DDTree, BASTION), which are the strong comparators.</li>
+  <li>Novelty is a weak claim. We found no paper that trains the target with RL so that a fixed drafter accepts more of its output, but the parts are known (see below).</li>
+</ul>
+
+<h3>Future work</h3>
+<ul>
+  <li>RL from the original target, and a longer RL run, to find what the draft term alone can give.</li>
+  <li>A lossless draft tree from one frozen-drafter call, with the RL target on top.</li>
+  <li>For code: the strict check until the code block opens, and the relaxed check after it.</li>
+  <li>A graded chat set, and tests with sampling.</li>
+</ul>
+
+<!-- ============================ RELATED ============================ -->
+<h2 id="related">Related work</h2>
+<div class="tbl"><table>
+  <tr><th>Part</th><th>Known from</th><th>Our position</th></tr>
+  <tr><td>RL with an acceptance-length reward</td><td>Drafter side only: <a href="https://arxiv.org/abs/2609.24150">Acceptance-Aware Draft Model Training</a>, <a href="https://arxiv.org/abs/2610.29527">RCSD</a>, <a href="https://arxiv.org/abs/2509.22134">GTO</a>, <a href="https://arxiv.org/abs/2605.14978">PPOW</a></td><td>We apply it to the <b>target</b>, with a frozen drafter</td></tr>
+  <tr><td>Correctness-gated efficiency reward</td><td><a href="https://arxiv.org/abs/2502.04463">Arora and Zanette</a>, Short-RL</td><td>Same gate idea; new efficiency term (draftability)</td></tr>
+  <tr><td>Target trained to be easier to draft</td><td>Medusa-2 joint training (SFT, self-distillation)</td><td>We use on-policy RL and keep the drafter frozen</td></tr>
+  <tr><td>Relaxed acceptance</td><td><a href="https://arxiv.org/abs/2609.02897">Margins Not Windows</a>, <a href="https://arxiv.org/abs/2511.22972">FLy</a>, <a href="https://arxiv.org/abs/2504.20039">AutoJudge</a>, <a href="https://arxiv.org/abs/2501.19309">Judge Decoding</a></td><td>Not new; we give a controlled measurement on a block drafter</td></tr>
+  <tr><td>Lossless draft trees for DFlash</td><td><a href="https://arxiv.org/abs/2604.12989">DDTree</a>, <a href="https://arxiv.org/abs/2605.29727">BASTION</a></td><td>Not run; future work</td></tr>
+</table></div>
+
+<details>
+<summary>All 16 lines of work, 10 October to 3 December 2026</summary>
+<div class="tbl"><table>
+  <tr><th>Line</th><th>Dates</th><th>Side</th><th>What</th><th>Key result</th><th>Verdict</th></tr>
+  <tr><td>1</td><td>10–12 Oct</td><td>target</td><td>margin + KL LoRA, layers 34–35</td><td>throughput −0.24 %</td><td>no gain</td></tr>
+  <tr><td>2</td><td>12 Oct</td><td>target</td><td>prefix loss with a KL limit</td><td>no checkpoint inside the KL limit</td><td>no gain</td></tr>
+  <tr><td>3</td><td>17 Oct</td><td>target</td><td>minimum-drift prefix distillation</td><td>speed x1.006 [0.986, 1.016]</td><td>no useful gain</td></tr>
+  <tr><td>4</td><td>18–19 Oct</td><td>target</td><td>checked-token cross-entropy</td><td>plan only</td><td>not run</td></tr>
+  <tr><td>5</td><td>19–22 Oct</td><td>target</td><td>sequence-level and feature-side drift</td><td>dev x1.056; official evaluator 0.99–1.01</td><td>gain does not transfer</td></tr>
+  <tr><td>6</td><td>22–25 Oct</td><td>target</td><td>simple drift, flip-and-protect</td><td>block replay x1.002–1.004</td><td>flat</td></tr>
+  <tr><td>7</td><td>26–27 Oct</td><td>drafter + target</td><td>co-align: drafter trained, then target</td><td>target x0.99–1.01</td><td>target null</td></tr>
+  <tr><td>8</td><td>27–29 Oct</td><td>check</td><td>relaxed check delta-4, learned judges</td><td>x1.097 throughput, −0.85 points; judges add nothing</td><td>lossy gain</td></tr>
+  <tr><td>9</td><td>28–29 Oct</td><td>mixed</td><td>overnight batch (best-of-8, full fine-tune, others)</td><td>best-of-8 x1.013; full fine-tune −4.15 points</td><td>mostly fail</td></tr>
+  <tr><td>11</td><td>12 Nov</td><td>drafter</td><td>rollout recipes for the drafter</td><td>best x0.996</td><td>null</td></tr>
+  <tr><td>12</td><td>13 Nov</td><td>drafter + check</td><td>trained drafter + delta-4</td><td>x1.163, −0.22 points</td><td>record only*</td></tr>
+  <tr><td>13</td><td>18–20 Nov</td><td>target</td><td>SFT on drafter-led rollouts</td><td>x1.035 tokens per round, −1.34 points</td><td>costs accuracy</td></tr>
+  <tr><td>9b</td><td>20 Nov</td><td>target</td><td>full fine-tune on the 3090</td><td>x1.054, −3.35 points</td><td>fail</td></tr>
+  <tr><td>14</td><td>14–18 Nov</td><td>drafter</td><td>drafter trained on 40 K relaxed rollouts</td><td>x1.010 (not significant)</td><td>no gain</td></tr>
+  <tr><td>15</td><td>20–30 Nov</td><td>target + other drafter</td><td>DSpark pair: port, rollouts, LoRA, relaxed rule</td><td>−1.4 to −2.1 points; relaxed gain mostly on chat</td><td>fail</td></tr>
+  <tr><td>16</td><td>30 Nov–2 Dec</td><td>target</td><td><b>guarded RL LoRA (this page)</b></td><td>x1.039, +0.18 points; + delta-4 x1.159, −0.40 points</td><td><span class="chip pass">pass</span></td></tr>
+  <tr><td>–</td><td>2 Dec</td><td>decoder</td><td>earlier drafter start</td><td>oracle x1.048; best online rule x0.959</td><td>NO-GO</td></tr>
+  <tr><td>–</td><td>17–30 Nov</td><td>analysis</td><td>failure cases, positions, miss types</td><td>60 % of misses at word starts; synonym ceiling x1.020</td><td>input to 13–16</td></tr>
+</table></div>
+<p class="small" style="padding:10px 0 4px">* From 2 December 2026, the project rule is: the drafter stays frozen with its original weights. Lines that trained a drafter are kept as a record only; no final result uses a trained drafter. Line 10 was a numbering gap. The <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/experiment-catalog-2026-11-10.md">experiment catalog</a> has one entry per run, with dates, method and evidence files.</p>
+</details>
+
+<!-- ============================ CODE ============================ -->
+<h2 id="code">Code, weights and how to repeat</h2>
+<p>The code is on <a href="https://github.com/vipenl26/dflash-target-drift">GitHub</a>. The target LoRA adapters are on <a href="https://huggingface.co/vipenl26/dflash-target-drift">Hugging Face</a>. Both repositories are private for now. There are no drafter weights: use the original DFlash drafter.</p>
+<pre><code>from transformers import AutoModelForCausalLM
+from peft import PeftModel
+
+base = AutoModelForCausalLM.from_pretrained(
+    "Qwen/Qwen3-4B", revision="1cfa9a7208912126459214e8b04321603b3df60c",
+    torch_dtype="bfloat16")
+model = PeftModel.from_pretrained(
+    base, "vipenl26/dflash-target-drift", subfolder="guarded-rl-main")
+model = model.merge_and_unload()   # use as the target in the DFlash loop</code></pre>
+<div class="tbl"><table>
+  <tr><th>Path in the repository</th><th>Content</th></tr>
+  <tr><td><code>scripts/guarded_rl.py</code>, <code>scripts/grl_reward.py</code></td><td>Guarded RL training and the reward (block replay under the frozen drafter)</td></tr>
+  <tr><td><code>results/guarded-rl-v1/</code></td><td>Training runners; <code>SMOKE=1</code> gives a 2-step test run</td></tr>
+  <tr><td><code>results/grl-3090/</code>, <code>results/grl-relax-3090/</code></td><td>Evaluation chains (strict and delta-4): smoke check, full sets, GPU gate, 3-pass speed, report</td></tr>
+  <tr><td><code>configs/vd-v1/delta-4-k1-m2-ledger.json</code></td><td>The delta-4 relaxed check</td></tr>
+  <tr><td><code>docs/final-report-2026-12-03.md</code></td><td>Full report: method, all results, lessons</td></tr>
+  <tr><td><code>tests/</code></td><td>CPU tests (<code>pytest tests</code>)</td></tr>
+</table></div>
+<div class="tbl"><table>
+  <tr><th>Adapter on Hugging Face</th><th>What</th></tr>
+  <tr><td><code>guarded-rl-main</code></td><td>Final result: guarded RL, step 300</td></tr>
+  <tr><td><code>guarded-rl-lam0</code></td><td>Control: same RL, reward = correct only</td></tr>
+  <tr><td><code>g8k0-sft</code></td><td>SFT on drafter-led rollouts (the RL start)</td></tr>
+  <tr><td><code>dspark-g4-w1</code>, <code>dspark-g4-w3</code></td><td>SFT on DSpark rollouts (failed line, for reference)</td></tr>
+</table></div>
+
+<h2 id="refs">References</h2>
+<ul class="refs">
+  <li>DFlash block drafter: <a href="https://arxiv.org/abs/2602.06036">arXiv 2602.06036</a>, <a href="https://z-lab.ai/projects/dflash/">project page</a>, <a href="https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16">drafter weights</a>.</li>
+  <li>Qwen3-4B target: <a href="https://huggingface.co/Qwen/Qwen3-4B">Hugging Face</a>.</li>
+  <li>Correctness-gated efficiency reward: Arora and Zanette, <a href="https://arxiv.org/abs/2502.04463">arXiv 2502.04463</a>.</li>
+  <li>Relaxed acceptance: <a href="https://arxiv.org/abs/2609.02897">Margins Not Windows</a>, <a href="https://arxiv.org/abs/2511.22972">FLy</a>, <a href="https://arxiv.org/abs/2504.20039">AutoJudge</a>, <a href="https://arxiv.org/abs/2501.19309">Judge Decoding</a>.</li>
+  <li>Draft trees for DFlash: <a href="https://arxiv.org/abs/2604.12989">DDTree</a>, <a href="https://arxiv.org/abs/2605.29727">BASTION</a>.</li>
+  <li>Acceptance-length rewards for drafters: <a href="https://arxiv.org/abs/2609.24150">arXiv 2609.24150</a>, <a href="https://arxiv.org/abs/2610.29527">RCSD</a>, <a href="https://arxiv.org/abs/2509.22134">GTO</a>, <a href="https://arxiv.org/abs/2605.14978">PPOW</a>.</li>
+</ul>
+
+<footer>
+  Target Drift · course project M26CS3.406, IIIT Hyderabad · page written on 7 December 2026 (IST).<br>
+  All numbers come from the result files in the repository (<code>results/*/report.md</code>) and the <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md">final report</a>.
+</footer>
+
+</div>
+</body>
+</html>
