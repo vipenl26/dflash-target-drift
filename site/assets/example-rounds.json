@@ -1,0 +1,1888 @@
+{
+ "generated": "2026-12-07 10:11 IST",
+ "dataset": "gsm8k",
+ "index": 495,
+ "selection_rule": "Candidates: GSM8K prompts where both arms completed (stop token reached), both are graded correct, both outputs have 100 to 260 tokens, |guarded_rl tokens / original tokens - 1| <= 0.10, and guarded_rl has more tokens per round (output tokens / verifier rounds). ratio = tokens per round of guarded_rl / tokens per round of original. Pick: the candidate whose ratio is closest to the 75th percentile of the candidate ratios (numpy.percentile, linear); ties go to the lowest index. Deterministic, no random numbers.",
+ "stats": {
+  "candidates": 210,
+  "median_ratio": 1.0529731518245415,
+  "p75_ratio": 1.0928226363008973,
+  "chosen_ratio": 1.093167701863354,
+  "pooled_gsm8k_ratio": 1.0271698016275421,
+  "pooled_gsm8k_ratio_committed": 1.0272021578133512,
+  "pooled_prompts": 1319
+ },
+ "question": "Charisma works for 8 hours every day.  She has a timer to remind her to get up and walk for 5 minutes every hour she’s at work.  After 5 days at the office, how many minutes has she walked?",
+ "gold_answer": "200",
+ "layout": "prefill_token = the target's own first token (from the prefill, before round 1). rounds[r] = the tokens that verifier round r committed: accepted drafter guesses, then one token the target wrote itself (own=true). The final round can lose its own token to the stop cut. end=true marks the stop token (<|im_end|>, empty text). tokens_per_round = output_tokens / n_rounds (output_tokens includes the prefill token and the stop token).",
+ "arms": {
+  "original": {
+   "output_tokens": 207,
+   "n_rounds": 36,
+   "tokens_per_round": 5.75,
+   "correct": true,
+   "prefill_token": {
+    "t": "Let",
+    "own": true
+   },
+   "rounds": [
+    [
+     {
+      "t": "'s",
+      "own": false
+     },
+     {
+      "t": " break",
+      "own": false
+     },
+     {
+      "t": " this",
+      "own": false
+     },
+     {
+      "t": " down",
+      "own": false
+     },
+     {
+      "t": " step",
+      "own": false
+     },
+     {
+      "t": " by",
+      "own": false
+     },
+     {
+      "t": " step",
+      "own": false
+     },
+     {
+      "t": ".\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " Step",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "1",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": " Determine",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " how",
+      "own": false
+     },
+     {
+      "t": " many",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " Char",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "isma",
+      "own": false
+     },
+     {
+      "t": " works",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " a",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "Char",
+      "own": false
+     },
+     {
+      "t": "isma",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " works",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": false
+     },
+     {
+      "t": " every",
+      "own": false
+     },
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": "**",
+      "own": false
+     },
+     {
+      "t": ".\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " Step",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "2",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": " Determine",
+      "own": false
+     },
+     {
+      "t": " how",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " many",
+      "own": false
+     },
+     {
+      "t": " times",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " she",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " a",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "She",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " **",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": " every",
+      "own": false
+     },
+     {
+      "t": " hour",
+      "own": false
+     },
+     {
+      "t": "**",
+      "own": false
+     },
+     {
+      "t": " she",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "'s",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " at",
+      "own": false
+     },
+     {
+      "t": " work",
+      "own": false
+     },
+     {
+      "t": ".\n\n",
+      "own": false
+     },
+     {
+      "t": "So",
+      "own": false
+     },
+     {
+      "t": ",",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": false
+     },
+     {
+      "t": ",",
+      "own": false
+     },
+     {
+      "t": " she",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": ":\n\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "times",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "1",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " walk",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " per",
+      "own": false
+     },
+     {
+      "t": " hour",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " =",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n\n",
+      "own": false
+     },
+     {
+      "t": "Each",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " walk",
+      "own": false
+     },
+     {
+      "t": " is",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "**,",
+      "own": false
+     },
+     {
+      "t": " so",
+      "own": false
+     },
+     {
+      "t": ":\n\n",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "times",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " =",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "4",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": " per",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " Step",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "3",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": " Determine",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " how",
+      "own": false
+     },
+     {
+      "t": " many",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " she",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " days",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "$$",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "4",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "/day",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "times",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " days",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " =",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "2",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " Final",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " Answer",
+      "own": false
+     },
+     {
+      "t": ":\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "\\",
+      "own": false
+     },
+     {
+      "t": "boxed",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": "2",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "",
+      "own": false,
+      "end": true
+     }
+    ]
+   ]
+  },
+  "guarded_rl": {
+   "output_tokens": 220,
+   "n_rounds": 35,
+   "tokens_per_round": 6.285714285714286,
+   "correct": true,
+   "prefill_token": {
+    "t": "Let",
+    "own": true
+   },
+   "rounds": [
+    [
+     {
+      "t": "'s",
+      "own": false
+     },
+     {
+      "t": " break",
+      "own": false
+     },
+     {
+      "t": " down",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " the",
+      "own": false
+     },
+     {
+      "t": " problem",
+      "own": false
+     },
+     {
+      "t": " step",
+      "own": false
+     },
+     {
+      "t": " by",
+      "own": false
+     },
+     {
+      "t": " step",
+      "own": false
+     },
+     {
+      "t": ".\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "Step",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "1",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": " Determine",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " how",
+      "own": false
+     },
+     {
+      "t": " many",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " Char",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "isma",
+      "own": false
+     },
+     {
+      "t": " works",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " a",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": ".",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "**\n\n",
+      "own": false
+     },
+     {
+      "t": "Char",
+      "own": false
+     },
+     {
+      "t": "isma",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " works",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": false
+     },
+     {
+      "t": " every",
+      "own": false
+     },
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": "**",
+      "own": false
+     },
+     {
+      "t": ".\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "Step",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "2",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": " Determine",
+      "own": false
+     },
+     {
+      "t": " how",
+      "own": false
+     },
+     {
+      "t": " many",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " times",
+      "own": false
+     },
+     {
+      "t": " she",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " a",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": ".",
+      "own": false
+     },
+     {
+      "t": "**\n\n",
+      "own": false
+     },
+     {
+      "t": "She",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " **",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": " every",
+      "own": false
+     },
+     {
+      "t": " hour",
+      "own": false
+     },
+     {
+      "t": "**",
+      "own": false
+     },
+     {
+      "t": " she",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " is",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " at",
+      "own": false
+     },
+     {
+      "t": " work",
+      "own": false
+     },
+     {
+      "t": ".\n\n",
+      "own": false
+     },
+     {
+      "t": "So",
+      "own": false
+     },
+     {
+      "t": ",",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "**,",
+      "own": false
+     },
+     {
+      "t": " she",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": ":\n\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " hours",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "times",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "1",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " walk",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " per",
+      "own": false
+     },
+     {
+      "t": " hour",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " =",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n\n",
+      "own": false
+     },
+     {
+      "t": "Each",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " walk",
+      "own": false
+     },
+     {
+      "t": " is",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "**,",
+      "own": false
+     },
+     {
+      "t": " so",
+      "own": false
+     },
+     {
+      "t": ":\n\n",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "8",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "times",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": " per",
+      "own": false
+     },
+     {
+      "t": " walk",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " =",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "4",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": " per",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " day",
+      "own": false
+     },
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "Step",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "3",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": " Determine",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " how",
+      "own": false
+     },
+     {
+      "t": " many",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " she",
+      "own": false
+     },
+     {
+      "t": " walks",
+      "own": false
+     },
+     {
+      "t": " in",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " days",
+      "own": false
+     },
+     {
+      "t": ".",
+      "own": false
+     },
+     {
+      "t": "**\n\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "4",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "/day",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "times",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "5",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": false
+     },
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " days",
+      "own": false
+     },
+     {
+      "t": "}",
+      "own": false
+     },
+     {
+      "t": " =",
+      "own": false
+     },
+     {
+      "t": " ",
+      "own": false
+     },
+     {
+      "t": "2",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": " \\",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": " minutes",
+      "own": false
+     },
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n\n",
+      "own": false
+     },
+     {
+      "t": "---\n\n",
+      "own": false
+     },
+     {
+      "t": "###",
+      "own": false
+     },
+     {
+      "t": "",
+      "own": false
+     },
+     {
+      "t": " ✅",
+      "own": false
+     },
+     {
+      "t": " **",
+      "own": false
+     },
+     {
+      "t": "Final",
+      "own": true
+     }
+    ],
+    [
+     {
+      "t": " Answer",
+      "own": false
+     },
+     {
+      "t": ":",
+      "own": false
+     },
+     {
+      "t": "**\n\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "\n",
+      "own": false
+     },
+     {
+      "t": "\\",
+      "own": false
+     },
+     {
+      "t": "boxed",
+      "own": false
+     },
+     {
+      "t": "{",
+      "own": false
+     },
+     {
+      "t": "2",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": "0",
+      "own": false
+     },
+     {
+      "t": "}\n",
+      "own": false
+     },
+     {
+      "t": "$$",
+      "own": false
+     },
+     {
+      "t": "",
+      "own": false,
+      "end": true
+     }
+    ]
+   ]
+  }
+ }
+}
