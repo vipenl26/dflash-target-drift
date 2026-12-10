@@ -1,56 +1,121 @@
 # Target Drift
 
-Make speculative decoding faster by training the **target** model, with the
-drafter kept frozen. Target Qwen/Qwen3-4B, drafter z-lab/Qwen3-4B-DFlash-b16
-(DFlash block drafter, 15 guesses per block). Course project (M26CS3.406),
-10 October to 3 December 2026.
+Can we change the big model so that a frozen drafter guesses it better?
 
-**Blog (project page): https://vipenl26.github.io/dflash-target-drift/** (source `site/index.html`;
-published from the `gh-pages` branch, which holds only that page).
-**Final report: [docs/final-report-2026-12-03.md](docs/final-report-2026-12-03.md)**
-(results, method, lessons learned, release, and the 10-slide outline for the
-final evaluation).
-**All experiments, one entry per run: [docs/experiment-catalog-2026-11-10.md](docs/experiment-catalog-2026-11-10.md)**
-(sections 1 to 32, 10 October to 3 December 2026).
+Big model (target): Qwen/Qwen3-4B, revision 1cfa9a7. Drafter: z-lab/Qwen3-4B-DFlash-b16,
+revision b74e3a3 (DFlash block drafter, block 16: 15 guesses per block). The drafter is
+frozen in all runs. Course project, Programming AI Accelerators (M26CS3.406),
+IIIT Hyderabad, 2026.
 
-## Result
+- **Blog (project page): https://vipenl26.github.io/dflash-target-drift/** (source
+  `site/index.html`; published from the `gh-pages` branch).
+- **Slides:** [final evaluation, 4 December 2026](slides/3-final-evaluation.pptx). All three
+  decks are in [`slides/`](slides/).
+- **Final report:** [docs/final-report-2026-12-03.md](docs/final-report-2026-12-03.md).
+- **All experiments, one entry per run:** [docs/experiment-catalog-2026-11-10.md](docs/experiment-catalog-2026-11-10.md).
 
-Guarded-RL LoRA on the target (line 16), pinned DFlash drafter, RTX 3090,
-2,240 graded problems (GSM8K, MATH-500, HumanEval, MBPP) and 160 timed prompts
-(3 passes, exclusive GPU). Reference: strict DFlash with the original target.
+## Key take-aways (final evaluation)
 
-| System | Throughput | Wall time per answer | Tokens per round | Accuracy change |
-|---|---:|---:|---:|---:|
-| Guarded-RL target, strict rule (lossless) | x1.039 [1.005, 1.075] | -6.3 % | x1.030 [1.021, 1.039] | +0.18 pt [-0.89, +1.21] |
-| Guarded-RL target + delta-4 rule (lossy) | x1.159 [1.111, 1.209] | -14.7 % | x1.148 | -0.40 pt [-1.52, +0.71] |
-| Original target + delta-4 rule | x1.097 | - | x1.132 | -0.85 pt [-1.96, +0.31] |
+1. Changing the big model costs accuracy.
+2. The accept rule is the cheapest speed, but it can change answers.
+3. Check time per answer, not only accepted guesses.
 
-Both guarded-RL rows passed rules that were written before the runs. The lam = 0
-control shows that the draftability term of the reward adds x1.010 [1.0002, 1.020];
-the rest of the gain comes from the SFT start adapter (line 13), which the RL keeps
-while it wins back +1.52 accuracy points. Weak set: HumanEval (-3 to -5 points, not
-significant). See the final report, section 3.
+## Two levers, drafter frozen
+
+A small drafter guesses 15 tokens. The big model checks them in one pass. One wrong
+guess ends the block. DFlash is x3.97 faster than the big model alone.
+
+- **Lever A, change the big model.** The drafter leads the answers; the big model
+  learns from them (about 10 % drafter-only tokens). LoRA in layers 34-35 (the
+  "Eval 2 LoRA"), or a full finetune of all 36 layers. Strict check: the output is
+  exactly what the trained model writes alone.
+- **Lever B, change the check (delta-4).** At the first wrong guess, accept it if the
+  big model nearly agrees (gap at most 4 nats). Only if 1 later guess agrees; at most
+  2 per block; a budget per answer. Lossy: the output can change, so we measure
+  accuracy on every run. Rule file: `configs/vd-v1/delta-4-k1-m2-ledger.json`.
+
+Training data of the Eval 2 LoRA: 40,000 prompts (Nemotron Post-Training V2 +
+CodeAlpaca: chat 44 %, STEM 25 %, math 17 %, code 14 %). The frozen DFlash drafter
+writes each block; a wrong guess is kept if the big model's gap is at most 8 nats.
+Answers cut at 2,048 tokens are dropped (34,106 kept). LoRA SFT on layers 34-35,
+2 epochs. 44.8 M tokens, 10.3 % drafter-only tokens, 13-gram overlap check against
+all 5 test sets.
+
+## Results
+
+RTX 3090, greedy. Accuracy: 2,240 problems (GSM8K, MATH-500, HumanEval, MBPP).
+Speed: tokens per second, 160 prompts x 3 runs, GPU not shared. Reference: the
+original big model with the strict DFlash check. Accuracy intervals are 95 % paired
+bootstrap intervals; n.s. = not significant.
+
+| System | Check | Tokens per check | Speed | Time per answer | Accuracy (points) |
+|---|---|---:|---:|---:|---:|
+| Original (DFlash reference) | strict | 6.77 | x1.000 | x1.000 | 85.18 % correct |
+| Original | delta-4 (lossy) | x1.132 | **x1.097** | x0.934 | **-0.85** [-1.96, +0.31] |
+| Eval 2 LoRA (drafter-led answers) | strict | x1.035 | x1.110 | x0.966 (n.s.) | -1.34 [-2.41, -0.31] |
+| Eval 2 LoRA | delta-4 (lossy) | x1.161 | x1.185 | x0.861 | -2.90 [-4.15, -1.65] |
+| Full finetune (all 36 layers) | strict | x1.034 | x1.054 | x0.902 | -3.35 [-4.78, -1.92] |
+| Full finetune | delta-4 (lossy) | x1.155 | x1.194 | x0.807 | -5.36 [-6.88, -3.84] |
+
+- **The accept rule is the cheapest speed:** x1.097 with the original big model, and
+  the accuracy change is not significant.
+- **Speed partly from length:** the Eval 2 LoRA's answers are 7.3 % longer, so time
+  per answer falls only 3.4 % (not significant).
+- **The accuracy loss is real:** for both trained models the interval is below 0.
+  Training toward the drafter also changes the model's own choices, and some changes
+  break answers.
+
+### DSpark: a second official drafter (DeepSeek, block 7)
+
+- Free runs, the drafter writes alone (256 prompts): loops in 41 % of answers, against
+  93 % for DFlash (67 % at block 7). Better text, but 4 in 10 still loop.
+- Training data with more drafter tokens (10-80 %): correct fell from 20 to 13 of 32
+  already at 10 %; a 4-nat gap limit keeps 21 of 32 but only about 10 % share.
+- LoRA on 40,000 gap-4 rollouts, extra weight on drafter tokens: -1.43 and -2.05
+  points; tokens per check x1.015 and x1.000.
+- Accept rule at decode time (gap at most 4 nats, no training): x1.236 speed against
+  strict DFlash, accuracy +0.09 points [-1.03, +1.25]. But much of the gain is chat
+  (MT-Bench x1.60, not graded), MATH-500 is slower (x0.93), and it missed the bar set
+  before the run.
+- Official DeepSeek checkpoint, not trained by us. Alone with the strict check: x0.97
+  the speed of DFlash (n.s.).
+
+### Why the gains are small
+
+Original DFlash drafter, full test sets.
+
+- 11 % of wrong guesses are close calls. Most are clearly wrong.
+- 21 % of guesses at the start of a word miss: the hardest spot.
+- 53 fragile prompts flip with any small change. Many of the rule's losses are here.
+- 87 % of answers broken by the full finetune have wrong logic, not wrong format.
+
+### Future scope
+
+- Draft trees: speed with no accuracy risk (plan, not run:
+  `docs/draft-tree-probe-plan-2026-12-02.md`).
+- Code-aware rule for HumanEval.
+- Grade chat and test sampling.
 
 ## Weights
 
-Hugging Face: `vipenl26/dflash-target-drift` (private). Target LoRA adapters
-(rank 64, layers 34 and 35, all linear modules), base `Qwen/Qwen3-4B` revision
-1cfa9a7. No drafter weights.
+Hugging Face: [`vipenl26/dflash-target-drift`](https://huggingface.co/vipenl26/dflash-target-drift)
+(public). LoRA adapters for Qwen3-4B (rank 64, alpha 128, all linear modules of
+layers 34 and 35, 7.34 M parameters). The DFlash drafter is unchanged; the repository
+has no drafter weights. The full finetune (all 36 layers) is not uploaded.
 
 | Folder | What |
 |---|---|
-| `guarded-rl-main` | final result: guarded RL, step 300 |
-| `guarded-rl-lam0` | control: same RL, reward = correct only |
-| `g8k0-sft` | line 13 SFT on drafter-led rollouts (start of the RL) |
-| `dspark-g4-w1`, `dspark-g4-w3` | line 15 SFT on DSpark rollouts (failed) |
+| `g8k0-sft` | the Eval 2 LoRA: SFT, 2 epochs, on 34,106 drafter-led answers (gap at most 8 nats) |
+| `dspark-g4-w1`, `dspark-g4-w3` | DSpark LoRAs: SFT on 40,000 gap-4 DSpark rollouts, weight 1 and 3 on drafter-only tokens |
+| `guarded-rl-main`, `guarded-rl-lam0`, `eval/` | a later run (30 November to 2 December 2026) that is not in the final slides; see the final report |
 
 ```python
 from transformers import AutoModelForCausalLM
 from peft import PeftModel
 base = AutoModelForCausalLM.from_pretrained(
     "Qwen/Qwen3-4B", revision="1cfa9a7208912126459214e8b04321603b3df60c", torch_dtype="bfloat16")
-model = PeftModel.from_pretrained(base, "vipenl26/dflash-target-drift", subfolder="guarded-rl-main")
-model = model.merge_and_unload()
+model = PeftModel.from_pretrained(base, "vipenl26/dflash-target-drift", subfolder="g8k0-sft")
+model = model.merge_and_unload()  # use as the big model (target) of DFlash
 ```
 
 ## Repository layout
@@ -58,10 +123,11 @@ model = model.merge_and_unload()
 | Path | Content |
 |---|---|
 | `slides/` | the three course presentations as .pptx: proposal (28 Sep), mid evaluation (23 Nov), final evaluation (4 Dec). See `slides/README.md`. |
+| `site/` | the blog page (`site/index.html`). |
 | `docs/` | final report, experiment catalog, plans and reports of each line. `docs/readme-history-2026-11-23.md` is the old README (setup notes of lines 1 to 6). |
-| `scripts/` | all code: training (`guarded_rl.py`, `d5_target_stream_sft.py`, `train_lora.py`, ...), decoding and rules (`vd_v1_*.py`, `dspark_*.py`), evaluation (`vd_v1_fullset.py`, `vd_v1_fullset_grade.py`, `ov_b2_speed.py`), reports. |
+| `scripts/` | all code: training (`d5_target_stream_sft.py`, `train_lora.py`, ...), decoding and rules (`vd_v1_*.py`, `dspark_*.py`), evaluation (`vd_v1_fullset.py`, `vd_v1_fullset_grade.py`, `ov_b2_speed.py`), reports. |
 | `tests/` | CPU tests (`pytest tests`: 769 passed, 1 skipped on 3 Dec 2026). |
-| `configs/` | run configurations; `configs/model-sources.json` pins the model revisions; `configs/vd-v1/` holds the verification rules (for example `delta-4-k1-m2-ledger.json`). |
+| `configs/` | run configurations; `configs/model-sources.json` pins the model revisions; `configs/vd-v1/` holds the check rules (for example `delta-4-k1-m2-ledger.json`). |
 | `results/<run>/` | runner scripts, reports (`report.md`), summaries (`summary.json`) and small result tables of each run. Raw outputs (JSONL) are not in git; they stay on friday. |
 | `third_party/dflash` | official DFlash code at commit 94e4abc (evaluator and decoder). |
 | `third_party/deepspec` | official DeepSpec code at commit 005e03b (MIT), for the DSpark drafter. |
@@ -82,15 +148,20 @@ Paths (from `AGENTS.md`): models in `/home/vipen/Documents/viplol/models`, data 
 `/home/vipen/Documents/viplol/data/target-drift`. Many runner scripts use these
 absolute paths; change them for another machine.
 
-## Repeat the main runs
+## Repeat the runs of the final slides
 
-- Guarded-RL training: `results/guarded-rl-v1/README.md`
-  (`SMOKE=1 bash results/guarded-rl-v1/run-friday.sh` for a 2-step smoke run,
-  `bash results/guarded-rl-v1/run-friday.sh` for the full 300 steps).
-- 3090 evaluation, strict rule: `results/grl-3090/chain-grl-3090.sh` (smoke, full
-  set of 2,240 problems, GPU gate, 3-pass speed, report).
-- 3090 evaluation, delta-4 rule: `results/grl-relax-3090/chain-grl-relax-3090.sh`.
-- lam = 0 control: `results/grl-lam0-3090/` and `scripts/grl_compare_arms.py`.
+- Data rule sweep (256 prompts): `results/dflash5-free/rule-sweep.md`.
+- Eval 2 LoRA training: `results/d5-target-sft/` (`queue-g8k0.sh`, script
+  `scripts/d5_target_stream_sft.py`).
+- Eval 2 LoRA on the 3090, strict check: `results/d5g8k0-3090/chain-d5g8k0-3090.sh`.
+- Eval 2 LoRA and the original big model with delta-4:
+  `results/d5g8k0-relax-3090/chain-d5g8k0-relax-3090.sh`.
+- Full finetune on the 3090, strict and delta-4: `results/f1-3090/chain-f1-3090.sh`.
+- DSpark: free runs `results/dspark-free-compare/`, data ladder `results/dspark-ladder/`,
+  LoRA training `results/dspark-g4-sft/`, LoRA evaluation `results/dspark-g4-3090/`,
+  accept rule `results/dspark-relax-3090/`.
+- Analysis: `docs/failure-analysis-2026-11-17.md`, `results/failure-analysis/`,
+  `results/miss-types/`.
 
 Speed results are valid only from an exclusive GPU window (no other GPU process).
 The chain scripts wait for one and record contaminated calls.
