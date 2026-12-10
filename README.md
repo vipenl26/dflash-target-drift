@@ -5,7 +5,7 @@ drafter kept frozen. Target Qwen/Qwen3-4B, drafter z-lab/Qwen3-4B-DFlash-b16
 (DFlash block drafter, 15 guesses per block). Course project (M26CS3.406),
 10 October to 3 December 2026.
 
-**Project page: https://vipenl26.github.io/dflash-target-drift/** (source `site/index.html`;
+**Blog (project page): https://vipenl26.github.io/dflash-target-drift/** (source `site/index.html`;
 published from the `gh-pages` branch, which holds only that page).
 **Final report: [docs/final-report-2026-12-03.md](docs/final-report-2026-12-03.md)**
 (results, method, lessons learned, release, and the 10-slide outline for the
