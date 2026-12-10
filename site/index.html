@@ -56,6 +56,7 @@ h1{font-size:clamp(38px,7vw,52px)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .btn:hover{border-color:var(--blue)}
 .btn svg{width:17px;height:17px;fill:currentColor}
+.slides-line{font-size:14.5px;color:var(--ink2);margin:14px 0 0}
 
 /* stat tiles */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px 0 0}
@@ -219,7 +220,9 @@ footer{margin:64px 0 0;padding:22px 0 48px;border-top:1px solid var(--grid);font
     <a class="btn" href="https://github.com/vipenl26/dflash-target-drift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
     <a class="btn" href="https://huggingface.co/vipenl26/dflash-target-drift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.7 3.7L12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Weights</a>
     <a class="btn" href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h10v1.6H8zm0 3.4h10V17H8zm0 3.4h7v1.6H8z"/></svg>Full report</a>
+    <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM11 16h2v3h4v2H7v-2h4z"/></svg>Slides</a>
   </div>
+  <p class="slides-line">All slides: <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F1-proposal.pptx">Proposal</a> · <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F2-mid-evaluation.pptx">Mid evaluation</a> · <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx">Final evaluation</a></p>
 </header>
 
 <div class="stats" role="list">
@@ -405,6 +408,14 @@ model = PeftModel.from_pretrained(
     base, "vipenl26/dflash-target-drift", subfolder="guarded-rl-main")
 model = model.merge_and_unload()</code></pre>
 <p>Code: <a href="https://github.com/vipenl26/dflash-target-drift">github.com/vipenl26/dflash-target-drift</a><br>Weights: <a href="https://huggingface.co/vipenl26/dflash-target-drift">huggingface.co/vipenl26/dflash-target-drift</a></p>
+
+<h3>Slides</h3>
+<ul class="plain">
+  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F1-proposal.pptx">Proposal</a> (September 2026): the plan · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/1-proposal.pptx">.pptx</a></li>
+  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F2-mid-evaluation.pptx">Mid evaluation</a> (November 2026): drafter-written training text, step 2 · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/2-mid-evaluation.pptx">.pptx</a></li>
+  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx">Final evaluation</a> (December 2026): training the target, the relaxed check, a second drafter · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/3-final-evaluation.pptx">.pptx</a></li>
+</ul>
+<p class="small">The final slides do not include guarded RL (finished on 2 December 2026). Its results are on this page and in the <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md">full report</a>.</p>
 
 <!-- ========== details ========== -->
 <h2>Numbers and details</h2>

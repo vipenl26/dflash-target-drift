@@ -57,6 +57,7 @@ model = model.merge_and_unload()
 
 | Path | Content |
 |---|---|
+| `slides/` | the three course presentations as .pptx: proposal (28 Sep), mid evaluation (23 Nov), final evaluation (4 Dec). See `slides/README.md`. |
 | `docs/` | final report, experiment catalog, plans and reports of each line. `docs/readme-history-2026-11-23.md` is the old README (setup notes of lines 1 to 6). |
 | `scripts/` | all code: training (`guarded_rl.py`, `d5_target_stream_sft.py`, `train_lora.py`, ...), decoding and rules (`vd_v1_*.py`, `dspark_*.py`), evaluation (`vd_v1_fullset.py`, `vd_v1_fullset_grade.py`, `ov_b2_speed.py`), reports. |
 | `tests/` | CPU tests (`pytest tests`: 769 passed, 1 skipped on 3 Dec 2026). |
