@@ -9,5 +9,5 @@ The three presentations of the course project (Programming AI Accelerators, IIIT
 | [3-final-evaluation.pptx](3-final-evaluation.pptx) | Final evaluation: the two levers (train the target, relaxed check), DSpark, analysis, take-aways | 4 December 2026 | 11 |
 
 The final slides do not include the guarded-RL result (line 16, 30 November to 2 December 2026).
-That result is in [docs/final-report-2026-12-03.md](../docs/final-report-2026-12-03.md) and on the
-[project blog](https://vipenl26.github.io/dflash-target-drift/).
+That result is in [docs/final-report-2026-12-03.md](../docs/final-report-2026-12-03.md).
+The [project blog](https://vipenl26.github.io/dflash-target-drift/) shows only the content of the final slides.
