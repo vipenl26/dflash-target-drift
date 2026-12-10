@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Target Drift</title>
-<meta name="description" content="We trained Qwen3-4B so that a frozen DFlash drafter guesses its words more often. Speculative decoding gets 3.9 % faster with no loss of accuracy, and 15.9 % faster with a relaxed check.">
-<meta property="og:title" content="Target Drift: make the big model easier to guess">
-<meta property="og:description" content="Guarded reinforcement learning on the target model, with the DFlash drafter kept frozen. Course project, IIIT Hyderabad, 2026.">
+<meta name="description" content="Can we change the big model so that a frozen DFlash drafter guesses it better? Changing the big model costs accuracy. The accept rule is the cheapest speed, but it can change answers.">
+<meta property="og:title" content="Target Drift">
+<meta property="og:description" content="Can we change the big model so that a frozen drafter guesses it better? Programming AI Accelerators, final evaluation, December 2026.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,21 +15,21 @@
 :root{
   --bg:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
   --border:rgba(11,11,11,.10); --blue:#257de0; --blue-wash:rgba(37,125,224,.11); --orange:#f47230;
-  --orange-wash:rgba(244,114,48,.13); --gray:#8c8c8c; --gray-wash:rgba(11,11,11,.05); --code:#f1f1f1;
+  --orange-wash:rgba(244,114,48,.13); --gray:#8c8c8c; --dark:#4d4d4d; --gray-wash:rgba(11,11,11,.05);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
     --border:rgba(255,255,255,.10); --blue:#338ced; --blue-wash:rgba(51,140,237,.18); --orange:#e76624;
-    --orange-wash:rgba(231,102,36,.20); --gray:#737373; --gray-wash:rgba(255,255,255,.05); --code:#222222;
+    --orange-wash:rgba(231,102,36,.20); --gray:#737373; --dark:#b3b3b3; --gray-wash:rgba(255,255,255,.05);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
   --border:rgba(255,255,255,.10); --blue:#338ced; --blue-wash:rgba(51,140,237,.18); --orange:#e76624;
-  --orange-wash:rgba(231,102,36,.20); --gray:#737373; --gray-wash:rgba(255,255,255,.05); --code:#222222;
+  --orange-wash:rgba(231,102,36,.20); --gray:#737373; --dark:#b3b3b3; --gray-wash:rgba(255,255,255,.05);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -38,12 +38,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-u
 a{color:var(--blue);text-underline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 h1,h2,h3{line-height:1.25;margin:0;font-weight:700;letter-spacing:-.01em}
-h2{font-size:26px;margin:64px 0 14px}
+h2{font-size:26px;margin:0 0 14px}
 h3{font-size:18px;margin:28px 0 6px}
 p{margin:0 0 14px}
 b,strong{font-weight:600}
-code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.86em;background:var(--code);padding:1px 5px;border-radius:4px}
 .small{font-size:14.5px;color:var(--ink2)}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:68px 0 6px}
+.lead{font-size:19px;line-height:1.55;margin:28px 0 0}
 
 /* header */
 header{padding:64px 0 0}
@@ -60,12 +61,14 @@ h1{font-size:clamp(38px,7vw,52px)}
 
 /* stat tiles */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px 0 0}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 0}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 16px 14px}
-.stat .v{display:block;font-size:34px;font-weight:700;line-height:1.1}
+.stat .v{display:block;font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats.two .v{font-size:28px}
 .stat .l{display:block;font-size:14px;color:var(--ink2);line-height:1.45;margin-top:6px}
 .stat .l b{color:var(--ink)}
 .stat.hi{box-shadow:inset 0 3px 0 var(--blue)}
-@media(max-width:640px){.stats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.stats,.stats.two{grid-template-columns:minmax(0,1fr)}}
 
 /* figure shell */
 figure{margin:24px 0 28px}
@@ -75,13 +78,12 @@ figcaption b{color:var(--ink)}
 
 /* token diagram */
 .rowlabel{font-size:14px;font-weight:600;margin:0 0 10px}
-.toks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .tk{display:flex;flex-direction:column;align-items:center;gap:4px}
 .chip{min-width:42px;padding:6px 9px;border-radius:7px;border:1px solid var(--border);background:var(--surface);font:500 14px/1.2 "JetBrains Mono",ui-monospace,monospace;text-align:center;white-space:nowrap;color:var(--ink)}
 .chip.start{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .chip.kept{background:var(--blue-wash);border-color:var(--blue)}
-.chip.own{background:var(--orange-wash);border-color:var(--orange);font-weight:600}
-.chip.miss{border-color:var(--orange);border-width:1.5px}
+.chip.miss{background:var(--orange-wash);border-color:var(--orange);border-width:1.5px}
 .chip.gone{opacity:.42;border-style:dashed}
 .chip.more{border:0;background:none;color:var(--ink2);min-width:0;font-family:Inter,system-ui,sans-serif;font-size:13.5px}
 .mk{font-size:15px;font-weight:700;height:18px;line-height:18px}
@@ -92,119 +94,113 @@ figcaption b{color:var(--ink)}
 .key .k2{background:var(--orange-wash);border-color:var(--orange)}
 .key .k3{border-style:dashed;border-color:var(--axis)}
 
-/* before / after */
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:640px){.ba{grid-template-columns:minmax(0,1fr)}}
-.ba .card{padding:16px 18px}
-.ba h3{margin:0 0 12px;font-size:13px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.say{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;align-items:center;font-size:15px}
-.say .who{color:var(--ink2);font-size:14px}
-.say .chips{display:flex;gap:5px;flex-wrap:wrap}
-.say .chip{min-width:34px;padding:4px 8px}
-.verdict{margin:14px 0 0;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:baseline}
-.verdict .mk{height:auto}
-
-/* journey */
-.journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+/* recap steps */
+.journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:22px 0 0}
 .step{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;position:relative;display:flex;flex-direction:column}
 .step.hi{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .step .n{font-size:13px;font-weight:600;color:var(--ink2)}
-.step h3{margin:2px 0 6px;font-size:17px}
-.step p{font-size:14.5px;color:var(--ink2);margin:0 0 12px;flex:1}
+.step h3{margin:2px 0 8px;font-size:17px}
+.step ul{margin:0 0 12px;padding-left:18px;font-size:14.5px;color:var(--ink2);flex:1}
+.step li{margin-bottom:4px}
 .step .res{font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--gray-wash)}
-.step.mid .res{background:var(--orange-wash)}
 .step.hi .res{background:var(--blue-wash)}
 .step:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--ink2);font-size:18px}
 @media(max-width:700px){.journey{grid-template-columns:minmax(0,1fr);gap:26px}.step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%)}}
 
-/* loop */
+/* flow boxes */
 .loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.loop.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lbox{border:1px solid var(--border);border-radius:12px;padding:14px 12px;background:var(--surface);position:relative;text-align:center}
 .lbox.train{border-color:var(--blue);background:var(--blue-wash)}
 .lbox.fixed{border-style:dashed;border-color:var(--axis);background:var(--gray-wash)}
-.lbox b{display:block;font-size:15px;margin-bottom:4px}
+.lbox .s{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.lbox b{display:block;font-size:16px;margin-bottom:4px}
 .lbox span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.lbox .tag{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--blue);color:#fff}
+.lbox .tag.off{background:none;border:1px dashed var(--axis);color:var(--ink2)}
 .lbox:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--ink2)}
-.back{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--gray-wash);font-size:14.5px;text-align:center}
-@media(max-width:700px){.loop{grid-template-columns:minmax(0,1fr);gap:22px}.lbox:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}}
-.formula{font-size:21px;text-align:center;margin:20px 0 4px;font-weight:500}
-.formula i{font-style:italic}
-@media(max-width:640px){.formula{font-size:17px}}
+@media(max-width:700px){.loop,.loop.three{grid-template-columns:minmax(0,1fr);gap:22px}.lbox:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}}
 
-/* results chart */
-.rchart{display:grid;grid-template-columns:160px minmax(0,1fr) 62px minmax(0,1fr) 54px;column-gap:10px;align-items:center;font-size:14.5px}
-.rh{font-size:13px;font-weight:600;color:var(--ink2);padding-bottom:6px}
-.rl{padding:9px 0;line-height:1.3}
-.rl small{display:block;font-size:12.5px;color:var(--ink2);font-weight:400}
-.rrow{display:contents}
+/* lever cards, note cards */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair .card{padding:16px 18px}
+.pair h3{margin:0 0 8px;font-size:16.5px}
+.pair p{font-size:15px;color:var(--ink2);margin:0}
+ol.num{list-style:none;counter-reset:n;padding:0;margin:0;font-size:15px}
+ol.num li{counter-increment:n;position:relative;padding-left:32px;margin-bottom:10px}
+ol.num li:last-child{margin-bottom:0}
+ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--gray-wash);font-size:12.5px;font-weight:600;text-align:center;line-height:22px}
+.card.lever-a h3,.card.lever-b h3{color:var(--blue)}
+
+/* tables */
+.tbl{overflow-x:auto;margin:16px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:12.5px}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.us{font-weight:600}
+.ci{display:block;color:var(--ink2);font-size:12px}
+
+/* accuracy interval chart */
+.cichart{font-size:14.5px}
+.cichart .rrow{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;grid-template-areas:"l t v";column-gap:12px;align-items:center}
+.cichart .rl{grid-area:l;padding:8px 0;line-height:1.3}
+.cichart .trk{grid-area:t}
+.cichart .ticks{grid-area:t}
+.cichart .val{grid-area:v;font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.cichart .val b{font-size:14.5px}
 .trk{position:relative;height:30px;outline:none}
 .trk:focus-visible{box-shadow:0 0 0 2px var(--blue);border-radius:4px}
 .trk .grid{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
 .trk .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--axis)}
-.trk .gate{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--orange)}
-.trk .bar{position:absolute;top:8px;height:14px;background:var(--gray)}
-.trk .bar.pos{border-radius:0 4px 4px 0}
-.trk .bar.neg{border-radius:4px 0 0 4px}
-.ours .trk .bar{background:var(--blue)}
-.ours .rl{font-weight:600}
-.val{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;font-size:14px;white-space:nowrap}
+.trk .wh{position:absolute;top:14px;height:2px;background:var(--gray)}
+.trk .dot{position:absolute;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gray)}
+.hi .trk .wh,.hi .trk .dot{background:var(--blue)}
 .ticks{position:relative;height:20px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.mcap{display:none}
 @media(max-width:640px){
-  .rchart{grid-template-columns:minmax(0,1fr) 62px;column-gap:8px}
-  .rh,.ticks.d{display:none}
-  .rl{grid-column:1 / -1;padding:16px 0 0}
-  .trk{height:36px}.trk .bar{top:17px;height:12px}
-  .mcap{display:block;font-size:11.5px;color:var(--ink2);position:absolute;left:4px;top:0;line-height:14px}
-  .trk .grid,.trk .zero,.trk .gate{top:15px}
+  .cichart .rrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "t t";column-gap:8px}
+  .cichart .rl{padding:12px 0 0}
+  .cichart .val{padding-top:12px}
+  .cichart .rrow.tk{grid-template-areas:"t t"}
 }
+.tbl table.wide{min-width:600px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink2);margin-top:14px}
-.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.ring{border:2px solid var(--ink);background:var(--surface)}
+.legend i.dash{width:22px;height:0;border-radius:0;border-top:2px dashed var(--axis);vertical-align:3px}
+
+/* scatter */
+#scatter{position:relative;width:100%}
+#scatter svg{display:block;width:100%;overflow:visible}
+#scatter text{font-family:Inter,system-ui,sans-serif;font-size:12.5px;fill:var(--ink2)}
+#scatter text.lab{fill:var(--ink);font-weight:500}
+#scatter text.lab.hi{fill:var(--blue);font-weight:600}
+#scatter .gl{stroke:var(--grid);stroke-width:1}
+#scatter .gl0{stroke:var(--axis);stroke-width:1}
+#scatter .lk{stroke:var(--axis);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+#scatter .pt{outline:none;cursor:default}
+#scatter .pt:focus-visible .hit{stroke:var(--blue);stroke-width:2}
 .tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:10;max-width:280px}
 .tip b{font-size:13.5px}
 
-/* speed bars */
-.sbars{display:grid;gap:12px}
-.sb{display:grid;grid-template-columns:180px minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:14.5px}
-.sb .t{height:14px;position:relative}
-.sb .f{position:absolute;left:0;top:0;bottom:0;background:var(--gray);border-radius:0 4px 4px 0}
-.sb.ours .f{background:var(--blue)}
-.sb.ours .n{font-weight:600}
-.sb .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:640px){.sb{grid-template-columns:minmax(0,1fr) 48px;gap:4px 10px}.sb .t{grid-column:1 / -1;grid-row:2}}
+/* callout */
+.callout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start;margin:20px 0 0}
+.callout .v{font-size:40px;font-weight:700;line-height:1.05;color:var(--blue);font-variant-numeric:tabular-nums}
+.callout p{font-size:15px;margin:0 0 8px}
+.callout p:last-child{margin:0;color:var(--ink2)}
+@media(max-width:640px){.callout{grid-template-columns:minmax(0,1fr);gap:6px}}
 
-/* segmented bar */
-.seg{display:flex;gap:2px;height:28px;margin:6px 0 4px}
-.seg div{border-radius:4px;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding-left:10px;white-space:nowrap}
-.seg .s1{background:var(--gray);flex:2}
-.seg .s2{background:var(--blue);flex:1}
-
-/* lessons */
-.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+/* takeaways */
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 @media(max-width:640px){.lessons{grid-template-columns:minmax(0,1fr)}}
 .lesson{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
 .lesson .n{font-size:13px;color:var(--ink2);font-weight:600}
-.lesson h3{margin:2px 0 6px;font-size:16.5px}
-.lesson p{font-size:14.5px;color:var(--ink2);margin:0}
-
+.lesson p{font-size:16px;font-weight:600;margin:4px 0 0;line-height:1.45}
 ul.plain{padding-left:20px;margin:8px 0 14px}
 ul.plain li{margin-bottom:6px}
-pre{background:var(--code);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;margin:12px 0 18px}
-pre code{background:none;padding:0;font-size:inherit}
 
-/* details */
-details{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:10px 0;padding:0 16px}
-summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:15.5px}
-details[open] summary{border-bottom:1px solid var(--grid);margin-bottom:12px}
-details > div{padding-bottom:14px;font-size:15px}
-.tbl{overflow-x:auto;margin:8px 0 14px}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--ink2);font-size:12.5px;white-space:nowrap}
-td.n,th.n{text-align:right;white-space:nowrap}
-tr.ours td{background:var(--blue-wash)}
-.ci{display:block;color:var(--ink2);font-size:12px}
 footer{margin:64px 0 0;padding:22px 0 48px;border-top:1px solid var(--grid);font-size:13.5px;color:var(--ink2)}
 </style>
 </head>
@@ -212,34 +208,35 @@ footer{margin:64px 0 0;padding:22px 0 48px;border-top:1px solid var(--grid);font
 <div class="wrap">
 
 <header>
-  <div class="kicker">Course project · IIIT Hyderabad · 10 December 2026</div>
+  <div class="kicker">Programming AI Accelerators · Final evaluation · December 2026</div>
   <h1>Target Drift</h1>
-  <p class="tagline">Large language models can write faster when a small model guesses their next words. We kept the small model fixed and taught the large model to be easier to guess, without making it less accurate.</p>
-  <p class="byline"><b>Vipen Loka</b> · about 7 minutes to read</p>
+  <p class="tagline">Can we change the big model so that a frozen drafter guesses it better?</p>
+  <p class="byline"><b>Vipen Loka</b> · December 2026</p>
   <div class="links">
     <a class="btn" href="https://github.com/vipenl26/dflash-target-drift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
     <a class="btn" href="https://huggingface.co/vipenl26/dflash-target-drift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.7 3.7L12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Weights</a>
-    <a class="btn" href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h10v1.6H8zm0 3.4h10V17H8zm0 3.4h7v1.6H8z"/></svg>Full report</a>
     <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM11 16h2v3h4v2H7v-2h4z"/></svg>Slides</a>
   </div>
   <p class="slides-line">All slides: <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F1-proposal.pptx">Proposal</a> · <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F2-mid-evaluation.pptx">Mid evaluation</a> · <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx">Final evaluation</a></p>
 </header>
 
 <div class="stats" role="list">
-  <div class="stat hi" role="listitem"><span class="v">+3.9 %</span><span class="l">more tokens per second, with the exact (lossless) check. Accuracy <b>+0.18</b> points.</span></div>
-  <div class="stat hi" role="listitem"><span class="v">+15.9 %</span><span class="l">more tokens per second, with a relaxed check. Accuracy <b>−0.40</b> points (not significant).</span></div>
-  <div class="stat" role="listitem"><span class="v">4.6×</span><span class="l">as fast as normal decoding: 170.8 against 37.0 tokens per second on one RTX 3090.</span></div>
+  <div class="stat" role="listitem"><span class="v">x3.97</span><span class="l">DFlash: faster than the big model alone.</span></div>
+  <div class="stat hi" role="listitem"><span class="v">x1.097</span><span class="l">speed with the accept rule alone. Accuracy <b>−0.85</b> points, not significant.</span></div>
+  <div class="stat" role="listitem"><span class="v">−1.34</span><span class="l">accuracy points when we train the big model (Eval 2 LoRA). Full finetune: <b>−3.35</b>.</span></div>
 </div>
 
-<!-- ========== 1 ========== -->
-<h2>1. Guessing makes models faster</h2>
-<p>A language model writes one token (about one word) at a time. Each token needs a full pass through the model, so long answers are slow.</p>
-<p><b>Speculative decoding</b> uses two models. A small, fast <b>drafter</b> guesses the next 15 tokens at once. The large <b>target</b> model checks all 15 guesses in one pass. It keeps the guesses up to the first wrong one, and then adds one token of its own. With the exact check, the answer is the same as without the drafter. It only comes faster.</p>
+<p class="lead">Changing the big model costs accuracy. The accept rule is the cheapest speed, but it can change answers.</p>
+
+<!-- ========== problem ========== -->
+<p class="eyebrow">The problem</p>
+<h2>One wrong guess ends the block</h2>
+<p>A small drafter guesses 15 tokens. The big model checks them in one pass. One wrong guess ends the block. DFlash is x3.97 faster than the big model alone.</p>
 
 <figure>
 <div class="card">
-  <p class="rowlabel">The drafter guesses. The target checks all the guesses in one pass.</p>
-  <div class="toks" aria-label="Drafter guesses with check marks: the, cost, is, 6 are correct; the times sign is a miss; the rest are not used.">
+  <p class="rowlabel">The drafter guesses 15 tokens. The big model checks them in one pass.</p>
+  <div class="toks" aria-label="Drafter guesses: the first four are correct, the fifth is wrong, and the guesses after it are not used.">
     <div class="tk"><span class="chip start">So</span><span class="mk"></span></div>
     <div class="tk"><span class="chip kept">the</span><span class="mk ok">✓</span></div>
     <div class="tk"><span class="chip kept">cost</span><span class="mk ok">✓</span></div>
@@ -252,316 +249,337 @@ footer{margin:64px 0 0;padding:22px 0 48px;border-top:1px solid var(--grid);font
     <div class="tk"><span class="chip gone">.</span><span class="mk na">·</span></div>
     <div class="tk"><span class="chip more">… 15 guesses in all</span><span class="mk"></span></div>
   </div>
-  <p class="rowlabel">This round keeps 4 guesses, plus the target's own word.</p>
-  <div class="toks" style="margin-bottom:14px" aria-label="Kept: So the cost is 6 times">
-    <div class="tk"><span class="chip start">So</span></div>
-    <div class="tk"><span class="chip kept">the</span></div>
-    <div class="tk"><span class="chip kept">cost</span></div>
-    <div class="tk"><span class="chip kept">is</span></div>
-    <div class="tk"><span class="chip kept">6</span></div>
-    <div class="tk"><span class="chip own">times</span></div>
-  </div>
-  <div class="key"><span><i class="k1"></i>guess that the target keeps</span><span><i class="k2"></i>the target's own word</span><span><i class="k3"></i>thrown away after the first miss</span></div>
+  <div class="key"><span><i class="k1"></i>guess that the big model accepts</span><span><i class="k2"></i>wrong guess: the block ends</span><span><i class="k3"></i>not used</span></div>
 </div>
-<figcaption><b>Figure 1.</b> One round gives 5 new tokens for one pass of the large model. The drafter wrote “×”, but the target wanted “times”. Both are correct, but the round ends there.</figcaption>
+<figcaption><b>Figure 1.</b> One wrong guess ends the block. The guesses after it are not used.</figcaption>
 </figure>
 
-<p>We use the <a href="https://arxiv.org/abs/2602.06036">DFlash</a> drafter with the Qwen3-4B target. On our GPU, this pair is already about 4 times as fast as normal decoding. But one miss ends a round, and many misses are not errors: the drafter picks a different word that is equally good.</p>
-
-<!-- ========== 2 ========== -->
-<h2>2. The idea: change the big model, not the drafter</h2>
-<p>The usual approach trains the drafter to copy the target. We do the reverse. We keep the drafter <b>frozen</b> and change the target a little, so that it picks the drafter's word where both words are correct.</p>
-
-<figure>
-<div class="ba">
-  <div class="card">
-    <h3>Before</h3>
-    <div class="say">
-      <span class="who">Drafter guess</span><span class="chips"><span class="chip">6</span><span class="chip">×</span><span class="chip">7</span></span>
-      <span class="who">Target writes</span><span class="chips"><span class="chip">6</span><span class="chip own">times</span><span class="chip">7</span></span>
-    </div>
-    <p class="verdict"><span class="mk no">✗</span>Miss. The round ends early.</p>
-  </div>
-  <div class="card">
-    <h3>After training</h3>
-    <div class="say">
-      <span class="who">Drafter guess</span><span class="chips"><span class="chip">6</span><span class="chip">×</span><span class="chip">7</span></span>
-      <span class="who">Target writes</span><span class="chips"><span class="chip">6</span><span class="chip kept">×</span><span class="chip">7</span></span>
-    </div>
-    <p class="verdict"><span class="mk ok">✓</span>Match. The round goes on.</p>
-  </div>
-</div>
-<figcaption><b>Figure 2.</b> The answer does not change, but each round keeps more guesses. The risk: a model that is trained only to be easy to guess can also learn to write easy but <i>wrong</i> answers.</figcaption>
-</figure>
-
-<!-- ========== 3 ========== -->
-<h2>3. What we tried</h2>
-<p>We tried 16 ideas in eight weeks. Three steps tell the story. Each failure showed what the next attempt had to fix.</p>
-<figure>
+<!-- ========== recap ========== -->
+<p class="eyebrow">Recap · Eval 1 and Eval 2</p>
+<h2>Where we were</h2>
 <div class="journey">
   <div class="step">
-    <div class="n">Step 1</div>
-    <h3>Train on fixed text</h3>
-    <p>Push the target toward the drafter's word on a fixed set of example answers.</p>
-    <div class="res">No gain on new questions</div>
+    <div class="n">29 October</div>
+    <h3>Eval 1</h3>
+    <ul>
+      <li>Six ways to train the big model on close calls.</li>
+      <li>Plan: better data, better loss, a smart accept rule.</li>
+    </ul>
+    <div class="res">On new prompts: blocks gained = blocks lost</div>
   </div>
-  <div class="step mid">
-    <div class="n">Step 2</div>
-    <h3>Copy the drafter's text</h3>
-    <p>Fine-tune the target on answers that the drafter helped to write.</p>
-    <div class="res">Faster, but −1.3 accuracy points</div>
+  <div class="step">
+    <div class="n">20 November</div>
+    <h3>Eval 2</h3>
+    <ul>
+      <li>Big model trained on drafter-written text: x1.035 tokens per check.</li>
+      <li>But accuracy −1.34 points; full finetune −3.35.</li>
+    </ul>
+    <div class="res">Accept rule (delta-4): x1.097 speed, −0.85 points</div>
   </div>
   <div class="step hi">
-    <div class="n">Step 3</div>
-    <h3>Guarded RL</h3>
-    <p>Reward the target's own answers, but only when they are correct.</p>
-    <div class="res">Faster, and accuracy kept</div>
+    <div class="n">Since Eval 2</div>
+    <h3>The question</h3>
+    <ul>
+      <li>The drafter stays frozen (hard rule).</li>
+    </ul>
+    <div class="res">Which lever gives speed without breaking answers?</div>
   </div>
 </div>
-<figcaption><b>Figure 3.</b> Step 1 failed because the model's own new text is different from fixed text. Step 2 failed because nothing checked that the answers stayed correct. Step 3 fixes both.</figcaption>
+
+<!-- ========== related work ========== -->
+<p class="eyebrow">Related work and novelty</p>
+<h2>The parts are known; we test the reverse</h2>
+<div class="tbl"><table>
+  <tr><th>Idea</th><th>Known from</th><th>Our work</th></tr>
+  <tr><td>Train the drafter to match the big model</td><td>Normal practice: <a href="https://arxiv.org/abs/2401.10774">Medusa</a>, <a href="https://arxiv.org/abs/2401.15077">EAGLE</a>, <a href="https://arxiv.org/abs/2602.06036">DFlash</a></td><td class="us">Reverse: the drafter stays frozen; the big model changes</td></tr>
+  <tr><td>Make the big model easier to guess</td><td>Medusa-2: joint SFT of the model and its draft heads</td><td class="us">Big model only, trained on drafter-led answers</td></tr>
+  <tr><td>Accept close wrong guesses</td><td><a href="https://arxiv.org/abs/2609.02897">Margins Not Windows</a>, <a href="https://arxiv.org/abs/2511.22972">FLy</a>, <a href="https://arxiv.org/abs/2504.20039">AutoJudge</a> (2025–26)</td><td class="us">Not new; we measure it on a block drafter</td></tr>
+  <tr><td>Lossless draft trees for DFlash</td><td><a href="https://arxiv.org/abs/2604.12989">DDTree</a>, <a href="https://arxiv.org/abs/2605.29727">BASTION</a> (2026)</td><td class="us">Not run; future work</td></tr>
+</table></div>
+<p><b>New:</b> a controlled measurement of what changes to the big model can do for a frozen block drafter, and what they cost in accuracy. A weak claim: no new method.</p>
+
+<!-- ========== method ========== -->
+<p class="eyebrow">Method · two levers, drafter frozen</p>
+<h2>Change the big model, or change the check</h2>
+
+<figure>
+<div class="card">
+  <div class="loop three">
+    <div class="lbox fixed"><span class="s">Drafter</span><b>DFlash</b><span>guesses 15 tokens</span><span class="tag off">frozen</span></div>
+    <div class="lbox"><span class="s">Big model</span><b>Qwen3-4B</b><span>checks them in one pass</span><span class="tag">Lever A</span></div>
+    <div class="lbox"><span class="s">Check</span><b>Strict or delta-4</b><span>accepts or ends the block</span><span class="tag">Lever B</span></div>
+  </div>
+</div>
+<figcaption><b>Figure 2.</b> Two levers. The drafter stays frozen in all runs.</figcaption>
 </figure>
 
-<!-- ========== 4 ========== -->
-<h2>4. How guarded RL works</h2>
-<p>We use reinforcement learning (RL): the target writes answers, we score them, and we push the model toward answers with a high score. The score has a guard: <b>a wrong answer gets zero</b>, however easy it is to guess.</p>
+<div class="pair">
+  <div class="card lever-a">
+    <h3>Lever A · change the big model</h3>
+    <ol class="num">
+      <li>The drafter leads the answers; the big model learns from them (10&nbsp;% drafter-only tokens).</li>
+      <li>LoRA in layers 34–35 (Eval 2 LoRA), or a full finetune of all 36 layers.</li>
+      <li>Strict check: the output is exactly what the trained model writes alone.</li>
+    </ol>
+  </div>
+  <div class="card lever-b">
+    <h3>Lever B · change the check (delta-4)</h3>
+    <ol class="num">
+      <li>At the first wrong guess, accept it if the big model nearly agrees (gap ≤ 4 nats).</li>
+      <li>Only if 1 later guess agrees; at most 2 per block; a budget per answer.</li>
+      <li>Lossy: the output can change, so we measure accuracy on every run.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="stats two" role="list">
+  <div class="stat" role="listitem"><span class="v">2,240</span><span class="l">test problems: GSM8K, MATH-500, HumanEval, MBPP</span></div>
+  <div class="stat" role="listitem"><span class="v">160 × 3</span><span class="l">prompts × timed runs for speed, GPU not shared</span></div>
+  <div class="stat" role="listitem"><span class="v">RTX 3090</span><span class="l">Qwen3-4B + DFlash (block 16), greedy</span></div>
+  <div class="stat" role="listitem"><span class="v">Fixed first</span><span class="l">pass rule written before each run</span></div>
+</div>
+
+<!-- ========== data ========== -->
+<p class="eyebrow">Data · what the big model learns from</p>
+<h2>Training data: answers the drafter leads</h2>
+
 <figure>
 <div class="card">
   <div class="loop">
-    <div class="lbox train"><b>1 · Write</b><span>The target, with a small trainable adapter, writes 8 answers to a math or code question</span></div>
-    <div class="lbox"><b>2 · Check</b><span>Is each answer correct? Math: the final answer. Code: unit tests.</span></div>
-    <div class="lbox fixed"><b>3 · Measure</b><span>The frozen drafter replays each answer: how many tokens per round?</span></div>
-    <div class="lbox"><b>4 · Score</b><span>Correct and easy to guess: high. Wrong: zero.</span></div>
+    <div class="lbox"><span class="s">1 · Prompts</span><b>40,000</b><span>Nemotron Post-Training V2 + CodeAlpaca: chat 44&nbsp;%, STEM 25&nbsp;%, math 17&nbsp;%, code 14&nbsp;%</span></div>
+    <div class="lbox fixed"><span class="s">2 · Drafter leads</span><b>Frozen DFlash</b><span>writes each block; a wrong guess is kept if the big model’s gap is ≤ 8 nats</span></div>
+    <div class="lbox"><span class="s">3 · Filter</span><b>Clean answers</b><span>drop answers cut at 2,048 tokens (most loops); 34,106 kept</span></div>
+    <div class="lbox train"><span class="s">4 · Train</span><b>LoRA, SFT</b><span>layers 34–35, 2 epochs: the Eval 2 LoRA</span></div>
   </div>
-  <div class="back">↺ Move the adapter toward the high-scoring answers, then repeat (300 steps)</div>
-  <p class="formula">score = <i>correct</i> × (1 + ln <i>tokens per round</i>)</p>
 </div>
-<figcaption><b>Figure 4.</b> Blue: the only part that we train, a LoRA adapter with 7.3 million parameters in the last 2 layers of the target. Dashed: the drafter, which stays frozen with its original weights. A penalty keeps the target close to the original model. Training took 3.5 hours on one GPU.</figcaption>
+<figcaption><b>Figure 3.</b> How we make the training data. Dashed: frozen. Blue: the part that we train.</figcaption>
 </figure>
 
-<!-- ========== 5 ========== -->
-<h2>5. Results</h2>
-<p>We measured accuracy on 2,240 math and code problems (GSM8K, MATH-500, HumanEval, MBPP), and speed on 160 prompts on one RTX 3090. We wrote the pass rule before the runs: faster, and accuracy no worse than −0.5 points.</p>
-<p>We used two checks. The <b>exact check</b> keeps a guess only when the target would write the same token. The <b>relaxed check</b> also keeps a guess when it is a close second choice of the target. It is faster, but it can change answers.</p>
+<div class="stats two" role="list">
+  <div class="stat" role="listitem"><span class="v">44.8 M</span><span class="l">tokens in 40,000 rollouts</span></div>
+  <div class="stat" role="listitem"><span class="v">10.3&nbsp;%</span><span class="l">drafter-only tokens (the big model would pick another)</span></div>
+  <div class="stat" role="listitem"><span class="v">86.1&nbsp;%</span><span class="l">answers finished within 2,048 tokens</span></div>
+  <div class="stat" role="listitem"><span class="v">13-gram</span><span class="l">overlap check against all 5 test sets</span></div>
+</div>
+<p class="small" style="margin-top:16px">Rule sweep (256 prompts): a stricter rule gives only 2–4&nbsp;% drafter tokens; a looser one (gap 16) makes 67&nbsp;% of answers loop. Same 40,000 prompts for the DSpark data. Prompts capped at 1,024 tokens, answers at 2,048; greedy.</p>
+
+<!-- ========== result 1 ========== -->
+<p class="eyebrow">Result 1 · training the big model, with the accept rule for comparison</p>
+<h2>Faster checks, but lower accuracy</h2>
+<div class="tbl"><table class="wide">
+  <tr><th>System</th><th class="n">Tokens per check</th><th class="n">Speed</th><th class="n">Time per answer</th><th class="n">Accuracy (points)</th></tr>
+  <tr><td>Original (DFlash reference)</td><td class="n">6.77</td><td class="n">x1.000</td><td class="n">x1.000</td><td class="n">85.18&nbsp;% correct</td></tr>
+  <tr><td>Original + delta-4 rule (lossy)</td><td class="n">x1.132</td><td class="n">x1.097</td><td class="n">x0.934</td><td class="n">−0.85<span class="ci">[−1.96, +0.31]</span></td></tr>
+  <tr><td>Eval 2 LoRA (drafter-led answers)</td><td class="n">x1.035</td><td class="n">x1.110</td><td class="n">x0.966 (n.s.)</td><td class="n">−1.34<span class="ci">[−2.41, −0.31]</span></td></tr>
+  <tr><td>Full finetune (all 36 layers)</td><td class="n">x1.034</td><td class="n">x1.054</td><td class="n">x0.902</td><td class="n">−3.35<span class="ci">[−4.78, −1.92]</span></td></tr>
+</table></div>
+<p class="small">RTX 3090, greedy, strict DFlash check except the delta-4 row. Accuracy: 2,240 problems. Speed: tokens per second, 160 prompts × 3 runs, GPU not shared. n.s.: not significant.</p>
 
 <figure>
 <div class="card">
-  <div class="rchart" id="rchart">
-    <div class="rh"></div><div class="rh">Speed gain</div><div class="rh"></div><div class="rh">Accuracy change (points)</div><div class="rh"></div>
-  </div>
-  <div class="legend"><span><i style="background:var(--blue)"></i>our method (guarded RL)</span><span><i style="background:var(--gray)"></i>other methods</span><span><i style="background:var(--orange);width:3px;height:12px;border-radius:0"></i>accuracy limit (−0.5 points)</span></div>
+  <div class="cichart" id="cichart"></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>accept rule only</span><span><i style="background:var(--gray)"></i>trained big models</span><span>line: interval</span></div>
 </div>
-<figcaption><b>Figure 5.</b> Every row is compared with the original target and the exact check. Only guarded RL gains speed and stays inside the accuracy limit. Point at a bar for its 95 % intervals; the table under “Numbers and details” has all of them.</figcaption>
+<figcaption><b>Figure 4.</b> Accuracy change against the original, with intervals. For both trained models the interval is below 0.</figcaption>
 </figure>
 
-<h3>Tokens per second on one RTX 3090</h3>
-<figure style="margin-top:12px">
-<div class="card sbars" role="img" aria-label="Tokens per second: normal decoding 37.0, DFlash with the exact check 147.5, plus guarded RL 153.2, DFlash with the relaxed check 161.6, plus guarded RL 170.8.">
-  <div class="sb"><span class="n">Normal decoding</span><span class="t"><span class="f" style="width:20.6%"></span></span><span class="v">37.0</span></div>
-  <div class="sb"><span class="n">DFlash, exact check</span><span class="t"><span class="f" style="width:81.9%"></span></span><span class="v">147.5</span></div>
-  <div class="sb ours"><span class="n">+ guarded RL</span><span class="t"><span class="f" style="width:85.1%"></span></span><span class="v">153.2</span></div>
-  <div class="sb"><span class="n">DFlash, relaxed check</span><span class="t"><span class="f" style="width:89.8%"></span></span><span class="v">161.6</span></div>
-  <div class="sb ours"><span class="n">+ guarded RL</span><span class="t"><span class="f" style="width:94.9%"></span></span><span class="v">170.8</span></div>
+<div class="pair">
+  <div class="card"><h3>Speed partly from length</h3><p>The LoRA’s answers are 7.3&nbsp;% longer, so time per answer falls only 3.4&nbsp;% (not significant).</p></div>
+  <div class="card"><h3>The accuracy loss is real</h3><p>For both trained models the interval is below 0. Training toward the drafter also changes the model’s own choices, and some changes break answers.</p></div>
 </div>
-<figcaption><b>Figure 6.</b> Median of 3 timed passes over 160 prompts. The time per answer goes down by 6.3 % (exact check) and by 14.7 % (relaxed check).</figcaption>
-</figure>
 
-<h3>Where does the gain come from?</h3>
-<p>Our RL starts from the adapter of step 2. To separate the two effects, we ran the same RL with the “easy to guess” part of the score turned off.</p>
-<figure style="margin-top:12px">
+<!-- ========== result 2 ========== -->
+<p class="eyebrow">Result 2 · with the accept rule (delta-4)</p>
+<h2>The accept rule is the cheapest speed</h2>
+<p>With the accept rule alone: <b>x1.097</b> speed, accuracy −0.85 points, not significant. Trained big models + rule: faster, but −2.9 and −5.4 points.</p>
+
+<figure>
 <div class="card">
-  <p class="rowlabel" style="margin-bottom:4px">Tokens per round: +3.0 % in total</p>
-  <div class="seg" role="img" aria-label="Of the 3.0 percent gain, 2.0 percent comes from the start adapter and 1.0 percent from the easy-to-guess reward."><div class="s1">+2.0 %</div><div class="s2">+1.0 %</div></div>
-  <div class="legend"><span><i style="background:var(--gray)"></i>start adapter (step 2), kept by the RL</span><span><i style="background:var(--blue)"></i>the “easy to guess” reward</span></div>
+  <div id="scatter" role="img" aria-label="Speed against accuracy change, both against DFlash. DFlash reference: x1.00, 0 points. Rule only: x1.097, −0.85. Eval 2 LoRA: x1.110, −1.34. Eval 2 LoRA + rule: x1.185, −2.9. Full finetune: x1.054, −3.35. Full finetune + rule: x1.194, −5.4."></div>
+  <div class="legend"><span><i class="ring"></i>DFlash (reference)</span><span><i style="background:var(--blue)"></i>rule only</span><span><i style="background:var(--gray)"></i>trained, strict</span><span><i style="background:var(--dark)"></i>trained + rule</span><span><i class="dash"></i>same model, strict → rule</span></div>
 </div>
-<figcaption><b>Figure 7.</b> About one third of the gain comes from the new reward. The rest comes from the start adapter. The RL keeps that gain and wins back 1.5 of the accuracy points that the start adapter lost.</figcaption>
+<figcaption><b>Figure 5.</b> Speed against accuracy change, both against DFlash. All systems use the same frozen DFlash drafter. Speed: tokens per second, 3 runs. The Eval 2 LoRA’s strict speed includes 7&nbsp;% longer answers.</figcaption>
 </figure>
 
-<p><b>Weak spot:</b> on HumanEval (code), accuracy goes down by 3 to 5 points. This drop is not statistically significant, but it is the set to watch.</p>
+<!-- ========== dspark ========== -->
+<p class="eyebrow">DSpark · a second official drafter (DeepSeek, block 7)</p>
+<h2>DSpark: better free text, same limit</h2>
+<div class="tbl"><table>
+  <tr><th>What we did</th><th>Result</th><th>What it means</th></tr>
+  <tr><td>Free runs: the drafter writes alone (256 prompts)</td><td>Loops in 41&nbsp;% of answers, against 93&nbsp;% for DFlash (67&nbsp;% at block 7)</td><td class="us">Better text, but 4 in 10 still loop</td></tr>
+  <tr><td>Training data with more drafter tokens (10–80&nbsp;%)</td><td>Correct fell from 20 to 13 of 32 already at 10&nbsp;%; a 4-nat gap limit keeps 21 of 32 but only ~10&nbsp;% share</td><td class="us">Only drafter tokens the big model nearly agrees with are safe</td></tr>
+  <tr><td>LoRA on 40,000 gap-4 rollouts, extra weight on drafter tokens</td><td>−1.43 and −2.05 points; tokens per check x1.015 and x1.000</td><td class="us">The LoRA also changed 2.5–4&nbsp;% of its own tokens</td></tr>
+</table></div>
 
-<!-- ========== 6 ========== -->
-<h2>6. What we learned</h2>
-<div class="lessons">
-  <div class="lesson"><div class="n">1</div><h3>Guard the reward</h3><p>A speed reward without a correctness check teaches the model to be easy but wrong. The zero-for-wrong rule made the method work.</p></div>
-  <div class="lesson"><div class="n">2</div><h3>Train on the model's own text</h3><p>Fixed training text does not show the model what its own new answers look like. RL on its own answers does.</p></div>
-  <div class="lesson"><div class="n">3</div><h3>Always run a control</h3><p>Without the “reward off” run, we would give the new reward all the credit. It earned about one third.</p></div>
-  <div class="lesson"><div class="n">4</div><h3>Measure real time</h3><p>Shorter or longer answers change the speed numbers. One method looked fastest only because its answers were shorter, and it lost 5 points.</p></div>
+<div class="card callout">
+  <div class="v">x1.236</div>
+  <div>
+    <p>Accept rule at decode time (gap ≤ 4 nats, no training): speed vs strict DFlash, accuracy +0.09 points [−1.03, +1.25].</p>
+    <p>But much of the gain is chat (MT-Bench x1.60, not graded), MATH-500 is slower (x0.93), and it missed the bar set before the run.</p>
+  </div>
 </div>
+<p class="small" style="margin-top:12px">Official DeepSeek checkpoint, not trained by us. Alone with the strict check: x0.97 the speed of DFlash (n.s.).</p>
 
-<h3>Limits</h3>
+<!-- ========== analysis ========== -->
+<p class="eyebrow">Analysis</p>
+<h2>Why the gains are small</h2>
+<div class="stats two" role="list">
+  <div class="stat" role="listitem"><span class="v">11&nbsp;%</span><span class="l">of wrong guesses are close calls. Most are clearly wrong.</span></div>
+  <div class="stat" role="listitem"><span class="v">21&nbsp;%</span><span class="l">of guesses at the start of a word miss: the hardest spot.</span></div>
+  <div class="stat" role="listitem"><span class="v">53</span><span class="l">fragile prompts flip with any small change. Many of the rule’s losses are here.</span></div>
+  <div class="stat" role="listitem"><span class="v">87&nbsp;%</span><span class="l">of answers broken by the full finetune have wrong logic, not wrong format.</span></div>
+</div>
+<p class="small" style="margin-top:12px">Original DFlash drafter, full test sets.</p>
+
+<!-- ========== takeaways ========== -->
+<p class="eyebrow">Key takeaways and future scope</p>
+<h2>What we learned</h2>
+<div class="lessons">
+  <div class="lesson"><div class="n">1</div><p>Changing the big model costs accuracy.</p></div>
+  <div class="lesson"><div class="n">2</div><p>The accept rule is the cheapest speed, but it can change answers.</p></div>
+  <div class="lesson"><div class="n">3</div><p>Check time per answer, not only accepted guesses.</p></div>
+</div>
+<h3>Future scope</h3>
 <ul class="plain">
-  <li>We tested only greedy decoding, with one model pair (Qwen3-4B and DFlash).</li>
-  <li>We timed chat answers (MT-Bench), but we did not grade their quality.</li>
-  <li>We did not compare against draft trees, another way to make DFlash faster.</li>
-  <li>The parts of the method are known. We found no earlier work that applies this RL to the target with a frozen drafter.</li>
+  <li>Draft trees: speed with no accuracy risk.</li>
+  <li>Code-aware rule for HumanEval.</li>
+  <li>Grade chat and test sampling.</li>
 </ul>
 
-<!-- ========== 7 ========== -->
-<h2>7. Try it</h2>
-<p>The adapter loads on top of the original Qwen3-4B. Use the result as the target in the official <a href="https://github.com/z-lab/dflash">DFlash</a> loop, with the original drafter.</p>
-<pre><code>from transformers import AutoModelForCausalLM
-from peft import PeftModel
-
-base = AutoModelForCausalLM.from_pretrained(
-    "Qwen/Qwen3-4B", revision="1cfa9a7208912126459214e8b04321603b3df60c",
-    torch_dtype="bfloat16")
-model = PeftModel.from_pretrained(
-    base, "vipenl26/dflash-target-drift", subfolder="guarded-rl-main")
-model = model.merge_and_unload()</code></pre>
-<p>Code: <a href="https://github.com/vipenl26/dflash-target-drift">github.com/vipenl26/dflash-target-drift</a><br>Weights: <a href="https://huggingface.co/vipenl26/dflash-target-drift">huggingface.co/vipenl26/dflash-target-drift</a></p>
-
+<!-- ========== code ========== -->
+<p class="eyebrow">Code and weights</p>
+<h2>Code, weights and slides</h2>
+<div class="pair">
+  <div class="card"><h3><a href="https://github.com/vipenl26/dflash-target-drift">Code (GitHub)</a></h3><p>Code, tests, run scripts, final report and a catalog of every experiment.</p></div>
+  <div class="card"><h3><a href="https://huggingface.co/vipenl26/dflash-target-drift">Weights (Hugging Face)</a></h3><p>LoRA adapters for Qwen3-4B; the DFlash drafter is unchanged.</p></div>
+</div>
 <h3>Slides</h3>
 <ul class="plain">
-  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F1-proposal.pptx">Proposal</a> (September 2026): the plan · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/1-proposal.pptx">.pptx</a></li>
-  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F2-mid-evaluation.pptx">Mid evaluation</a> (November 2026): drafter-written training text, step 2 · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/2-mid-evaluation.pptx">.pptx</a></li>
-  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx">Final evaluation</a> (December 2026): training the target, the relaxed check, a second drafter · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/3-final-evaluation.pptx">.pptx</a></li>
+  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F1-proposal.pptx">Proposal</a> · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/1-proposal.pptx">.pptx</a></li>
+  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F2-mid-evaluation.pptx">Mid evaluation</a> · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/2-mid-evaluation.pptx">.pptx</a></li>
+  <li><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fvipenl26.github.io%2Fdflash-target-drift%2Fslides%2F3-final-evaluation.pptx">Final evaluation</a> · <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/slides/3-final-evaluation.pptx">.pptx</a></li>
 </ul>
-<p class="small">The final slides do not include guarded RL (finished on 2 December 2026). Its results are on this page and in the <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md">full report</a>.</p>
-
-<!-- ========== details ========== -->
-<h2>Numbers and details</h2>
-<details>
-  <summary>Setup</summary>
-  <div>
-  <ul class="plain">
-    <li><b>Target:</b> <a href="https://huggingface.co/Qwen/Qwen3-4B">Qwen/Qwen3-4B</a> (revision 1cfa9a7), BF16, greedy, thinking mode off.</li>
-    <li><b>Drafter (frozen):</b> <a href="https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16">z-lab/Qwen3-4B-DFlash-b16</a> (revision b74e3a3), block of 16 (1 known token and 15 guesses).</li>
-    <li><b>Relaxed check (“delta-4”):</b> at the first miss, keep the drafter's token when the target's log-probability gap is at most 4 nats, a later guess agrees with the target, and a per-answer budget has room.</li>
-    <li><b>Accuracy:</b> GSM8K 1,319, MATH-500 500, HumanEval 164 and MBPP 257 problems. Math by the last boxed answer, code by unit tests in a sandbox. Answer limit 2,048 tokens.</li>
-    <li><b>Speed:</b> 160 prompts (5 sets × 32, MT-Bench included), 3 timed passes, RTX 3090 with no other GPU jobs.</li>
-    <li><b>Statistics:</b> paired bootstrap 95 % intervals (10,000 resamples), exact McNemar test for accuracy.</li>
-    <li><b>RL:</b> LoRA rank 64 on all linear modules of layers 34–35; 300 steps × 8 prompts × 8 answers; AdamW, learning rate 2e-5; KL weight 0.02 to the original target; MATH, GSM8K and MBPP train sets with the test overlap removed; one RTX PRO 6000, 3.5 hours.</li>
-  </ul>
-  </div>
-</details>
-<details>
-  <summary>All results with 95 % intervals</summary>
-  <div>
-  <div class="tbl"><table>
-    <tr><th>System</th><th>Check</th><th class="n">Tokens / s</th><th class="n">Time / answer</th><th class="n">Tokens / round</th><th class="n">Accuracy</th></tr>
-    <tr><td>Original target</td><td>exact</td><td class="n">x1.000</td><td class="n">x1.000</td><td class="n">6.773</td><td class="n">85.18 %</td></tr>
-    <tr><td>Original target</td><td>relaxed</td><td class="n">x1.096<span class="ci">1.063 to 1.132</span></td><td class="n">x0.934</td><td class="n">x1.132</td><td class="n">−0.85<span class="ci">−1.96 to +0.31</span></td></tr>
-    <tr class="ours"><td><b>Guarded RL</b></td><td>exact</td><td class="n"><b>x1.039</b><span class="ci">1.005 to 1.075</span></td><td class="n">x0.937</td><td class="n">x1.030<span class="ci">1.021 to 1.039</span></td><td class="n"><b>+0.18</b><span class="ci">−0.89 to +1.21</span></td></tr>
-    <tr class="ours"><td><b>Guarded RL</b></td><td>relaxed</td><td class="n"><b>x1.159</b><span class="ci">1.111 to 1.209</span></td><td class="n">x0.853</td><td class="n">x1.148</td><td class="n"><b>−0.40</b><span class="ci">−1.52 to +0.71</span></td></tr>
-    <tr><td>Copy-the-drafter SFT</td><td>exact</td><td class="n">x1.107<span class="ci">1.043 to 1.180</span></td><td class="n">x0.970</td><td class="n">x1.035</td><td class="n">−1.34<span class="ci">−2.41 to −0.31</span></td></tr>
-    <tr><td>Copy-the-drafter SFT</td><td>relaxed</td><td class="n">x1.185<span class="ci">1.129 to 1.245</span></td><td class="n">x0.861</td><td class="n">x1.161</td><td class="n">−2.90<span class="ci">−4.15 to −1.65</span></td></tr>
-    <tr><td>Full fine-tune</td><td>exact</td><td class="n">x1.054<span class="ci">1.010 to 1.101</span></td><td class="n">x0.902</td><td class="n">x1.034</td><td class="n">−3.35<span class="ci">−4.78 to −1.92</span></td></tr>
-    <tr><td>Full fine-tune</td><td>relaxed</td><td class="n">x1.194<span class="ci">1.147 to 1.239</span></td><td class="n">x0.807</td><td class="n">x1.155</td><td class="n">−5.36<span class="ci">−6.88 to −3.84</span></td></tr>
-  </table></div>
-  <p class="small">The SFT answers are 7 % longer, so its tokens-per-second gain is not a time gain. RL with the “easy to guess” reward off: tokens per round x1.020, accuracy +0.54. Guarded RL against that control: x1.010 (1.0002 to 1.020). Guarded RL against its start adapter: +1.52 points (+0.49 to +2.59), McNemar p = 0.006.</p>
-  <div class="tbl"><table>
-    <tr><th>Guarded RL, per set</th><th class="n">Accuracy, exact</th><th class="n">Speed, exact</th><th class="n">Accuracy, relaxed</th><th class="n">Speed, relaxed</th></tr>
-    <tr><td>GSM8K</td><td class="n">+0.15</td><td class="n">x0.975</td><td class="n">−0.15</td><td class="n">x1.126</td></tr>
-    <tr><td>MATH-500</td><td class="n">+1.00</td><td class="n">x1.013</td><td class="n">+0.20</td><td class="n">x1.116</td></tr>
-    <tr><td>HumanEval</td><td class="n">−3.05</td><td class="n">x1.025</td><td class="n">−4.88</td><td class="n">x1.112</td></tr>
-    <tr><td>MBPP</td><td class="n">+0.78</td><td class="n">x1.020</td><td class="n">0.00</td><td class="n">x1.277</td></tr>
-    <tr><td>MT-Bench (chat)</td><td class="n">not graded</td><td class="n">x1.049</td><td class="n">not graded</td><td class="n">x1.165</td></tr>
-  </table></div>
-  <p class="small">Tokens per second: the DFlash rows come from one timing run (2 December 2026); normal decoding comes from the run of 30 November 2026.</p>
-  </div>
-</details>
-<details>
-  <summary>Everything we tried (16 lines of work)</summary>
-  <div>
-  <div class="tbl"><table>
-    <tr><th>Dates</th><th>What</th><th>Result</th></tr>
-    <tr><td>10–25 Oct</td><td>Six kinds of fixed-text training of the target (margin, prefix, distillation, sequence and feature losses)</td><td>No gain on new prompts: gained rounds = lost rounds</td></tr>
-    <tr><td>26–27 Oct</td><td>Train the drafter, then the target</td><td>Target part: no gain</td></tr>
-    <tr><td>27–29 Oct</td><td>Relaxed check, with learned judges</td><td>x1.10 speed, −0.85 points; the judges added nothing</td></tr>
-    <tr><td>28–29 Oct</td><td>Best-of-8 sampling, full fine-tune, other probes</td><td>Mostly failed</td></tr>
-    <tr><td>12–18 Nov</td><td>Drafter training on new rollouts</td><td>No gain</td></tr>
-    <tr><td>18–20 Nov</td><td>Copy-the-drafter SFT (step 2), full fine-tune</td><td>Faster, but −1.34 and −3.35 points</td></tr>
-    <tr><td>20–30 Nov</td><td>A second drafter pair (DSpark)</td><td>−1.4 to −2.1 points</td></tr>
-    <tr><td>17–30 Nov</td><td>Analysis: where the drafter misses, synonym ceiling</td><td>60 % of misses at word starts; synonym ceiling x1.020</td></tr>
-    <tr><td>30 Nov–2 Dec</td><td><b>Guarded RL (this blog)</b></td><td><b>Passed: x1.039 at +0.18 points; x1.159 at −0.40</b></td></tr>
-    <tr><td>2 Dec</td><td>Start the drafter earlier</td><td>Slower (x0.959)</td></tr>
-  </table></div>
-  <p class="small">From 2 December 2026, the project rule is that the drafter stays frozen with its original weights. No result on this page uses a trained drafter. The <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/experiment-catalog-2026-11-10.md">experiment catalog</a> has one entry per run.</p>
-  </div>
-</details>
-<details>
-  <summary>Related work</summary>
-  <div>
-  <ul class="plain">
-    <li>Speed rewards to train <i>drafters</i> with RL: <a href="https://arxiv.org/abs/2609.24150">Acceptance-Aware Draft Model Training</a>, <a href="https://arxiv.org/abs/2610.29527">RCSD</a>, <a href="https://arxiv.org/abs/2509.22134">GTO</a>, <a href="https://arxiv.org/abs/2605.14978">PPOW</a>. We apply the idea to the target.</li>
-    <li>Efficiency rewards that count only correct answers: <a href="https://arxiv.org/abs/2502.04463">Arora and Zanette</a>.</li>
-    <li>Relaxed checks: <a href="https://arxiv.org/abs/2609.02897">Margins Not Windows</a>, <a href="https://arxiv.org/abs/2511.22972">FLy</a>, <a href="https://arxiv.org/abs/2504.20039">AutoJudge</a>, <a href="https://arxiv.org/abs/2501.19309">Judge Decoding</a>.</li>
-    <li>Draft trees for DFlash: <a href="https://arxiv.org/abs/2604.12989">DDTree</a>, <a href="https://arxiv.org/abs/2605.29727">BASTION</a>.</li>
-    <li>Models: <a href="https://arxiv.org/abs/2602.06036">DFlash</a> (block drafter), <a href="https://huggingface.co/Qwen/Qwen3-4B">Qwen3-4B</a>.</li>
-  </ul>
-  </div>
-</details>
 
 <footer>
-  Target Drift · Vipen Loka · course project M26CS3.406, IIIT Hyderabad · first written on 7 December 2026, updated on 10 December 2026 (IST).<br>
-  All numbers come from the result files in the <a href="https://github.com/vipenl26/dflash-target-drift">repository</a> and the <a href="https://github.com/vipenl26/dflash-target-drift/blob/main/docs/final-report-2026-12-03.md">final report</a>.
+  Target Drift · Vipen Loka · Programming AI Accelerators · December 2026.<br>
+  The content of this page comes from the final evaluation slides.
 </footer>
 </div>
 
 <div class="tip" id="tip" hidden></div>
 <script>
 (function(){
-  // Figure 5 data. Sources: docs/final-report-2026-12-03.md section 3, results/grl-relax-3090/report.md,
-  // results/d5g8k0-3090/report.md, results/f1-3090/report.md. speed = tokens-per-second gain in % against
-  // strict DFlash with the original target; acc = accuracy change in points on 2,240 problems.
-  var rows = [
-    {name:"Guarded RL", sub:"exact check", ours:true, speed:3.9, sci:"+0.5 to +7.5 %", acc:0.18, aci:"−0.89 to +1.21"},
-    {name:"Guarded RL", sub:"relaxed check", ours:true, speed:15.9, sci:"+11.1 to +20.9 %", acc:-0.40, aci:"−1.52 to +0.71"},
-    {name:"Relaxed check only", sub:"original target", speed:9.6, sci:"+6.3 to +13.2 %", acc:-0.85, aci:"−1.96 to +0.31"},
-    {name:"Copy-the-drafter SFT", sub:"exact check", speed:10.7, sci:"+4.3 to +18.0 %", acc:-1.34, aci:"−2.41 to −0.31"},
-    {name:"Full fine-tune", sub:"exact check", speed:5.4, sci:"+1.0 to +10.1 %", acc:-3.35, aci:"−4.78 to −1.92"},
-    {name:"Full fine-tune", sub:"relaxed check", speed:19.4, sci:"+14.7 to +23.9 %", acc:-5.36, aci:"−6.88 to −3.84"}
-  ];
-  var S = {min:0, max:24}, A = {min:-6, max:1}, GATE = -0.5;
-  function sx(v){ return (v - S.min) / (S.max - S.min) * 100; }
-  function ax(v){ return (v - A.min) / (A.max - A.min) * 100; }
-  function fmt(v, d){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d); }
+  var tip = document.getElementById("tip");
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var chart = document.getElementById("rchart"), tip = document.getElementById("tip");
-  function show(r, x, y){
+  function minus(v, d){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d); }
+  function showTip(lines, x, y){
     tip.textContent = "";
-    tip.appendChild(el("b", null, r.name + " · " + r.sub)); tip.appendChild(el("br"));
-    tip.appendChild(document.createTextNode("Speed " + fmt(r.speed, 1) + " % (95 %: " + r.sci + ")")); tip.appendChild(el("br"));
-    tip.appendChild(document.createTextNode("Accuracy " + fmt(r.acc, 2) + " points (95 %: " + r.aci + ")"));
+    lines.forEach(function(s, i){ if (i) tip.appendChild(el("br")); tip.appendChild(i ? document.createTextNode(s) : el("b", null, s)); });
     tip.hidden = false;
     var w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + "px";
     tip.style.top = (y - h - 12 < 8 ? y + 18 : y - h - 12) + "px";
   }
-  function track(kind, r){
+  function hideTip(){ tip.hidden = true; }
+
+  // Figure 4: final slides, slide 6 (accuracy column, 95 % intervals).
+  var ci = [
+    {name:"Original + delta-4 rule", hi:true, v:-0.85, lo:-1.96, up:0.31},
+    {name:"Eval 2 LoRA", v:-1.34, lo:-2.41, up:-0.31},
+    {name:"Full finetune", v:-3.35, lo:-4.78, up:-1.92}
+  ];
+  var C = {min:-5, max:0.5};
+  function cx(v){ return (v - C.min) / (C.max - C.min) * 100; }
+  var cic = document.getElementById("cichart");
+  ci.forEach(function(r){
+    var row = el("div", "rrow" + (r.hi ? " hi" : ""));
+    row.appendChild(el("div", "rl", r.name));
     var t = el("div", "trk"); t.tabIndex = 0;
-    t.appendChild(el("span", "mcap", kind === "s" ? "speed gain" : "accuracy change"));
-    var ticks = kind === "s" ? [0, 10, 20] : [-6, -4, -2, 0];
-    ticks.forEach(function(v){ var g = el("span", v === 0 ? "zero" : "grid"); g.style.left = (kind === "s" ? sx(v) : ax(v)) + "%"; t.appendChild(g); });
-    var b = el("span", "bar");
-    if (kind === "s") { b.classList.add("pos"); b.style.left = "0%"; b.style.width = sx(r.speed) + "%"; }
-    else {
-      var z = ax(0), p = ax(r.acc);
-      if (r.acc >= 0) { b.classList.add("pos"); b.style.left = z + "%"; b.style.width = Math.max(p - z, 0.8) + "%"; }
-      else { b.classList.add("neg"); b.style.left = p + "%"; b.style.width = (z - p) + "%"; }
-      var gl = el("span", "gate"); gl.style.left = ax(GATE) + "%"; t.appendChild(gl);
-    }
-    t.appendChild(b);
-    t.setAttribute("role", "img");
-    t.setAttribute("aria-label", r.name + ", " + r.sub + ": speed " + fmt(r.speed, 1) + " percent (" + r.sci + "), accuracy " + fmt(r.acc, 2) + " points (" + r.aci + ")");
-    t.addEventListener("pointermove", function(e){ show(r, e.clientX, e.clientY); });
-    t.addEventListener("pointerleave", function(){ tip.hidden = true; });
-    t.addEventListener("focus", function(){ var bb = t.getBoundingClientRect(); show(r, bb.left + bb.width / 2, bb.top); });
-    t.addEventListener("blur", function(){ tip.hidden = true; });
-    return t;
-  }
-  rows.forEach(function(r){
-    var row = el("div", "rrow" + (r.ours ? " ours" : ""));
-    var l = el("div", "rl", r.name); l.appendChild(el("small", null, r.sub)); row.appendChild(l);
-    row.appendChild(track("s", r)); row.appendChild(el("div", "val", fmt(r.speed, 1) + " %"));
-    row.appendChild(track("a", r)); row.appendChild(el("div", "val", fmt(r.acc, 2)));
-    chart.appendChild(row);
+    [-4, -2, 0].forEach(function(g){ var s = el("span", g === 0 ? "zero" : "grid"); s.style.left = cx(g) + "%"; t.appendChild(s); });
+    var wh = el("span", "wh"); wh.style.left = cx(r.lo) + "%"; wh.style.width = (cx(r.up) - cx(r.lo)) + "%"; t.appendChild(wh);
+    var d = el("span", "dot"); d.style.left = cx(r.v) + "%"; t.appendChild(d);
+    var txt = [r.name, "Accuracy " + minus(r.v, 2) + " points", "Interval: " + minus(r.lo, 2) + " to " + minus(r.up, 2)];
+    t.setAttribute("role", "img"); t.setAttribute("aria-label", txt.join(", "));
+    t.addEventListener("pointermove", function(e){ showTip(txt, e.clientX, e.clientY); });
+    t.addEventListener("pointerleave", hideTip);
+    t.addEventListener("focus", function(){ var b = t.getBoundingClientRect(); showTip(txt, b.left + b.width / 2, b.top); });
+    t.addEventListener("blur", hideTip);
+    row.appendChild(t);
+    var val = el("div", "val"); val.appendChild(el("b", null, minus(r.v, 2))); val.appendChild(document.createTextNode(" [" + minus(r.lo, 2) + ", " + minus(r.up, 2) + "]"));
+    row.appendChild(val);
+    cic.appendChild(row);
   });
-  function tickRow(vals, pos, lab){ var d = el("div", "ticks d"); vals.forEach(function(v){ var s = el("span", null, lab(v)); s.style.left = pos(v) + "%"; d.appendChild(s); }); return d; }
-  chart.appendChild(el("div", "ticks d"));
-  chart.appendChild(tickRow([0, 10, 20], sx, function(v){ return v === 0 ? "0" : "+" + v + " %"; }));
-  chart.appendChild(el("div", "ticks d"));
-  chart.appendChild(tickRow([-6, -4, -2, 0], ax, function(v){ return v === 0 ? "0" : "−" + Math.abs(v); }));
-  chart.appendChild(el("div", "ticks d"));
+  var tkrow = el("div", "rrow tk");
+  var tk = el("div", "ticks");
+  [-4, -2, 0].forEach(function(g){ var s = el("span", null, g === 0 ? "0" : "−" + Math.abs(g)); s.style.left = cx(g) + "%"; tk.appendChild(s); });
+  tkrow.appendChild(tk);
+  cic.appendChild(tkrow);
+
+  // Figure 5: final slides, slide 7 (speed vs DFlash against accuracy change vs DFlash).
+  var pts = [
+    {id:"ref",   name:"DFlash (reference)",   acc:0,     sp:1.000, kind:"ref",    a:"end",    dx:-12, dy:4,   acct:"0"},
+    {id:"rule",  name:"Rule only",            acc:-0.85, sp:1.097, kind:"hi",     a:"end",    dx:-10, dy:19,  acct:"−0.85"},
+    {id:"lora",  name:"Eval 2 LoRA",          acc:-1.34, sp:1.110, kind:"strict", a:"start",  dx:9,   dy:-10, acct:"−1.34"},
+    {id:"lorar", name:"Eval 2 LoRA + rule",   acc:-2.90, sp:1.185, kind:"rule",   a:"start",  dx:10,  dy:4,   acct:"−2.9"},
+    {id:"ff",    name:"Full finetune",        acc:-3.35, sp:1.054, kind:"strict", a:"middle", dx:0,   dy:22,  acct:"−3.35"},
+    {id:"ffr",   name:"Full finetune + rule", acc:-5.36, sp:1.194, kind:"rule",   a:"start",  dx:-6,  dy:-12, acct:"−5.4"}
+  ];
+  var links = [["ref","rule"], ["lora","lorar"], ["ff","ffr"]];
+  var X = {min:-6.2, max:0.6}, Y = {min:0.98, max:1.23};
+  var NS = "http://www.w3.org/2000/svg";
+  var box = document.getElementById("scatter");
+  function s(tag, attrs, cls){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (cls) e.setAttribute("class", cls); return e; }
+  function draw(){
+    var W = box.clientWidth; if (!W) return;
+    var H = W < 500 ? 300 : 340;
+    var L = 46, R = 10, T = 26, B = 44, pw = W - L - R, ph = H - T - B;
+    function px(v){ return L + (v - X.min) / (X.max - X.min) * pw; }
+    function py(v){ return T + (Y.max - v) / (Y.max - Y.min) * ph; }
+    box.textContent = "";
+    var svg = s("svg", {width:W, height:H, viewBox:"0 0 " + W + " " + H, "aria-hidden":"true"});
+    [1.00, 1.05, 1.10, 1.15, 1.20].forEach(function(v){
+      svg.appendChild(s("line", {x1:L, x2:W - R, y1:py(v), y2:py(v)}, "gl"));
+      var t = s("text", {x:L - 8, y:py(v) + 4, "text-anchor":"end"}); t.textContent = "x" + v.toFixed(2); svg.appendChild(t);
+    });
+    [-6, -4, -2, 0].forEach(function(v){
+      svg.appendChild(s("line", {x1:px(v), x2:px(v), y1:T, y2:H - B}, v === 0 ? "gl0" : "gl"));
+      var t = s("text", {x:px(v), y:H - B + 18, "text-anchor":"middle"}); t.textContent = v === 0 ? "0" : "−" + Math.abs(v); svg.appendChild(t);
+    });
+    var yl = s("text", {x:L - 40, y:12}); yl.textContent = "Speed vs DFlash"; svg.appendChild(yl);
+    var xl = s("text", {x:L + pw / 2, y:H - 6, "text-anchor":"middle"}); xl.textContent = "Accuracy change vs DFlash (points)"; svg.appendChild(xl);
+    var byId = {}; pts.forEach(function(p){ byId[p.id] = p; });
+    links.forEach(function(k){ var a = byId[k[0]], b = byId[k[1]];
+      svg.appendChild(s("line", {x1:px(a.acc), y1:py(a.sp), x2:px(b.acc), y2:py(b.sp)}, "lk")); });
+    var labels = [];
+    pts.forEach(function(p){
+      var g = s("g", {tabindex:0, role:"img", "aria-label":p.name + ": speed x" + p.sp.toFixed(3) + ", accuracy " + p.acct + " points"}, "pt");
+      var x = px(p.acc), y = py(p.sp);
+      var fill = p.kind === "hi" ? "var(--blue)" : p.kind === "strict" ? "var(--gray)" : p.kind === "rule" ? "var(--dark)" : "var(--surface)";
+      g.appendChild(s("circle", {cx:x, cy:y, r:14, fill:"transparent"}, "hit"));
+      var c = s("circle", {cx:x, cy:y, r:p.kind === "hi" ? 8 : 6.5});
+      c.style.fill = fill;
+      if (p.kind === "ref") { c.style.stroke = "var(--ink)"; c.style.strokeWidth = "2.2"; }
+      g.appendChild(c);
+      var txt = [p.name, "Speed x" + p.sp.toFixed(3) + " vs DFlash", "Accuracy " + p.acct + " points"];
+      g.addEventListener("pointermove", function(e){ showTip(txt, e.clientX, e.clientY); });
+      g.addEventListener("pointerleave", hideTip);
+      g.addEventListener("focus", function(){ var b = c.getBoundingClientRect(); showTip(txt, b.left + b.width / 2, b.top); });
+      g.addEventListener("blur", hideTip);
+      svg.appendChild(g);
+      var lab = s("text", {x:x + p.dx, y:y + p.dy, "text-anchor":p.a}, "lab" + (p.kind === "hi" ? " hi" : ""));
+      lab.textContent = p.name;
+      svg.appendChild(lab); labels.push(lab);
+    });
+    box.appendChild(svg);
+    labels.forEach(function(lab){
+      var bb = lab.getBBox(), x = +lab.getAttribute("x");
+      if (bb.x + bb.width > W - 2) lab.setAttribute("x", x - (bb.x + bb.width - (W - 2)));
+      else if (bb.x < L + 2) lab.setAttribute("x", x + (L + 2 - bb.x));
+    });
+  }
+  draw();
+  var last = box.clientWidth;
+  window.addEventListener("resize", function(){ if (box.clientWidth !== last) { last = box.clientWidth; hideTip(); draw(); } });
 })();
 </script>
 </body>
